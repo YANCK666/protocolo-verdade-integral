@@ -612,7 +612,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(28px, 4vw
 <script src="libs/topojson-client.min.js"></script>
 <script src="libs/suncalc.js"></script>
 <!-- Para funcionamento offline, baixe a distribuição browser do Astronomy Engine como astronomy.browser.min.js na pasta /atlas/. -->
-<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js" onload="window.dispatchEvent(new Event('atlas-astronomy-ready'))" onerror="this.onerror=null;this.onload=function(){window.dispatchEvent(new Event('atlas-astronomy-ready'))};this.src='./astronomy.browser.min.js'"></script>
+<script src="./astronomy.browser.min.js"></script>
 <script>
 (function () {
   "use strict";
@@ -3908,6 +3908,1755 @@ sunMoveCheckbox.addEventListener("change", () => {
   });
 
   console.log('ATLAS RevG7.1 carregada');
+
+
+
+
+  // ATLAS_REVG74
+  // Escuridao inicial + iluminacao atmosferica positiva.
+  // Sem alteracao das posicoes dos astros.
+
+  const rg74Style=document.createElement('style');
+
+  rg74Style.textContent=`
+    .rf-first #rfSky {
+      background:#000 !important;
+    }
+
+    .rf-first .atlas-plane[data-km] {
+      pointer-events:none;
+    }
+
+    .rf-first .atlas-plane[data-km] circle {
+      fill:none !important;
+      stroke:none !important;
+    }
+
+    .rf-first .atlas-plane[data-km] image {
+      pointer-events:none;
+    }
+  `;
+
+  document.head.append(rg74Style);
+
+  const rg74Clamp=(v,a,b)=>
+    Math.max(a,Math.min(b,v));
+
+  const rg74Smooth=(a,b,v)=>{
+    const t=rg74Clamp((v-a)/(b-a),0,1);
+    return t*t*(3-2*t);
+  };
+
+  const rg74Res=256;
+
+  const rg74Canvas=document.createElement('canvas');
+  rg74Canvas.width=rg74Res;
+  rg74Canvas.height=rg74Res;
+
+  const rg74Ctx=rg74Canvas.getContext('2d');
+
+  const rg74Grid=[];
+  const rg74Textures=new Map();
+
+  let rg74Key='';
+  let rg74State=null;
+
+  // Reutilizar a projecao original do Atlas.
+  for(let y=0;y<rg74Res;y++){
+    for(let x=0;x<rg74Res;x++){
+
+      const px=(x+.5)*800/rg74Res;
+      const py=(y+.5)*800/rg74Res;
+
+      if(Math.hypot(px-CX,py-CY)>R){
+        rg74Grid.push(null);
+        continue;
+      }
+
+      const geo=proj.invert([px,py]);
+
+      if(!geo||!geo.every(Number.isFinite)){
+        rg74Grid.push(null);
+        continue;
+      }
+
+      rg74Grid.push(geo);
+    }
+  }
+
+  // Espessura optica aproximada por faixa.
+  const rg74Bands=[
+    {bottom:0,top:12,km:12},
+    {bottom:12,top:50,km:50},
+    {bottom:50,top:85,km:85},
+    {bottom:85,top:600,km:600},
+    {bottom:600,top:10000,km:10000}
+  ];
+
+  function rg74Build(date){
+
+    const density=rg74Clamp(
+      Number(rdGet('rdDensity').value)||0,
+      0,1
+    );
+
+    const active=rgAtmosActive()&&
+      rdGet('reLight').checked;
+
+    const key=[
+      Math.floor(+date/30000),
+      density,active
+    ].join('|');
+
+    if(key===rg74Key)return false;
+
+    rg74Key=key;
+    rg74Textures.clear();
+
+    if(!active)return true;
+
+    // Elevacao solar em cada ponto do mapa.
+    const elevations=new Float32Array(
+      rg74Grid.length
+    );
+
+    for(let i=0;i<rg74Grid.length;i++){
+
+      const geo=rg74Grid[i];
+
+      elevations[i]=geo
+        ? SunCalc.getPosition(
+            date,geo[1],geo[0]
+          ).altitude*180/Math.PI
+        : -999;
+    }
+
+    for(const band of rg74Bands){
+
+      const altitude=
+        band.bottom+(band.top-band.bottom)*.25;
+
+      // Densidade diminui continuamente.
+      const opticalDepth=
+        Math.exp(-band.bottom/8.5)-
+        Math.exp(-band.top/8.5);
+
+      // Aproximacao do horizonte iluminado
+      // em altitude. Nao altera a projecao.
+      const dip=Math.acos(
+        6371/(6371+altitude)
+      )*180/Math.PI;
+
+      const frame=rg74Ctx.createImageData(
+        rg74Res,rg74Res
+      );
+
+      const pixels=frame.data;
+
+      for(let i=0;i<elevations.length;i++){
+
+        if(elevations[i]===-999)continue;
+
+        const a=elevations[i]+dip;
+
+        const day=rg74Smooth(-6,8,a);
+
+        const twilight=
+          rg74Smooth(-18,-4,a)*
+          (1-rg74Smooth(-2,10,a));
+
+        const light=rg74Clamp(
+          day+twilight*.65,0,1
+        );
+
+        const opacity=
+          opticalDepth*density*light;
+
+        const warm=twilight/
+          Math.max(.001,day+twilight);
+
+        const p=i*4;
+
+        pixels[p]=Math.round(55+190*warm);
+        pixels[p+1]=Math.round(145-30*warm);
+        pixels[p+2]=Math.round(255-210*warm);
+
+        pixels[p+3]=Math.round(
+          255*rg74Clamp(opacity,0,1)
+        );
+      }
+
+      rg74Ctx.putImageData(frame,0,0);
+
+      rg74Textures.set(
+        band.km,
+        rg74Canvas.toDataURL('image/png')
+      );
+    }
+
+    return true;
+  }
+
+  // Aplicar a luz nas camadas existentes.
+  // Os discos azuis originais nao sao
+  // utilizados na camera em primeira pessoa.
+
+  function rg74Apply(){
+
+    if(!mode3)return;
+
+    for(const plane of planes3.children){
+
+      if(!plane.dataset.km)continue;
+
+      const km=Number(plane.dataset.km);
+
+      let image=plane.querySelector(
+        '.rg74AtmosLight'
+      );
+
+      if(!rfFirst){
+        if(image)image.remove();
+        continue;
+      }
+
+      const enabled=
+        rdGet('reLayer'+km)?.checked;
+
+      const href=rg74Textures.get(km);
+
+      if(!enabled||!href){
+        if(image)image.remove();
+        continue;
+      }
+
+      if(!image){
+
+        image=document.createElementNS(
+          ns3,'image'
+        );
+
+        image.classList.add(
+          'rg74AtmosLight'
+        );
+
+        image.setAttribute('x','0');
+        image.setAttribute('y','0');
+        image.setAttribute('width','800');
+        image.setAttribute('height','800');
+
+        plane.append(image);
+      }
+
+      if(image.getAttribute('href')!==href){
+        image.setAttribute('href',href);
+      }
+    }
+  }
+
+  // Preservar a perspectiva dos astros.
+  // A visibilidade optica e aplicada apenas
+  // nas copias 3D da camera em primeira pessoa.
+
+  function rg74Stars(date){
+
+    if(!mode3||!rfFirst)return;
+
+    const geo=proj.invert(
+      [rfCam.x,rfCam.y]
+    );
+
+    if(!geo)return;
+
+    const altitude=Math.max(0,rfCam.h);
+
+    const elevation=SunCalc.getPosition(
+      date,geo[1],geo[0]
+    ).altitude*180/Math.PI;
+
+    const density=rgAtmosActive()&&
+      rdGet('reLight').checked
+      ? Math.exp(-altitude/8.5)*
+        rg74Clamp(
+          Number(rdGet('rdDensity').value)||0,
+          0,1
+        )
+      : 0;
+
+    const brightness=
+      rg74Smooth(-18,5,elevation)*density;
+
+    const visibility=rg74Clamp(
+      1-brightness,.015,1
+    );
+
+    for(const plane of planes3.children){
+
+      if(plane.dataset.level!=='Estrelas')
+        continue;
+
+      for(const group of plane.children){
+
+        if(group.tagName.toLowerCase()==='defs')
+          continue;
+
+        group.removeAttribute('mask');
+
+        group.style.opacity=String(visibility);
+
+        if(
+          group.id==='v3-stars'||
+          group.id==='v3-starLabels'
+        ){
+          for(const el of group.children){
+            el.style.opacity='';
+          }
+        }
+      }
+    }
+
+    rg74State={
+      altitudeKm:altitude,
+      solarElevation:elevation,
+      opticalDensity:density,
+      starVisibility:visibility
+    };
+  }
+
+  const rg74OriginalAtmos=reAtmos3;
+
+  reAtmos3=function(){
+
+    if(!rfFirst){
+      rg74OriginalAtmos();
+      return;
+    }
+
+    if(!rgAtmosActive())return;
+
+    for(const [name,km] of reLayers){
+
+      if(!rdGet('reLayer'+km).checked)
+        continue;
+
+      const plane=document.createElementNS(
+        ns3,'svg'
+      );
+
+      plane.setAttribute(
+        'viewBox','0 0 800 800'
+      );
+
+      plane.classList.add('atlas-plane');
+      plane.dataset.km=km;
+
+      planes3.append(plane);
+    }
+  };
+
+  function rg74Update(){
+
+    if(!mode3||!rfFirst)return;
+
+    const date=getSimulatedDate();
+
+    rg74Build(date);
+    rg74Apply();
+    rg74Stars(date);
+  }
+
+  // Atualizar apos reconstrucoes da cena.
+  const rg74OriginalRefresh=refresh3;
+
+  refresh3=function(){
+    rg74OriginalRefresh();
+    rg74Update();
+  };
+
+  // Atualizar com movimento vertical e horizontal.
+  const rg74OriginalLayout=rfLayout;
+
+  rfLayout=function(){
+    rg74OriginalLayout();
+
+    if(mode3&&rfFirst){
+      rg74Stars(getSimulatedDate());
+    }
+  };
+
+  // Restaurar a representacao estrutural
+  // ao alternar entre as cameras.
+  const rg74OriginalStart=rfStart;
+  const rg74OriginalStop=rfStop;
+
+  rfStart=function(){
+    rg74OriginalStart();
+    queue3();
+  };
+
+  rfStop=function(){
+    rg74OriginalStop();
+    queue3();
+  };
+
+  document.addEventListener('change',()=>{
+    rg74Key='';
+    if(mode3)queue3();
+  });
+
+  setInterval(rg74Update,250);
+
+  window.atlasRevG74=()=>({
+    versao:'RevG7.4',
+    camera:{...rfCam},
+    atmosfera:rg74State,
+    camadas:[...rg74Textures.keys()],
+    data:getSimulatedDate().toISOString()
+  });
+
+  console.log('ATLAS RevG7.4 carregada');
+
+
+
+
+  // ATLAS_REVG76
+  // Camera espacial unica.
+  // Preservacao da iluminacao RevG7.4.
+
+  const rg76Rad = Math.PI / 180;
+
+  const rg76State = {
+    fov:70,
+    automatic:true,
+    effectiveFov:70
+  };
+
+  const rg76Style = document.createElement('style');
+
+  rg76Style.textContent = `
+    #rg76Panel {
+      padding:8px;
+      margin-top:6px;
+      border:1px solid #ffffff30;
+      border-radius:7px;
+    }
+
+    #rg76Panel label {
+      display:block;
+      margin:5px 0;
+    }
+
+    #rg76Panel input[type="range"] {
+      width:100%;
+    }
+
+    #rg76Layers {
+      max-height:42vh;
+      overflow:auto;
+    }
+
+    #rg76Layers details {
+      padding:5px;
+      border-bottom:1px solid #ffffff20;
+    }
+
+    #rg76Layers label {
+      display:flex;
+      align-items:center;
+      gap:6px;
+      font-size:12px;
+    }
+
+    #rg76Layers summary {
+      cursor:pointer;
+    }
+  `;
+
+  document.head.append(rg76Style);
+
+  const rg76Panel = document.createElement('details');
+  rg76Panel.id = 'rg76Panel';
+
+  rg76Panel.innerHTML = `
+    <summary>Perspectiva e observacao</summary>
+
+    <label>
+      <input type="checkbox"
+        id="rg76Auto" checked>
+      Ampliar visao durante a subida
+    </label>
+
+    <label>
+      Campo de visao optico
+      <input type="range"
+        id="rg76Fov"
+        min="5" max="120"
+        value="70" step="1">
+    </label>
+
+    <output id="rg76Info"></output>
+
+    <button type="button" id="rg76Reset">
+      Restaurar perspectiva
+    </button>
+
+    <details>
+      <summary>Camadas hierarquicas</summary>
+      <div id="rg76Layers"></div>
+    </details>
+  `;
+
+  rfHud.append(rg76Panel);
+
+  // Manter uma unica transformacao espacial.
+  // A camera observa os elementos originais.
+
+  const rg76PreviousLayout = rfLayout;
+
+  rfLayout = function(){
+
+    rg76PreviousLayout();
+
+    if(!mode3 || !rfFirst)return;
+
+    const w = mapWrap.clientWidth;
+    const h = mapWrap.clientHeight;
+
+    if(!w || !h)return;
+
+    const size = Math.min(w,h)*.78;
+    const k = size/800;
+
+    const altitude = Math.max(0,rfCam.h);
+
+    const ground =
+      -heights3.Território*size*.15;
+
+    const z =
+      ground + rfCam.h/20015*372*k;
+
+    const baseFov =
+      Number(rdGet('rg76Fov').value);
+
+    const automatic =
+      rdGet('rg76Auto').checked;
+
+    // Ampliacao angular opcional e continua.
+    // Nao altera a escala dos astros.
+
+    const expansion = automatic
+      ? 30*(1-Math.exp(-altitude/250))
+      : 0;
+
+    const fov = Math.min(
+      135,baseFov+expansion
+    );
+
+    const focal = Math.max(
+      40,h/2/Math.tan(fov*rg76Rad/2)
+    );
+
+    const tx = (400-rfCam.x)*k;
+    const ty = (400-rfCam.y)*k;
+
+    scene3.style.transformOrigin =
+      '50% 50% 0';
+
+    scene3.style.transform = [
+      'translate(-50%,-50%)',
+      `perspective(${focal}px)`,
+      `translateZ(${focal}px)`,
+      `rotateX(${90+rfCam.pitch}deg)`,
+      `rotateZ(${-rfCam.yaw}deg)`,
+      `translate3d(${tx}px,${ty}px,${-z}px)`
+    ].join(' ');
+
+    rg76State.fov = baseFov;
+    rg76State.automatic = automatic;
+    rg76State.effectiveFov = fov;
+
+    rdGet('rg76Info').textContent =
+      'Altitude: '+rfCam.h.toFixed(2)+
+      ' km | Visao: '+fov.toFixed(1)+' graus';
+
+    rg76ApplyVisibility();
+  };
+
+  // Preservar os astros e a iluminacao.
+  // Controles independentes de geometria.
+
+  const rg76Visibility = {
+    axes:true,
+    labels:true
+  };
+
+  function rg76ApplyVisibility(){
+
+    if(!mode3 || !rfFirst)return;
+
+    for(const plane of planes3.children){
+
+      // Plano de referencia estrutural.
+      if(!plane.dataset.level &&
+         !plane.dataset.km){
+
+        plane.style.visibility =
+          rg76Visibility.axes
+          ? '' : 'hidden';
+      }
+
+      for(const label of
+        plane.querySelectorAll('text')){
+
+        label.style.visibility =
+          rg76Visibility.labels
+          ? '' : 'hidden';
+      }
+    }
+  }
+
+  // Controles espelhados.
+  // Os controles originais continuam sendo
+  // a fonte do estado das camadas.
+
+  const rg76Layers = rdGet('rg76Layers');
+
+  const rg76Mirrors = [];
+
+  function rg76Group(name){
+
+    const details =
+      document.createElement('details');
+
+    const summary =
+      document.createElement('summary');
+
+    summary.textContent = name;
+    details.append(summary);
+    rg76Layers.append(details);
+
+    return details;
+  }
+
+  function rg76Mirror(parent,name,source){
+
+    if(!source || source.type!=='checkbox')
+      return;
+
+    const label =
+      document.createElement('label');
+
+    const cb =
+      document.createElement('input');
+
+    cb.type = 'checkbox';
+    cb.checked = source.checked;
+
+    cb.onchange = ()=>{
+
+      source.checked = cb.checked;
+
+      source.dispatchEvent(
+        new Event('change',{bubbles:true})
+      );
+
+      source.dispatchEvent(
+        new Event('input',{bubbles:true})
+      );
+
+      rg76Sync();
+      queue3();
+    };
+
+    label.append(
+      cb,document.createTextNode(name)
+    );
+
+    parent.append(label);
+
+    rg76Mirrors.push({cb,source});
+  }
+
+  function rg76Local(parent,name,key){
+
+    const label =
+      document.createElement('label');
+
+    const cb =
+      document.createElement('input');
+
+    cb.type = 'checkbox';
+    cb.checked = rg76Visibility[key];
+
+    cb.onchange = ()=>{
+      rg76Visibility[key] = cb.checked;
+      rg76ApplyVisibility();
+    };
+
+    label.append(
+      cb,document.createTextNode(name)
+    );
+
+    parent.append(label);
+  }
+
+  function rg76Registry(parent,id){
+
+    const layer = atlasRegistry.get(id);
+
+    if(!layer)return;
+
+    layer.controls.forEach((source,i)=>{
+
+      const name =
+        layer.controls.length===1
+        ? layer.name
+        : source.closest('label')
+            ?.textContent.trim()
+          || layer.name+' '+(i+1);
+
+      rg76Mirror(parent,name,source);
+    });
+  }
+
+  const rg76Reference =
+    rg76Group('0 - Referencia estrutural');
+
+  rg76Registry(rg76Reference,'0');
+
+  rg76Local(
+    rg76Reference,
+    'Eixos e grade estrutural',
+    'axes'
+  );
+
+  const rg76Astronomy =
+    rg76Group('1 - Astronomia');
+
+  rg76Registry(rg76Astronomy,'1.4');
+  rg76Registry(rg76Astronomy,'1.3');
+  rg76Registry(rg76Astronomy,'1.2');
+  rg76Registry(rg76Astronomy,'1.1');
+
+  rg76Local(
+    rg76Astronomy,
+    'Nomes e identificacoes',
+    'labels'
+  );
+
+  const rg76Atmosphere =
+    rg76Group('2 - Atmosfera');
+
+  for(const [name,km] of
+    [...reLayers].reverse()){
+
+    rg76Mirror(
+      rg76Atmosphere,
+      name,
+      rdGet('reLayer'+km)
+    );
+  }
+
+  rg76Mirror(
+    rg76Atmosphere,
+    'Iluminacao solar',
+    rdGet('reLight')
+  );
+
+  rg76Mirror(
+    rg76Atmosphere,
+    'Iluminacao lunar',
+    rdGet('rdMoonlight')
+  );
+
+  rg76Registry(rg76Atmosphere,'2.2');
+
+  const rg76Surface =
+    rg76Group('3 - Superficie');
+
+  rg76Registry(rg76Surface,'2');
+  rg76Registry(rg76Surface,'2.1');
+  rg76Registry(rg76Surface,'2.3');
+
+  rg76Mirror(
+    rg76Surface,
+    'Iluminacao urbana',
+    rdGet('rgUrban')
+  );
+
+  function rg76Sync(){
+
+    for(const {cb,source} of rg76Mirrors){
+      cb.checked = source.checked;
+      cb.disabled = source.disabled;
+    }
+  }
+
+  document.addEventListener(
+    'change',rg76Sync
+  );
+
+  document.addEventListener(
+    'input',rg76Sync
+  );
+
+  setInterval(rg76Sync,500);
+
+  // Reaplicar controles apos atualizar a cena.
+
+  const rg76PreviousRefresh = refresh3;
+
+  refresh3 = function(){
+    rg76PreviousRefresh();
+    rg76ApplyVisibility();
+  };
+
+  rdGet('rg76Fov').oninput = ()=>rfLayout();
+  rdGet('rg76Auto').onchange = ()=>rfLayout();
+
+  rdGet('rg76Reset').onclick = ()=>{
+
+    rdGet('rg76Fov').value = 70;
+    rdGet('rg76Auto').checked = true;
+
+    rfLayout();
+  };
+
+  // Restaurar a visibilidade estrutural.
+
+  const rg76PreviousStop = rfStop;
+
+  rfStop = function(){
+
+    rg76PreviousStop();
+
+    for(const plane of planes3.children){
+
+      plane.style.visibility = '';
+
+      for(const label of
+        plane.querySelectorAll('text')){
+
+        label.style.visibility = '';
+      }
+    }
+
+    queue3();
+  };
+
+  window.atlasRevG76 = ()=>({
+
+    versao:'RevG7.6',
+    camera:{...rfCam},
+    perspectiva:{...rg76State},
+    visibilidade:{...rg76Visibility},
+    data:getSimulatedDate().toISOString()
+
+  });
+
+  console.log('ATLAS RevG7.6 carregada');
+
+
+
+
+  // ATLAS_REVG78
+  // Projecao angular vinculada a camera terrestre.
+
+  const rg78Rad = Math.PI/180;
+
+  const rg78Style = document.createElement('style');
+
+  rg78Style.textContent = `
+    #rg78Sky {
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+    }
+
+    #mapwrap.rf-first.rg78-active
+    #atlasPlanes [data-level="Estrelas"] {
+      visibility:hidden !important;
+    }
+
+    #mapwrap.rf-first.rg78-active
+    #atlasPlanes .rg78-body-plane {
+      visibility:hidden !important;
+    }
+
+    #mapwrap.rf-first #atlasAxis {
+      box-shadow:none !important;
+      filter:none !important;
+    }
+
+    #mapwrap.rf-first #atlasPlanes path,
+    #mapwrap.rf-first #atlasPlanes line {
+      filter:none !important;
+    }
+
+    #rg78Controls label {
+      display:flex;
+      gap:6px;
+      align-items:center;
+      margin:5px 0;
+    }
+  `;
+
+  document.head.append(rg78Style);
+
+  const rg78Canvas = document.createElement('canvas');
+
+  rg78Canvas.id = 'rg78Sky';
+  rfSky.append(rg78Canvas);
+
+  const rg78Ctx = rg78Canvas.getContext('2d');
+
+  const rg78Controls =
+    document.createElement('details');
+
+  rg78Controls.id = 'rg78Controls';
+  rg78Controls.open = true;
+
+  rg78Controls.innerHTML = `
+    <summary>Ceu regional</summary>
+
+    <label>
+      <input type="checkbox" id="rg78Local" checked>
+      Perspectiva astronomica regional
+    </label>
+
+    <label>
+      <input type="checkbox" id="rg78Horizon" checked>
+      Limite do horizonte
+    </label>
+
+    <label>
+      <input type="checkbox" id="rg78Grid" checked>
+      Grade celeste regional
+    </label>
+
+    <output id="rg78Info"></output>
+  `;
+
+  rg76Panel.append(rg78Controls);
+
+  let rg78Catalog = [];
+  let rg78CatalogRef = null;
+  let rg78CatalogCount = 0;
+  let rg78DateKey = null;
+  let rg78State = null;
+
+  const rg78Bodies = [
+    ['Sun','Sol',696340],
+    ['Moon','Lua',1737.4],
+    ['Mercury','Mercúrio',2439.7],
+    ['Venus','Vênus',6051.8],
+    ['Mars','Marte',3389.5],
+    ['Jupiter','Júpiter',69911],
+    ['Saturn','Saturno',58232],
+    ['Uranus','Urano',25362],
+    ['Neptune','Netuno',24622],
+    ['Pluto','Plutão',1188.3]
+  ];
+
+  function rg78Shown(node){
+
+    if(!node)return false;
+
+    const style = getComputedStyle(node);
+
+    return style.display!=='none' &&
+      style.visibility!=='hidden';
+  }
+
+  function rg78Prepare(date){
+
+    const key = Math.floor(+date/60000);
+
+    if(
+      key===rg78DateKey &&
+      rg78CatalogRef===STARS[0] &&
+      rg78CatalogCount===STARS.length
+    )return;
+
+    const A = window.Astronomy;
+    const time = A.MakeTime(date);
+
+    const rotation =
+      A.Rotation_EQJ_EQD(time);
+
+    rg78Catalog = STARS.map(star=>{
+
+      const vector = A.VectorFromSphere(
+        new A.Spherical(
+          star.dec,star.ra*15,1
+        ),time
+      );
+
+      const eq = A.EquatorFromVector(
+        A.RotateVector(rotation,vector)
+      );
+
+      return {
+        ...star,
+        raDate:eq.ra,
+        decDate:eq.dec
+      };
+    });
+
+    rg78DateKey = key;
+    rg78CatalogRef = STARS[0];
+    rg78CatalogCount = STARS.length;
+  }
+
+  function rg78Frame(){
+
+    const active =
+      mode3 && rfFirst &&
+      rdGet('rg78Local').checked;
+
+    mapWrap.classList.toggle(
+      'rg78-active',active
+    );
+
+    rg78Canvas.hidden = !active;
+
+    if(!active || !window.Astronomy)return;
+
+    const A = window.Astronomy;
+
+    const w = mapWrap.clientWidth;
+    const h = mapWrap.clientHeight;
+
+    if(!w || !h)return;
+
+    const dpr = Math.min(
+      window.devicePixelRatio||1,2
+    );
+
+    if(
+      rg78Canvas.width!==Math.round(w*dpr) ||
+      rg78Canvas.height!==Math.round(h*dpr)
+    ){
+      rg78Canvas.width=Math.round(w*dpr);
+      rg78Canvas.height=Math.round(h*dpr);
+    }
+
+    const ctx = rg78Ctx;
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+
+    const geo = proj.invert(
+      [rfCam.x,rfCam.y]
+    );
+
+    if(!geo ||
+       !geo.every(Number.isFinite))return;
+
+    const lon = geo[0];
+    const lat = geo[1];
+    const date = getSimulatedDate();
+    const altitude = Math.max(0,rfCam.h);
+
+    const observer = new A.Observer(
+      lat,lon,altitude*1000
+    );
+
+    rg78Prepare(date);
+
+    // Norte e leste na projecao original.
+
+    const northPoint = proj([
+      lon,Math.min(89.9999,lat+.001)
+    ]);
+
+    let nx = northPoint[0]-rfCam.x;
+    let ny = northPoint[1]-rfCam.y;
+
+    let length = Math.hypot(nx,ny);
+
+    if(length<1e-9){
+      nx=0;
+      ny=-1;
+      length=1;
+    }
+
+    nx/=length;
+    ny/=length;
+
+    const ex=-ny;
+    const ey=nx;
+
+    // Extrair a mesma rotacao utilizada
+    // pela camera terrestre.
+    // Sem uma segunda orientacao independente.
+
+    const matrix = new DOMMatrix()
+      .rotateAxisAngle(
+        1,0,0,90+rfCam.pitch
+      )
+      .rotateAxisAngle(
+        0,0,1,-rfCam.yaw
+      );
+
+    const fov = rg76State.effectiveFov;
+
+    const focal = Math.max(
+      40,h/2/Math.tan(fov*rg78Rad/2)
+    );
+
+    const dip = Math.acos(
+      6371/(6371+altitude)
+    )/rg78Rad;
+
+    const horizon =
+      rdGet('rg78Horizon').checked
+      ? -dip : -90;
+
+    function screen(azimuth,elevation){
+
+      if(elevation<horizon)return null;
+
+      const az=azimuth*rg78Rad;
+      const el=elevation*rg78Rad;
+
+      const east=Math.sin(az)*Math.cos(el);
+      const north=Math.cos(az)*Math.cos(el);
+      const up=Math.sin(el);
+
+      const world = new DOMPoint(
+        east*ex+north*nx,
+        east*ey+north*ny,
+        up,0
+      );
+
+      const v = world.matrixTransform(matrix);
+
+      const depth = -v.z;
+
+      if(depth<=.001)return null;
+
+      const x=w/2+focal*v.x/depth;
+      const y=h/2+focal*v.y/depth;
+
+      if(!Number.isFinite(x+y))return null;
+
+      return {x,y,depth};
+    }
+
+    const rg79Latitude = lat*rg78Rad;
+
+    const rg79Sidereal = (
+      A.SiderealTime(date)*15+lon
+    )*rg78Rad;
+
+    function horizontal(ra,dec){
+
+      const hour =
+        rg79Sidereal-ra*15*rg78Rad;
+
+      const d = dec*rg78Rad;
+
+      const east =
+        -Math.cos(d)*Math.sin(hour);
+
+      const north =
+        Math.sin(d)*Math.cos(rg79Latitude)-
+        Math.cos(d)*Math.cos(hour)*
+        Math.sin(rg79Latitude);
+
+      const up =
+        Math.sin(d)*Math.sin(rg79Latitude)+
+        Math.cos(d)*Math.cos(hour)*
+        Math.cos(rg79Latitude);
+
+      return {
+        azimuth:(
+          Math.atan2(east,north)/
+          rg78Rad+360
+        )%360,
+
+        altitude:Math.asin(
+          Math.max(-1,Math.min(1,up))
+        )/rg78Rad
+      };
+    }
+
+    function equatorialPoint(ra,dec){
+
+      const hor=horizontal(ra,dec);
+
+      return screen(
+        hor.azimuth,hor.altitude
+      );
+    }
+
+    function bodyPosition(body){
+
+      const eq=A.Equator(
+        body,date,observer,true,true
+      );
+
+      const hor=horizontal(eq.ra,eq.dec);
+
+      return {
+        eq,hor,
+        point:screen(
+          hor.azimuth,hor.altitude
+        )
+      };
+    }
+
+    const sun = bodyPosition('Sun');
+
+    const density =
+      rgAtmosActive() &&
+      rdGet('reLight').checked
+      ? Math.exp(-altitude/8.5)*
+        rg74Clamp(
+          Number(rdGet('rdDensity').value)||0,
+          0,1
+        )
+      : 0;
+
+    const daylight =
+      rg74Smooth(
+        -18,5,sun.hor.altitude
+      )*density;
+
+    const starOpacity =
+      Math.max(.005,1-daylight);
+
+    // Nao alterar o fundo nem as mascaras
+    // atmosfericas aprovadas na RevG7.4.
+
+    function inScreen(p,margin=10){
+
+      return p &&
+        p.x>=-margin && p.x<=w+margin &&
+        p.y>=-margin && p.y<=h+margin;
+    }
+
+    function line(points,color,width=.7){
+
+      ctx.strokeStyle=color;
+      ctx.lineWidth=width;
+      ctx.beginPath();
+
+      let previous=null;
+
+      for(const p of points){
+
+        if(!p ||
+           Math.abs(p.x)>w*4 ||
+           Math.abs(p.y)>h*4){
+
+          previous=null;
+          continue;
+        }
+
+        if(!previous ||
+           Math.hypot(
+             p.x-previous.x,
+             p.y-previous.y
+           )>Math.max(w,h)){
+
+          ctx.moveTo(p.x,p.y);
+
+        }else{
+
+          ctx.lineTo(p.x,p.y);
+        }
+
+        previous=p;
+      }
+
+      ctx.stroke();
+    }
+
+    // Grade angular, sem teto plano.
+
+    if(rdGet('rg78Grid').checked){
+
+      ctx.globalAlpha=.35;
+
+      for(let dec=-60;dec<=60;dec+=30){
+
+        const points=[];
+
+        for(let ra=0;ra<=24;ra+=.2){
+          points.push(
+            equatorialPoint(ra%24,dec)
+          );
+        }
+
+        line(points,'#8893ad');
+      }
+
+      for(let ra=0;ra<24;ra+=2){
+
+        const points=[];
+
+        for(let dec=-90;dec<=90;dec+=3){
+          points.push(
+            equatorialPoint(ra,dec)
+          );
+        }
+
+        line(points,'#8893ad');
+      }
+    }
+
+    // Catalogo estelar original.
+    // Posicoes calculadas uma unica vez
+    // por quadro de observacao.
+
+    const positions = new Map();
+
+    
+    const showStars =
+      document.querySelector(
+        '[data-layer="stars"]'
+      ).checked &&
+      starsGroup.style.display !== 'none';
+
+    const showLabels=rg78Shown(labelsGroup);
+
+    ctx.globalAlpha=starOpacity;
+
+    let visible=0;
+
+    for(const star of rg78Catalog){
+
+      const p=equatorialPoint(
+        star.raDate,star.decDate
+      );
+
+      positions.set(star.name,p);
+
+      if(!inScreen(p))continue;
+
+      visible++;
+
+      if(showStars){
+
+        const mag=Number(
+          star.mag ?? star.magnitude
+        );
+
+        const radius=Number.isFinite(mag)
+          ? rg74Clamp(1.65-mag*.18,.4,2.5)
+          : star.bright ? 1.5 : .65;
+
+        ctx.fillStyle='#fffdf4';
+
+        ctx.beginPath();
+        ctx.arc(
+          p.x,p.y,radius,0,Math.PI*2
+        );
+        ctx.fill();
+      }
+
+      if(showLabels && star.bright){
+
+        ctx.font='10px sans-serif';
+        ctx.fillStyle='#d5d9e9';
+        ctx.fillText(
+          star.name,p.x+5,p.y-4
+        );
+      }
+    }
+
+    // Tracados completos do catalogo
+    // de constelacoes ja instalado.
+
+    function j2000Point(coordinate){
+
+      const time=A.MakeTime(date);
+
+      const vector=A.VectorFromSphere(
+        new A.Spherical(
+          coordinate[1],
+          coordinate[0],1
+        ),time
+      );
+
+      const eq=A.EquatorFromVector(
+        A.RotateVector(
+          A.Rotation_EQJ_EQD(time),
+          vector
+        )
+      );
+
+      return equatorialPoint(eq.ra,eq.dec);
+    }
+
+    function featureLines(features,color){
+
+      for(const feature of features){
+
+        const g=feature.geometry;
+
+        if(!g)continue;
+
+        let chains=[];
+
+        if(g.type==='LineString'){
+          chains=[g.coordinates];
+        }
+
+        if(g.type==='MultiLineString' ||
+           g.type==='Polygon'){
+          chains=g.coordinates;
+        }
+
+        if(g.type==='MultiPolygon'){
+          chains=g.coordinates.flat();
+        }
+
+        for(const chain of chains){
+          line(chain.map(j2000Point),color);
+        }
+      }
+    }
+
+    if(rg78Shown(constGroup)){
+
+      if(fullLines.length){
+
+        featureLines(fullLines,'#829bc8');
+
+      }else{
+
+        for(const chain of CONSTELLATIONS){
+
+          line(
+            chain.map(name=>
+              positions.get(name)
+            ),'#829bc8'
+          );
+        }
+      }
+    }
+
+    if(rg78Shown(rdGet('constellationBounds'))){
+      featureLines(fullBounds,'#636c92');
+    }
+
+    ctx.globalAlpha=1;
+
+    // Sol, Lua e planetas na mesma
+    // referencia angular das estrelas.
+
+    const bodyNames=new Set(
+      rg78Bodies.map(b=>b[1])
+    );
+
+    for(const plane of planes3.children){
+
+      plane.classList.toggle(
+        'rg78-body-plane',
+        bodyNames.has(plane.dataset.level)
+      );
+    }
+
+    for(const [body,name,radiusKm] of rg78Bodies){
+
+      const enabled=body==='Sun'
+        ? rg78Shown(sunLayer)
+        : body==='Moon'
+          ? rg78Shown(moonLayer)
+          : rg78Shown(planetLayer);
+
+      if(!enabled)continue;
+
+      let data;
+
+      try {
+        data=body==='Sun'
+          ? sun : bodyPosition(body);
+      } catch(error) {
+        continue;
+      }
+
+      const p=data.point;
+
+      if(!inScreen(p,100))continue;
+
+      const distanceKm=
+        data.eq.dist*149597870.7;
+
+      const angle=Math.atan2(
+        radiusKm,distanceKm
+      );
+
+      const radius=Math.max(
+        body==='Sun'||body==='Moon'
+          ? 1 : .85,
+        focal*Math.tan(angle)/p.depth
+      );
+
+      const disk=rg7Disks[body];
+
+      if(disk && radius>=2){
+
+        ctx.drawImage(
+          disk,
+          p.x-radius,p.y-radius,
+          radius*2,radius*2
+        );
+
+      }else{
+
+        ctx.fillStyle=body==='Mars'
+          ? '#e7a07b' : '#fffdf4';
+
+        ctx.beginPath();
+        ctx.arc(
+          p.x,p.y,radius,0,Math.PI*2
+        );
+        ctx.fill();
+      }
+
+      if(rg76Visibility.labels){
+
+        ctx.font='11px sans-serif';
+        ctx.fillStyle='#ddd';
+
+        ctx.fillText(
+          name,p.x+radius+4,p.y
+        );
+      }
+    }
+
+    rdGet('rg78Info').textContent =
+      lat.toFixed(3)+' / '+lon.toFixed(3)+
+      ' | Horizonte: '+(-dip).toFixed(2)+
+      ' graus | Estrelas: '+visible;
+
+    rg78State={
+      latitude:lat,
+      longitude:lon,
+      altitudeKm:altitude,
+      fov,
+      horizonDip:dip,
+      visibleStars:visible,
+      catalogSize:rg78Catalog.length
+    };
+  }
+
+  // Atualizacao sincronizada com o navegador.
+
+  let rg78Queued=false;
+  let rg78Error=false;
+
+  function rg78Queue(){
+
+    if(rg78Queued)return;
+
+    rg78Queued=true;
+
+    requestAnimationFrame(()=>{
+
+      rg78Queued=false;
+
+      try{
+
+        rg78Frame();
+
+      }catch(error){
+
+        if(!rg78Error){
+          console.error('RevG7.8:',error);
+          rg78Error=true;
+        }
+
+        mapWrap.classList.remove('rg78-active');
+        rg78Canvas.hidden=true;
+      }
+    });
+  }
+
+  const rg78PreviousLayout=rfLayout;
+
+  rfLayout=function(){
+    rg78PreviousLayout();
+    rg78Queue();
+  };
+
+  const rg78PreviousRefresh=refresh3;
+
+  refresh3=function(){
+    rg78PreviousRefresh();
+    rg78Queue();
+  };
+
+  const rg78PreviousStop=rfStop;
+
+  rfStop=function(){
+
+    rg78PreviousStop();
+
+    mapWrap.classList.remove('rg78-active');
+    rg78Canvas.hidden=true;
+  };
+
+  document.addEventListener(
+    'change',rg78Queue
+  );
+
+  document.addEventListener(
+    'input',rg78Queue
+  );
+
+  setInterval(()=>{
+
+    if(mode3&&rfFirst)rg78Queue();
+
+  },250);
+
+  window.atlasRevG78=()=>({
+    versao:'RevG7.8',
+    camera:{...rfCam},
+    ceuRegional:rg78State,
+    data:getSimulatedDate().toISOString()
+  });
+
+  console.log('ATLAS RevG7.8 carregada');
+
+
+
+  // ATLAS_REVG79
+  // Correcao visual sem alterar a camera.
+
+  const rg79Style =
+    document.createElement('style');
+
+  rg79Style.textContent = `
+
+    /* Referencias estruturais:
+       visiveis somente pela face superior. */
+
+    #mapwrap.rf-first
+    #atlasPlanes > .atlas-plane:not([data-level]):not([data-km]) {
+
+      backface-visibility:hidden !important;
+      -webkit-backface-visibility:hidden !important;
+
+    }
+
+    #mapwrap.rf-first
+    #atlasPlanes .rg79Reference {
+
+      backface-visibility:hidden !important;
+      -webkit-backface-visibility:hidden !important;
+
+    }
+
+    /* Impedir preenchimentos estruturais
+       de cobrirem o terreno. */
+
+    #mapwrap.rf-first
+    #atlasPlanes .rg79Reference polygon,
+
+    #mapwrap.rf-first
+    #atlasPlanes .rg79Reference path {
+
+      fill:none !important;
+      filter:none !important;
+
+    }
+
+    /* Sem modificar a textura terrestre,
+       a atmosfera ou a luz solar. */
+
+    #rg78Sky {
+
+      display:block;
+      opacity:1;
+      background:transparent;
+
+    }
+
+    #rg78Sky[hidden] {
+
+      display:none !important;
+
+    }
+
+  `;
+
+  document.head.append(rg79Style);
+
+  function rg79References(){
+
+    if(!mode3 || !rfFirst)return;
+
+    for(const plane of planes3.children){
+
+      const structural =
+        !plane.dataset.level &&
+        !plane.dataset.km;
+
+      plane.classList.toggle(
+        'rg79Reference',structural
+      );
+    }
+  }
+
+  const rg79PreviousRefresh=refresh3;
+
+  refresh3=function(){
+
+    rg79PreviousRefresh();
+    rg79References();
+
+  };
+
+  const rg79PreviousLayout=rfLayout;
+
+  rfLayout=function(){
+
+    rg79PreviousLayout();
+    rg79References();
+
+  };
+
+  // Diagnostico independente das estrelas.
+
+  window.atlasRevG79=()=>({
+
+    versao:'RevG7.9',
+
+    catalogo:STARS.length,
+
+    estrelasCalculadas:rg78Catalog.length,
+
+    camadaEstelar:
+      document.querySelector(
+        '[data-layer="stars"]'
+      ).checked,
+
+    canvasVisivel:!rg78Canvas.hidden,
+
+    dimensoes:[
+      rg78Canvas.width,
+      rg78Canvas.height
+    ],
+
+    ceuRegional:rg78State,
+
+    perspectiva:{...rg76State},
+
+    camera:{...rfCam},
+
+    data:getSimulatedDate().toISOString()
+
+  });
+
+  console.log('ATLAS RevG7.9 carregada');
 
 
   syncCountry21();
