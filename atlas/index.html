@@ -231,6 +231,112 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(28px, 4vw
 
 .rf-search{display:flex;gap:4px;align-items:center}.rf-search input{min-width:0;flex:1}.rf-search button{flex:none}#rfHud,#rfBack{position:absolute;left:12px;bottom:12px;z-index:3900;background:#101526dd;color:#eee;padding:8px;border:1px solid #8871aa;border-radius:8px}#rfHud output,#rfHud small{display:block;margin-top:5px}#rfHud[hidden],#rfBack[hidden]{display:none}#rfSky{display:none;position:absolute;inset:0;pointer-events:none}.rf-first #rfSky{display:block}.rf-first #atlas3dHint,.rf-first #atlasAxis{display:none!important}.rf-first #atlasScene{pointer-events:none}.rf-first #map{pointer-events:none!important}.rf-first #atlasPlanes{pointer-events:none}.sun-dot{fill:#fff9e9}
 </style>
+
+<style id="rg5Optics">
+
+/* Pontos luminosos, sem volumes exagerados. */
+
+#stars circle {
+    r: calc(var(--star-radius, 1px) * .65 / var(--atlas-zoom, 1));
+}
+
+#stars .star-bright {
+    filter: drop-shadow(0 0 1px #ffffff);
+}
+
+#sun {
+    fill: #fffdf5 !important;
+    stroke: none !important;
+    filter: drop-shadow(0 0 4px #fff5ce);
+}
+
+#moon {
+    fill: #d1d0c9 !important;
+    stroke: none !important;
+}
+
+.rg5-planet {
+    stroke: none !important;
+    filter: drop-shadow(0 0 .8px currentColor);
+}
+
+#rg5OpticalPanel {
+    position: absolute;
+    right: 12px;
+    bottom: 30px;
+    width: 190px;
+    padding: 10px;
+    background: #080a12ed;
+    color: #eee;
+    border: 1px solid #76668c;
+    border-radius: 8px;
+    z-index: 3901;
+}
+
+#rg5OpticalPanel[hidden] {
+    display: none;
+}
+
+#rg5OpticalPanel header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#rg5OpticalPanel canvas {
+    display: block;
+    width: 100%;
+    background: #000;
+    margin: 8px 0;
+}
+
+#rg5OpticalPanel small {
+    display: block;
+    font-size: 10px;
+    opacity: .75;
+}
+
+</style>
+
+
+<style id="rg6Optics">
+
+/* O disco escuro da Lua deixa de ocultar o fundo. */
+
+#moon, #v3-moon {
+    fill: transparent !important;
+    stroke: none !important;
+    filter: none !important;
+}
+
+#moonShadow, #v3-moonShadow {
+    display: none !important;
+}
+
+#moonPhase, #v3-moonPhase {
+    fill: url(#rg6LunarTexture) !important;
+    stroke: none !important;
+    filter: none !important;
+}
+
+#v3-moonPhase {
+    fill: url(#v3-rg6LunarTexture) !important;
+}
+
+#sun, #v3-sun {
+    fill: #fffdf5 !important;
+    stroke: none !important;
+    filter: none !important;
+}
+
+.rg6-optical {
+    pointer-events: none;
+    stroke: none !important;
+    filter: none !important;
+}
+
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -270,7 +376,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(28px, 4vw
             <g id="skyGroup" clip-path="url(#mapclip)" pointer-events="none">
               <image id="solarLight" x="0" y="0" width="800" height="800" preserveAspectRatio="none" style="pointer-events:none" />
               <image id="nightShadow" x="0" y="0" width="800" height="800" preserveAspectRatio="none" style="pointer-events:none" />
-              <g id="constellationBounds"></g><g id="constellations"></g>
+              <image id="rgNight" x="28" y="28" width="744" height="744" preserveAspectRatio="none" pointer-events="none" style="mix-blend-mode:screen;display:none"/><g id="constellationBounds"></g><g id="constellations"></g>
               <g id="stars"></g>
               <g id="starLabels"></g><g id="zodiacNames"></g><g id="zodiacArt"></g>
               <g id="revbSigns" pointer-events="none"></g><g id="revbHouses" pointer-events="none"></g><g id="revbAspects" pointer-events="none"></g><g id="revbCompare" pointer-events="none"></g><g id="planetLayer"></g>
@@ -458,7 +564,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(28px, 4vw
         <h2 id="chooseCountryTitle" style="font-family:var(--f-display); font-weight:400; font-size:26px; margin-bottom:6px;">Escolha um país</h2>
         <p id="chooseCountryHelp" style="color:var(--muted); margin-bottom:18px; max-width:56ch;">Clique no mapa ou use a busca.</p>
       </div>
-      <section class="layerbox"><div class="layerhead"><strong>Mapa astral · tropical</strong></div><details><summary>Iluminação experimental</summary><label><input type="checkbox" id="rcAtmos" checked> Atmosfera (ofuscar estrelas)</label><label><input type="checkbox" id="reLight" checked> Luz solar (superfície)</label><label><input type="checkbox" id="rbWarm" checked> Crepúsculo alaranjado</label><label><input type="checkbox" id="rbMoonlight"> Luz lunar aproximada</label><label>Intensidade da sombra <input id="rbIntensity" type="range" min="0" max="1" step=".05" value="1"></label><label>Densidade visual da atmosfera <input id="rdDensity" type="range" min="0" max="2" step=".1" value="1"></label><div id="reAtmosLayers"></div><label>Ampliação vertical <input id="reVertical" type="range" min="1" max="20" value="4"></label><small>Altitude em km; densidade de referência aproximada. Energia não calculada.</small><p>Black Marble: textura noturna ainda não instalada.</p></details><details><summary>Referências e auditoria</summary><p>Inspiração conceitual: Mestre Bob Navarro, Lúcifer: Onde a Verdade é a Lei. Astronomia: Astronomy Engine; catálogo D3 Celestial J2000. Precessão e nutação: rotação EQJ→EQD. Movimento próprio e variação temporal de brilho: não disponíveis no catálogo instalado. Interpretações separadas dos cálculos.</p></details></section><section class="layerbox" id="atlasExplorer"><div class="layerhead"><strong>Explorador do Atlas</strong><span>−∞ ← 0 → +∞</span></div><div id="atlasLayers"></div><div class="layergrid"><label class="layeritem"><input id="atlasStarDots" type="checkbox" checked> Estrelas (pontos)</label><label class="layeritem"><input id="zBounds" type="checkbox"> Limites celestes</label><label class="layeritem"><input id="zLines" type="checkbox" checked> Traçados</label><label class="layeritem"><input id="zNames" type="checkbox" checked> Nomes das constelações</label><label class="layeritem"><input id="zArt" type="checkbox"> Símbolos zodiacais</label><label class="layeritem"><input id="starNames" type="checkbox"> Nomes das estrelas</label></div><div id="atlasSelection" class="readout-box">Toque ou clique no mapa.</div><p style="font-size:11px;color:var(--muted)">Camadas lógicas; distâncias e brilho são dados, não alturas físicas do disco.</p></section><div id="countryInfo" class="info-box"></div>
+      <section class="layerbox"><div class="layerhead"><strong>Mapa astral · tropical</strong></div><details><summary>Iluminação experimental</summary><label><input type="checkbox" id="rcAtmos" checked> Atmosfera (ofuscar estrelas)</label><label><input type="checkbox" id="reLight" checked> Luz solar (superfície)</label><label><input type="checkbox" id="rbWarm" checked> Crepúsculo alaranjado</label><label><input type="checkbox" id="rbMoonlight" checked> Luz lunar aproximada</label><label>Intensidade da sombra <input id="rbIntensity" type="range" min="0" max="1" step=".05" value="1"></label><label>Densidade visual da atmosfera <input id="rdDensity" type="range" min="0" max="2" step=".1" value="1"></label><div id="reAtmosLayers"></div><label>Ampliação vertical <input id="reVertical" type="range" min="1" max="20" value="4"></label><small>Altitude em km; densidade de referência aproximada. Energia não calculada.</small><p>Black Marble: iluminação urbana NASA 2016. Representação óptica aproximada.</p></details><details><summary>Referências e auditoria</summary><p>Inspiração conceitual: Mestre Bob Navarro, Lúcifer: Onde a Verdade é a Lei. Astronomia: Astronomy Engine; catálogo D3 Celestial J2000. Precessão e nutação: rotação EQJ→EQD. Movimento próprio e variação temporal de brilho: não disponíveis no catálogo instalado. Interpretações separadas dos cálculos.</p></details></section><section class="layerbox" id="atlasExplorer"><div class="layerhead"><strong>Explorador do Atlas</strong><span>−∞ ← 0 → +∞</span></div><div id="atlasLayers"></div><div class="layergrid"><label class="layeritem"><input id="atlasStarDots" type="checkbox" checked> Estrelas (pontos)</label><label class="layeritem"><input id="zBounds" type="checkbox"> Limites celestes</label><label class="layeritem"><input id="zLines" type="checkbox" checked> Traçados</label><label class="layeritem"><input id="zNames" type="checkbox" checked> Nomes das constelações</label><label class="layeritem"><input id="zArt" type="checkbox"> Símbolos zodiacais</label><label class="layeritem"><input id="starNames" type="checkbox"> Nomes das estrelas</label></div><div id="atlasSelection" class="readout-box">Toque ou clique no mapa.</div><p style="font-size:11px;color:var(--muted)">Camadas lógicas; distâncias e brilho são dados, não alturas físicas do disco.</p></section><div id="countryInfo" class="info-box"></div>
     </section>
   </main>
   
@@ -821,6 +927,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(28px, 4vw
     const W = RES, H = RES;
     const shd = sctx.createImageData(W, H), lit=sctx.createImageData(W,H), mask=sctx.createImageData(W,H);
     const geoGrid = getShadowGeoGrid();
+    rgNightFrame(date);
     const sun = sunEquatorial(date);
     const sidereal = gastDeg(date);
     const sunPoint = equatorialToMap(sun.ra, sun.dec, date);
@@ -844,25 +951,83 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(28px, 4vw
         const cosZenith = Math.sin(lat) * Math.sin(sunDecRad)
           + Math.cos(lat) * Math.cos(sunDecRad) * Math.cos(hourAngle);
         const elevation = Math.asin(clamp(cosZenith, -1, 1)) * 180 / Math.PI;
-        let alpha;
-        if (shadowMode === "simple") {
-          alpha = (1 - smoothstep(-18, -6, elevation)) * 190;
-        } else {
-          // Faixas técnicas de crepúsculo: civil, náutico e astronômico.
-          if (elevation >= 0) alpha = 0;
-          else if (elevation >= -6) alpha = 42;
-          else if (elevation >= -12) alpha = 88;
-          else if (elevation >= -18) alpha = 138;
-          else alpha = 195;
-        }
-        const lunarLight=me?0.12*ml*Math.max(0,Math.sin(lat)*Math.sin(me.dec*Math.PI/180)+Math.cos(lat)*Math.cos(me.dec*Math.PI/180)*Math.cos(lon-(me.ra-sidereal)*Math.PI/180)):0;
+
+        // RevG4: composicao optica da superficie.
         const idx = (y * W + x) * 4;
-        const density=Number(document.getElementById("rdDensity").value); const warm=document.getElementById("rbWarm").checked ? Math.min(1,density*Math.max(0,1-Math.abs(elevation+2)/12)) : 0; if(shadowMode==="simple")alpha=210*(1-smoothstep(-18,2,elevation));
-        lit.data[idx]=255;lit.data[idx+1]=Math.round(240-100*warm);lit.data[idx+2]=Math.round(205-150*warm);lit.data[idx+3]=Math.round(45*smoothstep(-6,35,elevation)+100*warm);mask.data[idx]=mask.data[idx+1]=mask.data[idx+2]=255;mask.data[idx+3]=Math.round(255*(1-smoothstep(-18,0,elevation)));
-        shd.data[idx] = 3;
-        shd.data[idx + 1] = 6;
-        shd.data[idx + 2] = 22;
-        shd.data[idx + 3] = Math.round(alpha*Number(document.getElementById("rbIntensity").value)*(1-lunarLight));
+
+        const atmosphere = rgAtmosActive();
+
+        const intensity = clamp(
+          Number(rdGet("rbIntensity").value),0,1
+        );
+
+        const density = Number(
+          rdGet("rdDensity").value
+        );
+
+        // Iluminacao solar conforme altura do Sol.
+        let daylight;
+
+        if(shadowMode === "simple"){
+          daylight = smoothstep(-18,8,elevation);
+        }else{
+          if(elevation >= 0) daylight = 1;
+          else if(elevation >= -6) daylight = .40;
+          else if(elevation >= -12) daylight = .10;
+          else if(elevation >= -18) daylight = .015;
+          else daylight = 0;
+        }
+
+        // Lua: fase e altura acima do horizonte.
+        const moonAltitude = me ? Math.max(0,
+          Math.sin(lat)*Math.sin(me.dec*Math.PI/180)
+          + Math.cos(lat)*Math.cos(me.dec*Math.PI/180)
+          * Math.cos(lon-(me.ra-sidereal)*Math.PI/180)
+        ) : 0;
+
+        const moonlight = .055 * ml * moonAltitude;
+
+        const visibleLight = clamp(
+          daylight + moonlight*(1-daylight),0,1
+        );
+
+        // Fundo noturno praticamente preto.
+        shd.data[idx] = 0;
+        shd.data[idx+1] = 0;
+        shd.data[idx+2] = 2;
+
+        shd.data[idx+3] = atmosphere
+          ? Math.round(255*(1-visibleLight)*intensity)
+          : 0;
+
+        // Crepusculo localizado, sem laranja residual
+        // durante a noite profunda.
+        const twilight = atmosphere && rdGet("rbWarm").checked
+          ? clamp(
+              smoothstep(-18,-4,elevation)
+              * (1-smoothstep(-4,10,elevation))
+              * density,0,1
+            )
+          : 0;
+
+        lit.data[idx] = 255;
+        lit.data[idx+1] = Math.round(240-110*twilight);
+        lit.data[idx+2] = Math.round(220-185*twilight);
+
+        lit.data[idx+3] = Math.round(
+          18*smoothstep(0,35,elevation)
+          + 85*twilight
+        );
+
+        // Mascara celeste independente da superficie.
+        mask.data[idx] = 255;
+        mask.data[idx+1] = 255;
+        mask.data[idx+2] = 255;
+
+        mask.data[idx+3] = Math.round(
+          255*(1-smoothstep(-18,0,elevation))
+        );
+
       }
     }
     sctx.putImageData(shd, 0, 0);
@@ -1806,7 +1971,7 @@ sunMoveCheckbox.addEventListener("change", () => {
   let rcAxis='ASC',rcNatal=null,rcLast=null;
   for(const [n,c] of [['ASC','#e7ae59'],['DSC','#71bca0'],['MC','#a58ce6'],['IC','#6b9bdf']]){const b=document.createElement('button');b.type='button';b.textContent=n;b.style.color=c;b.onclick=()=>{rcAxis=n;document.getElementById('rbSigns').checked=true;update();};document.getElementById('rcAxes').append(b);}
   document.getElementById('rcNatal').onclick=()=>{if(rcLast)rcNatal=rcLast.map(b=>({...b}));update();};document.getElementById('rcClear').onclick=()=>{rcNatal=null;update();};document.getElementById('rcReading').onchange=()=>update();
-  function rcExtras(date){const A=window.Astronomy;const lunar=document.getElementById('rcLunar');if(lunar.open){const jdn=Math.floor(date.getTime()/86400000+2440587.5+0.5),d=jdn-584283,mod=(x,n)=>((x%n)+n)%n;const names=['Imix','Ik’','Ak’bal','K’an','Chikchan','Kimi','Manik’','Lamat','Muluk','Ok','Chuwen','Eb’','B’en','Ix','Men','Kib’','Kab’an','Etz’nab’','Kawak','Ajaw'];let text='Tzolk’in: '+(mod(d+3,13)+1)+' '+names[mod(d+19,20)]+'\nData UTC: '+date.toISOString().slice(0,10);try{const phase=A.MoonPhase(date);text+='\nFase lunar: '+['Nova','Crescente','Quarto crescente','Gibosa crescente','Cheia','Gibosa minguante','Quarto minguante','Minguante'][Math.floor((phase+22.5)/45)%8]+' · '+phase.toFixed(1)+'°';}catch(e){text+='\nFase indisponível';}document.getElementById('rcLunarOut').textContent=text;}for(const id of ['stars','starLabels','constellations','constellationBounds','zodiacNames','zodiacArt']){const el=rdGet(id);el.style.opacity=1;if(rdGet('rcAtmos').checked && id!=='stars' && id!=='starLabels')el.setAttribute('mask','url(#reStarMask)');else el.removeAttribute('mask');}rfStars(date);rdGet('reDateSummary').textContent=date.toLocaleString('pt-BR');}
+  function rcExtras(date){const A=window.Astronomy;const lunar=document.getElementById('rcLunar');if(lunar.open){const jdn=Math.floor(date.getTime()/86400000+2440587.5+0.5),d=jdn-584283,mod=(x,n)=>((x%n)+n)%n;const names=['Imix','Ik’','Ak’bal','K’an','Chikchan','Kimi','Manik’','Lamat','Muluk','Ok','Chuwen','Eb’','B’en','Ix','Men','Kib’','Kab’an','Etz’nab’','Kawak','Ajaw'];let text='Tzolk’in: '+(mod(d+3,13)+1)+' '+names[mod(d+19,20)]+'\nData UTC: '+date.toISOString().slice(0,10);try{const phase=A.MoonPhase(date);text+='\nFase lunar: '+['Nova','Crescente','Quarto crescente','Gibosa crescente','Cheia','Gibosa minguante','Quarto minguante','Minguante'][Math.floor((phase+22.5)/45)%8]+' · '+phase.toFixed(1)+'°';}catch(e){text+='\nFase indisponível';}document.getElementById('rcLunarOut').textContent=text;}for(const id of ['stars','starLabels','constellations','constellationBounds','zodiacNames','zodiacArt']){const el=rdGet(id);el.style.opacity=1;if(rgAtmosActive() && id!=='stars' && id!=='starLabels')el.setAttribute('mask','url(#reStarMask)');else el.removeAttribute('mask');}rfStars(date);rdGet('reDateSummary').textContent=date.toLocaleString('pt-BR');}
   document.getElementById('rcAtmos').onchange=()=>update();document.getElementById('rcLunar').ontoggle=()=>update();
   document.getElementById('rbAstral').dataset.ready='1';for(const id of ['rbSigns','rbHouses','rbAspects','rbWarm','rbMoonlight','rbIntensity','observerLat','observerLon'])document.getElementById(id).addEventListener('change',()=>update());document.getElementById('rbAstral').addEventListener('toggle',()=>refreshRevB(getSimulatedDate()));
 
@@ -1839,21 +2004,1911 @@ sunMoveCheckbox.addEventListener("change", () => {
   const rfHud=document.createElement('div');rfHud.id='rfHud';rfHud.hidden=true;rfHud.innerHTML='<button type="button" id="rfStructural">Visão estrutural</button><button type="button" id="rfLook">Capturar mouse</button><output id="rfPosition"></output><small>WASD · Espaço ↑ · Shift ↓ · Esc libera mouse</small>';mapWrap.append(rfHud);
   const rfBack=document.createElement('button');rfBack.textContent='Primeira pessoa';rfBack.hidden=true;rfBack.id='rfBack';mapWrap.append(rfBack);
   const rfSky=document.createElement('div');rfSky.id='rfSky';mapWrap.prepend(rfSky);
-  function rfStart(){const lat=Number(rdGet('observerLat').value),lon=Number(rdGet('observerLon').value),p=proj([lon,lat]);rfCam={x:p[0],y:p[1],h:1,yaw:0,pitch:0,speed:40};rfHud.hidden=false;rfBack.hidden=true;mapWrap.classList.add('rf-first');miniSky.hidden=false;queueMini();}
+  function rfStart(){const lat=Number(rdGet('observerLat').value),lon=Number(rdGet('observerLon').value),p=proj([lon,lat]);rfCam={x:p[0],y:p[1],h:1,yaw:0,pitch:0,speed:rfCam.speed};rfHud.hidden=false;rfBack.hidden=true;mapWrap.classList.add('rf-first');miniSky.hidden=false;queueMini();}
   function rfStop(){rfKeys.clear();rfHud.hidden=true;rfBack.hidden=true;mapWrap.classList.remove('rf-first');scene3.style.transform='';scene3.style.transformOrigin='';if(document.pointerLockElement===mapWrap)document.exitPointerLock();}
-  function rfLayout(){const size=Math.min(mapWrap.clientWidth,mapWrap.clientHeight)*.78, k=size/800, ground=-heights3.Território*size*.15, z=ground+rfCam.h/20015*372*k;const f=Math.max(180,mapWrap.clientHeight*.75);scene3.style.transformOrigin='50% 50% 0';scene3.style.transform=`translate(-50%,-50%) perspective(${f}px) translateZ(${f}px) rotateX(${90+rfCam.pitch}deg) rotateZ(${-rfCam.yaw}deg) translate3d(${(400-rfCam.x)*k}px,${(400-rfCam.y)*k}px,${-z}px)`;const geo=proj.invert([rfCam.x,rfCam.y]);const layer=reLayers.find(q=>rfCam.h<=q[1]);rdGet('rfPosition').textContent=`${geo[1].toFixed(3)}°, ${geo[0].toFixed(3)}° · ${rfCam.h.toFixed(2)} km · ${layer?layer[0]:'Acima das camadas'} · ${rfCam.speed.toFixed(0)} km/s (visual)`;const d=getSimulatedDate(),a=SunCalc.getPosition(d,geo[1],geo[0]).altitude*180/Math.PI;const density=rdGet('rcAtmos').checked&&rdGet('reLight').checked?Math.exp(-rfCam.h/18)*Number(rdGet('rdDensity').value):0;const day=smoothstep(-18,5,a)*density;rfSky.style.background=`linear-gradient(rgb(${Math.round(6+30*day)},${Math.round(8+85*day)},${Math.round(20+145*day)}),rgb(${Math.round(6+95*day)},${Math.round(8+130*day)},${Math.round(20+160*day)}))`;}
+  function rfLayout(){const size=Math.min(mapWrap.clientWidth,mapWrap.clientHeight)*.78, k=size/800, ground=-heights3.Território*size*.15, z=ground+rfCam.h/20015*372*k;const f=Math.max(180,mapWrap.clientHeight*.75);scene3.style.transformOrigin='50% 50% 0';scene3.style.transform=`translate(-50%,-50%) perspective(${f}px) translateZ(${f}px) rotateX(${90+rfCam.pitch}deg) rotateZ(${-rfCam.yaw}deg) translate3d(${(400-rfCam.x)*k}px,${(400-rfCam.y)*k}px,${-z}px)`;const geo=proj.invert([rfCam.x,rfCam.y]);const layer=reLayers.find(q=>rfCam.h<=q[1]);rdGet('rfPosition').textContent=`${geo[1].toFixed(3)}°, ${geo[0].toFixed(3)}° · ${rfCam.h.toFixed(2)} km · ${layer?layer[0]:'Acima das camadas'} · ${rfCam.speed.toFixed(0)} km/s (visual)`;const d=getSimulatedDate(),a=SunCalc.getPosition(d,geo[1],geo[0]).altitude*180/Math.PI;const density=rgAtmosActive()&&rdGet('reLight').checked?Math.exp(-Math.max(0,rfCam.h)/18)*Number(rdGet('rdDensity').value):0;const day=smoothstep(-18,5,a)*density;rfSky.style.background=`linear-gradient(rgb(${Math.round(6+30*day)},${Math.round(8+85*day)},${Math.round(20+145*day)}),rgb(${Math.round(6+95*day)},${Math.round(8+130*day)},${Math.round(20+160*day)}))`;}
   rdGet('rfStructural').onclick=()=>{rfFirst=false;rfStop();rfBack.hidden=false;reset3();};rfBack.onclick=()=>{rfFirst=true;rfStart();layout3();};rdGet('rfLook').onclick=()=>{mapWrap.requestPointerLock?.();};
-  document.addEventListener('mousemove',e=>{if(!rfFirst||document.pointerLockElement!==mapWrap)return;rfCam.yaw+=e.movementX*.15;rfCam.pitch=clamp(rfCam.pitch-e.movementY*.15,-89,89);rfLayout();});
+  document.addEventListener('mousemove',e=>{if(!rfFirst||document.pointerLockElement!==mapWrap)return;rfCam.yaw-=e.movementX*.15;rfCam.pitch=clamp(rfCam.pitch+e.movementY*.15,-89,89);rfLayout();});
   const rfEditable=e=>e.target.closest?.('input,textarea,select,[contenteditable=true]');
   document.addEventListener('keydown',e=>{if(!mode3||!rfFirst||rfEditable(e)||e.ctrlKey||e.metaKey||e.altKey)return;if(['KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight'].includes(e.code)){e.preventDefault();rfKeys.add(e.code);}});document.addEventListener('keyup',e=>rfKeys.delete(e.code));window.addEventListener('blur',()=>rfKeys.clear());document.addEventListener('focusin',e=>{if(rfEditable(e))rfKeys.clear();});
-  mapWrap.addEventListener('wheel',e=>{if(!rfFirst||!mode3||e.target.closest('input,select,button,#universalSearch,#timeOverlay,#atlasHeightPanel,#atlasVisualPanel,#atlasObjectPanel,#atlasLayerPanel'))return;e.preventDefault();rfCam.speed=clamp(rfCam.speed*Math.exp(-e.deltaY*.002),.1,10000);rfLayout();},{passive:false});
-  function rfFrame(t){const dt=Math.min(.05,(t-rfLast)/1000);rfLast=t;if(mode3&&rfFirst&&rfKeys.size){const a=rfCam.yaw*Math.PI/180,v=rfCam.speed*dt*372/20015,forward=Number(rfKeys.has('KeyW'))-Number(rfKeys.has('KeyS')),side=Number(rfKeys.has('KeyD'))-Number(rfKeys.has('KeyA'));rfCam.x+=v*(side*Math.cos(a)+forward*Math.sin(a));rfCam.y+=v*(side*Math.sin(a)-forward*Math.cos(a));const r=Math.hypot(rfCam.x-400,rfCam.y-400);if(r>R){rfCam.x=400+(rfCam.x-400)*R/r;rfCam.y=400+(rfCam.y-400)*R/r;}rfCam.h=Math.max(0,rfCam.h+rfCam.speed*dt*(Number(rfKeys.has('Space'))-Number(rfKeys.has('ShiftLeft')||rfKeys.has('ShiftRight'))));rfLayout();}requestAnimationFrame(rfFrame);}requestAnimationFrame(rfFrame);
-  function rfStars(date){const active=rdGet('rcAtmos').checked;for(const group of [starsGroup,labelsGroup])for(const el of group.children){const x=Number(el.getAttribute(el.tagName.toLowerCase()==='circle'?'cx':'x')),y=Number(el.getAttribute(el.tagName.toLowerCase()==='circle'?'cy':'y'));if(!active){el.style.opacity='';continue;}const geo=proj.invert([x,y]);if(!geo||!geo.every(Number.isFinite))continue;const a=SunCalc.getPosition(date,geo[1],geo[0]).altitude*180/Math.PI;el.style.opacity=String(1-smoothstep(-18,0,a));}}
+  mapWrap.addEventListener('wheel',e=>{if(!rfFirst||!mode3||e.target.closest('input,select,button,#universalSearch,#timeOverlay,#atlasHeightPanel,#atlasVisualPanel,#atlasObjectPanel,#atlasLayerPanel'))return;e.preventDefault();rfCam.speed=clamp(rfCam.speed*Math.exp(-e.deltaY*.002),.001,10000);rfLayout();},{passive:false});
+  function rfFrame(t){const dt=Math.min(.05,(t-rfLast)/1000);rfLast=t;if(mode3&&rfFirst&&rfKeys.size){const a=rfCam.yaw*Math.PI/180,v=rfCam.speed*dt*372/20015,forward=Number(rfKeys.has('KeyW'))-Number(rfKeys.has('KeyS')),side=Number(rfKeys.has('KeyD'))-Number(rfKeys.has('KeyA'));rfCam.x+=v*(side*Math.cos(a)+forward*Math.sin(a));rfCam.y+=v*(side*Math.sin(a)-forward*Math.cos(a));const r=Math.hypot(rfCam.x-400,rfCam.y-400);if(r>R){rfCam.x=400+(rfCam.x-400)*R/r;rfCam.y=400+(rfCam.y-400)*R/r;}rfCam.h=Math.max(-11,rfCam.h+rfCam.speed*dt*(Number(rfKeys.has('Space'))-Number(rfKeys.has('ShiftLeft')||rfKeys.has('ShiftRight'))));rfLayout();}requestAnimationFrame(rfFrame);}requestAnimationFrame(rfFrame);
+  function rfStars(date){const active=rgAtmosActive();for(const group of [starsGroup,labelsGroup])for(const el of group.children){const x=Number(el.getAttribute(el.tagName.toLowerCase()==='circle'?'cx':'x')),y=Number(el.getAttribute(el.tagName.toLowerCase()==='circle'?'cy':'y'));if(!active){el.style.opacity='';continue;}const geo=proj.invert([x,y]);if(!geo||!geo.every(Number.isFinite))continue;const a=SunCalc.getPosition(date,geo[1],geo[0]).altitude*180/Math.PI;el.style.opacity=String(.65*(1-smoothstep(-18,0,a))*(1-rgPollution(x,y)));}}
   const rfOpt=document.createElement('label');rfOpt.innerHTML='<input type="checkbox" id="rfRays" checked> Raios ópticos (somente atmosfera)';rdGet('reLight').parentElement.after(rfOpt);rdGet('rfRays').onchange=update;
   const rfDefs=svg.querySelector('defs');const rfPattern=document.createElementNS(ns3,'pattern');rfPattern.id='rfMoonTexture';rfPattern.setAttribute('patternUnits','userSpaceOnUse');rfPattern.setAttribute('width','24');rfPattern.setAttribute('height','24');rfPattern.innerHTML='<rect width="24" height="24" fill="#e4e1d5"/><g fill="#777a80" opacity=".34"><ellipse cx="7" cy="8" rx="4" ry="3"/><ellipse cx="15" cy="13" rx="5" ry="3"/><circle cx="5" cy="18" r="2"/><circle cx="18" cy="5" r="2"/></g>';rfDefs.append(rfPattern);
   const rfGlow=document.createElementNS(ns3,'g');rfGlow.setAttribute('pointer-events','none');rfGlow.id='rfGlow';solarLight.after(rfGlow);
-  function rfOptics(){rfGlow.replaceChildren();if(moonPhase.getAttribute('fill')==='#f4f1df')moonPhase.setAttribute('fill','url(#rfMoonTexture)');if(!rdGet('rfRays').checked||!rdGet('rcAtmos').checked||!rdGet('reLight').checked)return;const x=+sunIcon.getAttribute('cx'),y=+sunIcon.getAttribute('cy');if(!Number.isFinite(x+y))return;for(const [angle,len] of [[0,25],[90,16],[45,12],[135,12]]){const a=angle*Math.PI/180,dx=Math.cos(a)*len,dy=Math.sin(a)*len;rbNode(rfGlow,'line',{x1:x-dx,y1:y-dy,x2:x+dx,y2:y+dy,stroke:'#fff8e7','stroke-width':1.2,'stroke-opacity':.42});}}
+  function rfOptics(){rfGlow.replaceChildren();if(moonPhase.getAttribute('fill')==='#f4f1df')moonPhase.setAttribute('fill','url(#rfMoonTexture)');if(!rdGet('rfRays').checked||!rgAtmosActive()||!rdGet('reLight').checked)return;const x=+sunIcon.getAttribute('cx'),y=+sunIcon.getAttribute('cy');if(!Number.isFinite(x+y))return;for(const [angle,len] of [[0,25],[90,16],[45,12],[135,12]]){const a=angle*Math.PI/180,dx=Math.cos(a)*len,dy=Math.sin(a)*len;rbNode(rfGlow,'line',{x1:x-dx,y1:y-dy,x2:x+dx,y2:y+dy,stroke:'#fff8e7','stroke-width':1.2,'stroke-opacity':.42});}}
   rdGet('rcAtmos').addEventListener('change',update);
+
+
+  // RevG: iluminacao urbana e camera.
+  const rgImage = new Image();
+  const rgCanvas = document.createElement('canvas');
+  rgCanvas.width = rgCanvas.height = 1024;
+  const rgCtx = rgCanvas.getContext('2d');
+  let rgPixels = null;
+  let rgLastKey = '';
+
+  const rgOption = document.createElement('label');
+  rgOption.innerHTML =
+    '<input type="checkbox" id="rgUrban" checked> ' +
+    'Iluminacao urbana (NASA 2016)';
+  rdGet('rfRays').parentElement.after(rgOption);
+
+  rdGet('rgUrban').onchange = () => {
+    rgLastKey = '';
+    update();
+  };
+
+  rgImage.onload = () => {
+    const src=document.createElement('canvas');
+    src.width=rgImage.naturalWidth;
+    src.height=rgImage.naturalHeight;
+    const ctx=src.getContext('2d');
+    ctx.drawImage(rgImage,0,0);
+    const pixels=ctx.getImageData(0,0,src.width,src.height);
+    const n=1024;
+    const output=rgCtx.createImageData(n,n);
+
+    for(let y=0;y<n;y++){
+      for(let x=0;x<n;x++){
+        const px=CX-R+(x+.5)*2*R/n;
+        const py=CY-R+(y+.5)*2*R/n;
+        if(Math.hypot(px-CX,py-CY)>R)continue;
+        const geo=proj.invert([px,py]);
+        if(!geo||!geo.every(Number.isFinite))continue;
+
+        const u=((Math.floor((geo[0]+180)/360*src.width)
+          %src.width)+src.width)%src.width;
+
+        const v=Math.max(0,Math.min(src.height-1,
+          Math.floor((90-geo[1])/180*src.height)));
+
+        const i=(y*n+x)*4;
+        const j=(v*src.width+u)*4;
+        const b=pixels.data[j];
+
+        output.data[i]=b;
+        output.data[i+1]=b;
+        output.data[i+2]=b;
+        output.data[i+3]=255;
+      }
+    }
+    rgCtx.putImageData(output,0,0);
+    rgPixels = rgCtx.getImageData(0,0,1024,1024);
+    rgLastKey = '';
+    update();
+  };
+
+  rgImage.src = 'satellite/night-source.jpg';
+
+  function rgPollution(x,y) {
+    if (!rgPixels || !rdGet('rgUrban').checked) return 0;
+    const u = Math.floor((x-CX+R)/(2*R)*1024);
+    const v = Math.floor((y-CY+R)/(2*R)*1024);
+    if(u<0 || v<0 || u>=1024 || v>=1024) return 0;
+    const p = rgPixels.data[(v*1024+u)*4]/255;
+    return Math.min(.95, Math.pow(p,.65)*1.4);
+  }
+
+  const rgOutput = document.createElement('canvas');
+  rgOutput.width = rgOutput.height = 512;
+  const rgOut = rgOutput.getContext('2d');
+  let rgGeo = null;
+
+  function rgNightFrame(date) {
+    const node = rdGet('rgNight');
+    const enabled = rgAtmosActive() && rdGet('rgUrban').checked && rgPixels;
+    node.style.display = enabled ? '' : 'none';
+    if(!enabled) return;
+
+    const key = Math.floor(+date/60000);
+    if(rgLastKey === key) return;
+    rgLastKey = key;
+
+    const n = 512;
+    if(!rgGeo) {
+      rgGeo = new Array(n*n);
+      for(let y=0;y<n;y++) for(let x=0;x<n;x++) {
+        const px=CX-R+(x+.5)*2*R/n;
+        const py=CY-R+(y+.5)*2*R/n;
+        if(Math.hypot(px-CX,py-CY)<=R)
+          rgGeo[y*n+x]=proj.invert([px,py]);
+      }
+    }
+
+    const frame=rgOut.createImageData(n,n);
+    const rad=Math.PI/180;
+
+    for(let y=0;y<n;y++) for(let x=0;x<n;x++) {
+      const i=y*n+x;
+      const geo=rgGeo[i];
+      if(!geo) continue;
+      const lat=geo[1]*rad;
+      const lon=geo[0]*rad;
+      const a=SunCalc.getPosition(
+        date,geo[1],geo[0]
+      ).altitude/rad;
+
+      const j=(y*2*1024+x*2)*4;
+      const brightness=Math.pow(Math.max(0,(rgPixels.data[j]-8)/247),.65);
+      const darkness=1-smoothstep(-12,0,a);
+
+      frame.data[i*4]=255;
+      frame.data[i*4+1]=225;
+      frame.data[i*4+2]=165;
+      frame.data[i*4+3]=Math.round(
+        255*brightness*darkness
+      );
+    }
+
+    rgOut.putImageData(frame,0,0);
+    node.setAttribute('href',rgOutput.toDataURL('image/png'));
+  }
+
+  // Arraste livre em primeira pessoa.
+  let rgDrag=null;
+
+  mapWrap.addEventListener('pointerdown',e=>{
+    if(!mode3 || !rfFirst || e.button!==0) return;
+    if(document.pointerLockElement===mapWrap) return;
+    if(e.target.closest(
+      'button,input,select,textarea,label,summary,a,'+
+      '.atlas-extra-panel,#rfHud,#timeOverlay,#universalSearch'
+    )) return;
+
+    rgDrag={id:e.pointerId,x:e.clientX,y:e.clientY};
+    mapWrap.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+
+  mapWrap.addEventListener('pointermove',e=>{
+    if(!rgDrag || rgDrag.id!==e.pointerId) return;
+    if(!mode3 || !rfFirst) {rgDrag=null;return;}
+    rfCam.yaw-=(e.clientX-rgDrag.x)*.25;
+    rfCam.pitch=clamp(
+      rfCam.pitch+(e.clientY-rgDrag.y)*.25,-89,89
+    );
+    rgDrag.x=e.clientX;
+    rgDrag.y=e.clientY;
+    rfLayout();
+  });
+
+  for(const ev of ['pointerup','pointercancel','lostpointercapture'])
+    mapWrap.addEventListener(ev,()=>rgDrag=null);
+
+
+
+  // RevG2: controles unificados.
+  function rgAtmosActive(){
+    const shadow=rdGet('nightShadow');
+    return getComputedStyle(shadow).display!=='none' &&
+           shadow.style.visibility!=='hidden' &&
+           shadow.style.opacity!=='0';
+  }
+
+  rdGet('rcAtmos').parentElement.style.display='none';
+
+  const rgNav=document.createElement('details');
+  rgNav.style.cssText='padding:8px;max-width:290px;';
+  rgNav.innerHTML=`
+    <summary>Coordenadas e velocidade</summary>
+    <div style="display:grid;gap:6px;padding-top:8px">
+      <label>Latitude
+        <input id="rgLat" type="number" min="-90"
+          max="90" step="any" value="0">
+      </label>
+      <label>Longitude
+        <input id="rgLon" type="number" min="-180"
+          max="180" step="any" value="0">
+      </label>
+      <label>Altitude (m)
+        <input id="rgAlt" type="number"
+          min="-11000" step="any" value="1000">
+      </label>
+      <button id="rgGo" type="button">Ir para coordenadas</button>
+      <button id="rgHere" type="button">Posicao atual</button>
+      <button id="rgCopy" type="button">Copiar coordenadas</button>
+      <label>Velocidade
+        <select id="rgSpeed">
+          <option value="0.1">0,1 km/s</option>
+          <option value="1">1 km/s</option>
+          <option value="5">5 km/s</option>
+          <option value="10">10 km/s</option>
+          <option value="40" selected>40 km/s</option>
+          <option value="100">100 km/s</option>
+          <option value="500">500 km/s</option>
+          <option value="1000">1000 km/s</option>
+        </select>
+      </label>
+    </div>`;
+
+  rfHud.append(rgNav);
+
+  function rgCurrent(){
+    const geo=proj.invert([rfCam.x,rfCam.y]);
+    rdGet('rgLat').value=geo[1].toFixed(6);
+    rdGet('rgLon').value=geo[0].toFixed(6);
+    rdGet('rgAlt').value=Math.round(rfCam.h*1000);
+  }
+
+  rdGet('rgHere').onclick=rgCurrent;
+
+  rdGet('rgCopy').onclick=()=>{
+    rgCurrent();
+    const value=[
+      rdGet('rgLat').value,
+      rdGet('rgLon').value,
+      rdGet('rgAlt').value
+    ].join(', ');
+    navigator.clipboard.writeText(value).catch(()=>{
+      prompt('Coordenadas:',value);
+    });
+  };
+
+  rdGet('rgSpeed').onchange=()=>{
+    rfCam.speed=Number(rdGet('rgSpeed').value);
+    rfLayout();
+  };
+
+  rdGet('rgGo').onclick=()=>{
+    const fields=['rgLat','rgLon','rgAlt'].map(rdGet);
+    if(fields.some(e=>!e.value.trim())){
+      alert('Preencha as tres coordenadas.');
+      return;
+    }
+    const [lat,lon,alt]=fields.map(e=>Number(e.value));
+    if(![lat,lon,alt].every(Number.isFinite) ||
+       Math.abs(lat)>90 || Math.abs(lon)>180 || alt< -11000){
+      alert('Coordenadas invalidas.');
+      return;
+    }
+    const p=proj([lon,lat]);
+    rfCam.x=p[0];
+    rfCam.y=p[1];
+    rfCam.h=alt/1000;
+    rdGet('observerLat').value=lat;
+    rdGet('observerLon').value=lon;
+    rfKeys.clear();
+    rfLayout();
+    queueMini();
+    update();
+  };
+
+  // Manter a camada noturna sincronizada ao controle Sombra.
+  let rgPreviousAtmos=null;
+  setInterval(()=>{
+    const active=rgAtmosActive();
+    if(active===rgPreviousAtmos)return;
+    rgPreviousAtmos=active;
+    rgLastKey='';
+    rfStars(getSimulatedDate());
+    for(const id of ['constellations','constellationBounds',
+                     'zodiacNames','zodiacArt']){
+      const el=rdGet(id);
+      if(active)el.setAttribute('mask','url(#reStarMask)');
+      else el.removeAttribute('mask');
+    }
+    rgNightFrame(getSimulatedDate());
+    rfOptics();
+    if(mode3&&rfFirst)rfLayout();
+  },250);
+
+
+
+  // RevG3: integracao dos controles existentes.
+
+  const rg3Base=rdGet('atlasBase');
+
+  rg3Base.replaceChildren(
+    new Option('Mapa cartografico','map'),
+    new Option('Satelite + Relevo','combined')
+  );
+
+  rg3Base.value='combined';
+
+  // Controle urbano no painel original de camadas.
+  const rg3LayerPanel=rdGet('layerControls');
+  rg3LayerPanel.after(rgOption);
+
+  rgOption.style.cssText=
+    'display:flex;align-items:center;gap:8px;padding:6px;';
+
+  rgOption.title=
+    'Iluminacao urbana de referencia NASA Black Marble 2016';
+
+  // Sombra como controle principal dos efeitos opticos.
+  function rg3Sync(){
+    const active=rgAtmosActive();
+
+    rdGet('rgUrban').disabled=!active;
+    rdGet('rcAtmos').checked=active;
+    rgLastKey='';
+
+    update();
+    queue3();
+  }
+
+  const rg3ShadowObserver=new MutationObserver(()=>{
+    const active=rgAtmosActive();
+    if(active===rg3LastShadow)return;
+    rg3LastShadow=active;
+    rg3Sync();
+  });
+
+  let rg3LastShadow=rgAtmosActive();
+
+  rg3ShadowObserver.observe(
+    rdGet('nightShadow'),
+    {attributes:true,attributeFilter:['style','display','visibility']}
+  );
+
+  rdGet('rgUrban').disabled=!rg3LastShadow;
+
+  // Melhorar acesso ao controle de navegacao.
+  rgNav.open=true;
+  rgNav.style.cssText=
+    'padding:8px;width:min(250px,70vw);'+
+    'max-height:45vh;overflow:auto;pointer-events:auto;';
+
+  // Velocidades lentas e rapidas.
+  const rg3Speed=rdGet('rgSpeed');
+
+  rg3Speed.replaceChildren(
+    new Option('1 m/s','0.001'),
+    new Option('10 m/s','0.01'),
+    new Option('100 m/s','0.1'),
+    new Option('1 km/s','1'),
+    new Option('5 km/s','5'),
+    new Option('10 km/s','10'),
+    new Option('40 km/s','40'),
+    new Option('100 km/s','100'),
+    new Option('500 km/s','500'),
+    new Option('1000 km/s','1000')
+  );
+
+  rg3Speed.value=String(rfCam.speed);
+
+  // Sincronizar campos ao abrir o painel.
+  rgNav.addEventListener('toggle',()=>{
+    if(rgNav.open)rgCurrent();
+  });
+
+  // Preservar coordenadas na troca de camera.
+  let rg3SavedCamera=null;
+
+  rdGet('rfStructural').addEventListener('click',()=>{
+    rg3SavedCamera={...rfCam};
+  },true);
+
+  rfBack.addEventListener('click',()=>{
+    if(rg3SavedCamera){
+      rfCam={...rg3SavedCamera};
+      rg3Speed.value=String(rfCam.speed);
+      rgCurrent();
+      rfLayout();
+    }
+  });
+
+  // Identificacao visivel da versao.
+  const rg3Version=document.createElement('small');
+  rg3Version.textContent='ATLAS - RevG7';
+  rg3Version.style.cssText=
+    'position:absolute;bottom:8px;left:8px;'+
+    'z-index:60;color:#c8b8df;pointer-events:none;';
+  mapWrap.append(rg3Version);
+
+  // Diagnostico local, sem modificar os dados.
+  window.atlasRevG6=()=>({
+    versao:'RevG6',
+    base:rg3Base.value,
+    sombra:rgAtmosActive(),
+    luzUrbana:rdGet('rgUrban').checked,
+    texturaCarregada:!!rgPixels,
+    imagemNoturna:rdGet('rgNight').getAttribute('href')?.length||0,
+    camera:{...rfCam}
+  });
+
+
+
+  // RevG5: representacao optica independente da geometria.
+
+  const rg5Colors = {
+    Mercury: '#c9c5bb',
+    Venus: '#fff5db',
+    Mars: '#e9a18a',
+    Jupiter: '#f0dfc8',
+    Saturn: '#e9d6ac',
+    Uranus: '#b6dddd',
+    Neptune: '#8daee4',
+    Pluto: '#c4b8a9'
+  };
+
+  const rg5Sizes = {
+    Mercury: 1.25,
+    Venus: 2.1,
+    Mars: 1.65,
+    Jupiter: 2.0,
+    Saturn: 1.7,
+    Uranus: 1.2,
+    Neptune: 1.1,
+    Pluto: .9
+  };
+
+  function rg5Body(name) {
+    return Object.keys(PLANET_NAMES).find(
+      k => PLANET_NAMES[k] === name
+    ) || name;
+  }
+
+  function rg5Apply() {
+    for (const dot of planetLayer.querySelectorAll('circle')) {
+      const name = dot.dataset.atlasName;
+      if (!name) continue;
+
+      const body = rg5Body(name);
+      const radius = rg5Sizes[body] || 1.3;
+      const color = rg5Colors[body] || '#e4dfd6';
+
+      dot.classList.add('rg5-planet');
+      dot.setAttribute('r', radius);
+      dot.style.fill = color;
+      dot.style.color = color;
+    }
+
+    rdGet('sun').style.fill = '#fffdf5';
+    rdGet('moon').style.fill = '#d1d0c9';
+  }
+
+  const rg5Observer = new MutationObserver(rg5Apply);
+
+  rg5Observer.observe(planetLayer, {
+    childList: true
+  });
+
+  // A visualizacao 3D utiliza discos opticos
+  // nas mesmas posicoes e camadas existentes.
+
+  sphere13 = function(name, dot) {
+    if (!dot) return;
+    plane3(name, [dot]);
+  };
+
+  // Janela de ampliacao individual.
+  // Nao modifica o tamanho dos astros no mapa.
+
+  const rg5Panel = document.createElement('section');
+  rg5Panel.id = 'rg5OpticalPanel';
+  rg5Panel.hidden = true;
+
+  rg5Panel.innerHTML = `
+    <header>
+      <strong>Observacao optica</strong>
+      <button type="button" id="rg5Close">X</button>
+    </header>
+    <select id="rg5Select"></select>
+    <canvas id="rg5Canvas" width="240" height="240"></canvas>
+    <label>Ampliacao
+      <input id="rg5Magnification" type="range"
+        min="1" max="10" value="4" step="1">
+    </label>
+    <small>Ilustracao optica esquematica.
+    Sem escala fisica ou textura fotografica.</small>
+    <small id="rg5Info"></small>
+  `;
+
+  mapWrap.append(rg5Panel);
+
+  const rg5Select = rdGet('rg5Select');
+
+  rg5Select.append(
+    new Option('Sol', 'Sun'),
+    new Option('Lua', 'Moon')
+  );
+
+  for (const [body, name] of Object.entries(PLANET_NAMES)) {
+    rg5Select.append(new Option(name, body));
+  }
+
+  const rg5Button = document.createElement('button');
+  rg5Button.type = 'button';
+  rg5Button.textContent = '◎';
+  rg5Button.title = 'Observacao optica dos astros';
+
+  rdGet('mapSearchButton').after(rg5Button);
+
+  rg5Button.onclick = () => {
+    rg5Panel.hidden = !rg5Panel.hidden;
+    rg5Draw();
+  };
+
+  rdGet('rg5Close').onclick = () => {
+    rg5Panel.hidden = true;
+  };
+
+  function rg5Draw() {
+    if (rg5Panel.hidden) return;
+
+    const canvas = rdGet('rg5Canvas');
+    const ctx = canvas.getContext('2d');
+    const body = rg5Select.value;
+    const date = getSimulatedDate();
+
+    const r = 12 + Number(
+      rdGet('rg5Magnification').value
+    ) * 8;
+
+    const cx = 120;
+    const cy = 120;
+
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, 240, 240);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.clip();
+
+    const color = body === 'Sun' ? '#fffdf5'
+      : body === 'Moon' ? '#c8c7c0'
+      : rg5Colors[body] || '#ddd';
+
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, 240, 240);
+
+    // Detalhes visuais ilustrativos, nao fotograficos.
+
+    if (body === 'Jupiter' || body === 'Saturn') {
+      for (let i = -5; i <= 5; i++) {
+        ctx.fillStyle = i % 2
+          ? 'rgba(130,90,65,.20)'
+          : 'rgba(255,255,230,.14)';
+
+        ctx.fillRect(
+          cx-r, cy+i*r/5, r*2, r/10
+        );
+      }
+    }
+
+    if (body === 'Mars') {
+      ctx.fillStyle = 'rgba(110,65,45,.25)';
+      ctx.beginPath();
+      ctx.ellipse(
+        cx-r*.2, cy+r*.2,
+        r*.55, r*.17, -.4, 0, Math.PI*2
+      );
+      ctx.fill();
+    }
+
+    if (body === 'Moon') {
+      const illumination = SunCalc.getMoonIllumination(date);
+      const phase = illumination.phase;
+      const fraction = illumination.fraction;
+
+      // Terminador lunar esquematico.
+      const litRight = phase < .5;
+
+      ctx.fillStyle = '#08090d';
+
+      for (let y = -Math.ceil(r); y <= r; y++) {
+        const edge = Math.sqrt(
+          Math.max(0, r*r-y*y)
+        );
+
+        const terminator = edge * (1-2*fraction);
+
+        if (litRight) {
+          ctx.fillRect(
+            cx-edge, cy+y, edge+terminator, 1
+          );
+        } else {
+          ctx.fillRect(
+            cx-terminator, cy+y, edge+terminator, 1
+          );
+        }
+      }
+    }
+
+    ctx.restore();
+
+    if (body === 'Saturn') {
+      ctx.strokeStyle = '#c9b994';
+      ctx.lineWidth = Math.max(1, r*.10);
+      ctx.beginPath();
+      ctx.ellipse(
+        cx, cy, r*1.5, r*.28,
+        -.25, 0, Math.PI*2
+      );
+      ctx.stroke();
+    }
+
+    let info = date.toISOString();
+
+    if (body === 'Moon') {
+      info += ' | ' + (
+        SunCalc.getMoonIllumination(date).fraction*100
+      ).toFixed(1) + '%';
+    }
+
+    rdGet('rg5Info').textContent = info;
+  }
+
+  rg5Select.onchange = rg5Draw;
+  rdGet('rg5Magnification').oninput = rg5Draw;
+
+  setInterval(rg5Draw, 1000);
+
+  rg5Apply();
+
+
+
+  // RevG6: imagens opticas locais.
+  // Nenhuma alteracao nas efemerides.
+
+  const rg6NS = 'http://www.w3.org/2000/svg';
+  const rg6Defs = svg.querySelector('defs');
+
+  function rg6Random(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (Math.imul(s,1664525)+1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  // Textura procedural de aparencia telescopica.
+
+  function rg6Texture(body) {
+    const n = 512;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = n;
+
+    const ctx = canvas.getContext('2d');
+    const random = rg6Random(1976);
+    const img = ctx.createImageData(n,n);
+
+    const palette = {
+      Moon:[188,187,180],
+      Mercury:[165,160,151],
+      Venus:[235,222,190],
+      Mars:[194,120,85],
+      Jupiter:[211,187,160],
+      Saturn:[214,195,153],
+      Uranus:[159,211,211],
+      Neptune:[112,155,207],
+      Pluto:[173,156,138]
+    };
+
+    const base = palette[body] || [200,200,200];
+
+    const maria = [
+      [-.35,-.30,.28],
+      [.18,-.36,.23],
+      [.40,-.08,.20],
+      [-.24,.12,.32],
+      [.08,.28,.17],
+      [-.55,.18,.14]
+    ];
+
+    const craters = Array.from({length:220},()=>[
+      random()*2-1,
+      random()*2-1,
+      .008+Math.pow(random(),3)*.095
+    ]);
+
+    for(let y=0;y<n;y++){
+      for(let x=0;x<n;x++){
+
+        const u=(x+.5-n/2)/(n/2);
+        const v=(y+.5-n/2)/(n/2);
+        const rr=u*u+v*v;
+
+        if(rr>1)continue;
+
+        const i=(y*n+x)*4;
+
+        let tone =
+          (random()-.5)*.065
+          + .025*Math.sin(u*82+v*39)
+          + .018*Math.sin(u*147-v*95);
+
+        if(body==='Moon'||body==='Mercury'){
+
+          for(const [mx,my,mr] of maria){
+            const d=((u-mx)**2+(v-my)**2)/(mr*mr);
+            tone-=.14*Math.exp(-d*1.7);
+          }
+
+          for(const [cx,cy,cr] of craters){
+
+            if(Math.abs(u-cx)>cr*1.3 ||
+               Math.abs(v-cy)>cr*1.3)continue;
+
+            const d=Math.hypot(u-cx,v-cy)/cr;
+
+            if(d<1){
+              tone-=.075*(1-d);
+            }
+
+            if(d>.76&&d<1.18){
+              const direction=(u-cx-v+cy)/cr;
+              tone+=.09*direction*
+                Math.exp(-((d-.96)**2)*80);
+            }
+          }
+        }
+
+        if(body==='Jupiter'||body==='Saturn'){
+          tone+=.10*Math.sin(
+            v*31+Math.sin(u*8)*.65
+          );
+          tone+=.045*Math.sin(v*76+u*3);
+        }
+
+        if(body==='Mars'){
+          tone-=.17*Math.exp(
+            -((u+.22)**2*5+(v-.15)**2*22)
+          );
+          tone+=.20*Math.exp(-((v+.89)**2)*120);
+        }
+
+        if(body==='Venus'){
+          tone+=.045*Math.sin(
+            v*15+Math.sin(u*5)*1.5
+          );
+        }
+
+        const edge=.84+.16*Math.sqrt(1-rr);
+
+        for(let c=0;c<3;c++){
+          img.data[i+c]=Math.max(0,Math.min(
+            255,base[c]*(1+tone)*edge
+          ));
+        }
+
+        img.data[i+3]=255;
+      }
+    }
+
+    ctx.putImageData(img,0,0);
+    return canvas;
+  }
+
+  const rg6Textures = {};
+
+  for(const body of [
+    'Moon','Mercury','Venus','Mars',
+    'Jupiter','Saturn','Uranus','Neptune','Pluto'
+  ]){
+    rg6Textures[body]=rg6Texture(body);
+  }
+
+  // A textura ocupa apenas a fase iluminada.
+  // A regiao restante possui transparencia real.
+
+  const rg6Pattern=document.createElementNS(
+    rg6NS,'pattern'
+  );
+
+  rg6Pattern.id='rg6LunarTexture';
+
+  rg6Pattern.setAttribute(
+    'patternUnits','userSpaceOnUse'
+  );
+
+  rg6Pattern.setAttribute('x','-12');
+  rg6Pattern.setAttribute('y','-12');
+  rg6Pattern.setAttribute('width','24');
+  rg6Pattern.setAttribute('height','24');
+
+  const rg6MoonImage=document.createElementNS(
+    rg6NS,'image'
+  );
+
+  rg6MoonImage.setAttribute('width','24');
+  rg6MoonImage.setAttribute('height','24');
+
+  rg6MoonImage.setAttribute(
+    'href',rg6Textures.Moon.toDataURL('image/png')
+  );
+
+  rg6Pattern.append(rg6MoonImage);
+  rg6Defs.append(rg6Pattern);
+
+  // Sol: brilho continuo e raios radiais suaves.
+
+  const rg6SolarCanvas=document.createElement('canvas');
+  rg6SolarCanvas.width=rg6SolarCanvas.height=512;
+
+  const rg6SC=rg6SolarCanvas.getContext('2d');
+  const rg6SD=rg6SC.createImageData(512,512);
+  const rg6Core=88;
+
+  for(let y=0;y<512;y++){
+    for(let x=0;x<512;x++){
+
+      const dx=x-255.5;
+      const dy=y-255.5;
+      const r=Math.hypot(dx,dy);
+      const a=Math.atan2(dy,dx);
+
+      const rays=
+        .55
+        + .16*Math.sin(a*37+.8)
+        + .12*Math.sin(a*61+1.3)
+        + .10*Math.sin(a*83-.5);
+
+      const d=Math.max(0,r-rg6Core);
+
+      let opacity;
+
+      if(r<=rg6Core){
+        opacity=1;
+      }else{
+        opacity=
+          .35*Math.exp(-d/13)
+          + .28*Math.exp(-d/44)*rays;
+
+        opacity*=Math.max(0,1-r/255);
+      }
+
+      const i=(y*512+x)*4;
+
+      rg6SD.data[i]=255;
+      rg6SD.data[i+1]=r<=rg6Core?253:235;
+      rg6SD.data[i+2]=r<=rg6Core?245:185;
+      rg6SD.data[i+3]=Math.round(opacity*255);
+    }
+  }
+
+  rg6SC.putImageData(rg6SD,0,0);
+
+  const rg6SunImage=document.createElementNS(
+    rg6NS,'image'
+  );
+
+  rg6SunImage.id='rg6SunImage';
+  rg6SunImage.classList.add('rg6-optical');
+
+  rg6SunImage.setAttribute(
+    'href',rg6SolarCanvas.toDataURL('image/png')
+  );
+
+  sunLayer.prepend(rg6SunImage);
+
+  function rg6SunSync(){
+
+    const x=Number(sunIcon.getAttribute('cx'));
+    const y=Number(sunIcon.getAttribute('cy'));
+    const r=Number(sunIcon.getAttribute('r'))||12;
+
+    const size=r*512/rg6Core;
+
+    rg6SunImage.setAttribute('x',x-size/2);
+    rg6SunImage.setAttribute('y',y-size/2);
+    rg6SunImage.setAttribute('width',size);
+    rg6SunImage.setAttribute('height',size);
+
+    rg6SunImage.style.display=sunIcon.style.display;
+  }
+
+  new MutationObserver(rg6SunSync).observe(
+    sunIcon,{
+      attributes:true,
+      attributeFilter:['cx','cy','r','style']
+    }
+  );
+
+  rg6SunSync();
+
+  // Texturas dos planetas sem aneis desenhados.
+
+  for(const [body,texture] of Object.entries(rg6Textures)){
+
+    if(body==='Moon')continue;
+
+    const pattern=document.createElementNS(
+      rg6NS,'pattern'
+    );
+
+    pattern.id='rg6Planet'+body;
+    pattern.setAttribute('width','1');
+    pattern.setAttribute('height','1');
+    pattern.setAttribute('patternContentUnits',
+      'objectBoundingBox');
+
+    const image=document.createElementNS(
+      rg6NS,'image'
+    );
+
+    image.setAttribute('width','1');
+    image.setAttribute('height','1');
+    image.setAttribute('href',
+      texture.toDataURL('image/png'));
+
+    pattern.append(image);
+    rg6Defs.append(pattern);
+  }
+
+  function rg6Planets(){
+
+    for(const dot of planetLayer.querySelectorAll('circle')){
+
+      const name=dot.dataset.atlasName;
+
+      if(!name)continue;
+
+      const body=rg5Body(name);
+
+      if(!rg6Textures[body])continue;
+
+      dot.style.fill='url(#rg6Planet'+body+')';
+      dot.style.filter='none';
+    }
+  }
+
+  new MutationObserver(rg6Planets).observe(
+    planetLayer,{childList:true}
+  );
+
+  rg6Planets();
+
+  // Mesma aparencia nas camadas da camera 3D.
+
+  sphere13=function(name,dot){
+
+    if(!dot)return;
+
+    if(name==='Lua'){
+      plane3(name,[moonIcon,moonPhase]);
+      return;
+    }
+
+    if(name==='Sol'){
+      plane3(name,[rg6SunImage,sunIcon]);
+      return;
+    }
+
+    plane3(name,[dot]);
+  };
+
+  // Substitui a ampliacao esquematica da RevG5.
+
+  rg5Draw=function(){
+
+    if(rg5Panel.hidden)return;
+
+    const canvas=rdGet('rg5Canvas');
+    const ctx=canvas.getContext('2d');
+    const body=rg5Select.value;
+    const date=getSimulatedDate();
+
+    const r=12+Number(
+      rdGet('rg5Magnification').value
+    )*8;
+
+    const cx=120,cy=120;
+
+    ctx.clearRect(0,0,240,240);
+
+    if(body==='Sun'){
+
+      const size=r*512/rg6Core;
+
+      ctx.drawImage(
+        rg6SolarCanvas,
+        cx-size/2,cy-size/2,size,size
+      );
+
+    }else if(rg6Textures[body]){
+
+      ctx.save();
+
+      if(body==='Moon'){
+
+        const phase=SunCalc.getMoonIllumination(date).phase;
+        const waxing=phase<.5;
+        const t=Math.cos(phase*Math.PI*2);
+
+        const boundary=[],limb=[];
+
+        for(let i=0;i<=128;i++){
+
+          const y=-r+2*r*i/128;
+          const edge=Math.sqrt(Math.max(0,r*r-y*y));
+
+          boundary.push([
+            cx+(waxing?t:-t)*edge,cy+y
+          ]);
+
+          limb.push([
+            cx+(waxing?edge:-edge),cy+y
+          ]);
+        }
+
+        const outline=[...boundary,...limb.reverse()];
+
+        ctx.beginPath();
+
+        outline.forEach(([x,y],i)=>{
+          if(i===0)ctx.moveTo(x,y);
+          else ctx.lineTo(x,y);
+        });
+
+        ctx.closePath();
+        ctx.clip();
+
+      }else{
+
+        ctx.beginPath();
+        ctx.arc(cx,cy,r,0,Math.PI*2);
+        ctx.clip();
+      }
+
+      ctx.drawImage(
+        rg6Textures[body],
+        cx-r,cy-r,r*2,r*2
+      );
+
+      ctx.restore();
+    }
+
+    let info=date.toISOString();
+
+    if(body==='Moon'){
+      info+=' | '+(
+        SunCalc.getMoonIllumination(date).fraction*100
+      ).toFixed(1)+'%';
+    }
+
+    rdGet('rg5Info').textContent=info;
+  };
+
+  rg5Select.onchange=rg5Draw;
+  rdGet('rg5Magnification').oninput=rg5Draw;
+
+  setInterval(()=>rg5Draw(),1000);
+
+  rg5Panel.querySelector('small').textContent=
+    'Texturas de referencia. Orientacao e escala em validacao.';
+
+  queue3();
+
+
+
+  // RevG7: biblioteca visual compartilhada.
+
+  const rg7Assets = {"Mercury": {"file": "astronomy/textures/Mercury.jpg", "source": "Solar System Scope"}, "Venus": {"file": "astronomy/textures/Venus.jpg", "source": "Solar System Scope"}, "Mars": {"file": "astronomy/textures/Mars.jpg", "source": "Solar System Scope"}, "Jupiter": {"file": "astronomy/textures/Jupiter.jpg", "source": "Solar System Scope"}, "Saturn": {"file": "astronomy/textures/Saturn.jpg", "source": "Solar System Scope"}, "Uranus": {"file": "astronomy/textures/Uranus.jpg", "source": "Solar System Scope"}, "Neptune": {"file": "astronomy/textures/Neptune.jpg", "source": "Solar System Scope"}, "Moon": {"file": "astronomy/textures/Moon.jpg", "source": "Solar System Scope"}, "Sun": {"file": "astronomy/textures/Sun.png", "source": "Imagem ilustrativa gerada"}, "Rings": {"file": "astronomy/textures/Rings.jpg", "source": "Solar System Scope"}, "VenusSurface": {"file": "astronomy/textures/VenusSurface.jpg", "source": "Solar System Scope"}};
+
+  const rg7Images = {};
+  const rg7Disks = {};
+
+  function rg7RenderDisk(body, longitude=0, latitude=0) {
+
+    const image = rg7Images[body];
+
+    if (!image || !image.complete || !image.naturalWidth)
+      return null;
+
+    const n = 256;
+
+    const canvas = document.createElement('canvas');
+
+    canvas.width = canvas.height = n;
+
+    const ctx = canvas.getContext('2d');
+
+    if(body === 'Sun') {
+      ctx.drawImage(image,0,0,n,n);
+      return canvas;
+    }
+
+    const src = document.createElement('canvas');
+
+    src.width = image.naturalWidth;
+    src.height = image.naturalHeight;
+
+    const sc = src.getContext('2d');
+
+    sc.drawImage(image,0,0);
+
+    const pixels = sc.getImageData(
+      0,0,src.width,src.height
+    ).data;
+
+    const frame = ctx.createImageData(n,n);
+
+    const lon0 = longitude*Math.PI/180;
+    const lat0 = latitude*Math.PI/180;
+
+    for(let y=0;y<n;y++) {
+
+      for(let x=0;x<n;x++) {
+
+        const u = (x+.5-n/2)/(n/2);
+        const v = -(y+.5-n/2)/(n/2);
+
+        const r2 = u*u+v*v;
+
+        if(r2>1) continue;
+
+        const z = Math.sqrt(1-r2);
+
+        const lat = Math.asin(
+          v*Math.cos(lat0)+z*Math.sin(lat0)
+        );
+
+        const lon = lon0+Math.atan2(
+          u,
+          z*Math.cos(lat0)-v*Math.sin(lat0)
+        );
+
+        const tx = (
+          Math.floor((lon/(2*Math.PI)+.5)*src.width)
+          %src.width+src.width
+        )%src.width;
+
+        const ty = Math.max(0,Math.min(
+          src.height-1,
+          Math.floor((.5-lat/Math.PI)*src.height)
+        ));
+
+        const a = (ty*src.width+tx)*4;
+        const b = (y*n+x)*4;
+
+        const light = .80+.20*z;
+
+        frame.data[b] = pixels[a]*light;
+        frame.data[b+1] = pixels[a+1]*light;
+        frame.data[b+2] = pixels[a+2]*light;
+        frame.data[b+3] = 255;
+
+      }
+    }
+
+    ctx.putImageData(frame,0,0);
+
+    return canvas;
+
+  }
+
+  function rg7Saturn(disk) {
+
+    const canvas = document.createElement('canvas');
+
+    canvas.width = canvas.height = 512;
+
+    const ctx = canvas.getContext('2d');
+
+    const rings = rg7Images.Rings;
+
+    if(!rings || !rings.complete || !rings.naturalWidth)
+      return disk;
+
+    const sample = document.createElement('canvas');
+
+    sample.width = 1024;
+    sample.height = 1;
+
+    const sctx = sample.getContext('2d');
+
+    sctx.drawImage(rings,0,0,1024,1);
+
+    const colors = sctx.getImageData(0,0,1024,1).data;
+
+    // Abertura provisoria para teste visual.
+    const opening = .42;
+
+    function half(front) {
+
+      ctx.save();
+
+      ctx.translate(256,256);
+      ctx.scale(1,opening);
+
+      for(let r=103;r<244;r+=.6) {
+
+        const i = Math.min(
+          1023,
+          Math.floor((r-103)/141*1023)
+        )*4;
+
+        const opacity = (
+          colors[i]+colors[i+1]+colors[i+2]
+        )/765;
+
+        ctx.strokeStyle =
+          `rgba(215,200,175,${opacity})`;
+
+        ctx.lineWidth = 1.1;
+
+        ctx.beginPath();
+
+        ctx.arc(
+          0,0,r,
+          front ? 0 : Math.PI,
+          front ? Math.PI : 2*Math.PI
+        );
+
+        ctx.stroke();
+
+      }
+
+      ctx.restore();
+
+    }
+
+    half(false);
+
+    ctx.drawImage(disk,156,156,200,200);
+
+    half(true);
+
+    return canvas;
+
+  }
+
+  function rg7Apply(body) {
+
+    let disk = rg7RenderDisk(body);
+
+    if(!disk) return;
+
+    if(body==='Saturn')
+      disk=rg7Saturn(disk);
+
+    rg7Disks[body]=disk;
+
+    if(typeof rg6Textures!=='undefined')
+      rg6Textures[body]=disk;
+
+    const href=disk.toDataURL('image/png');
+
+    if(body==='Moon') {
+
+      const pattern=rdGet('rg6LunarTexture');
+
+      if(pattern) {
+
+        pattern.setAttribute('viewBox','0 0 256 256');
+
+        const img=pattern.querySelector('image');
+
+        if(img) {
+
+          img.setAttribute('x','0');
+          img.setAttribute('y','0');
+
+          img.setAttribute('width','256');
+          img.setAttribute('height','256');
+
+          img.setAttribute('href',href);
+
+        }
+      }
+
+    } else if(body==='Sun') {
+
+      const img=rdGet('rg6SunImage');
+
+      if(img) img.setAttribute('href',href);
+
+    } else {
+
+      const pattern=rdGet('rg6Planet'+body);
+
+      if(pattern) {
+
+        const img=pattern.querySelector('image');
+
+        if(img) img.setAttribute('href',href);
+
+      }
+
+    }
+
+  }
+
+  Promise.all(
+    Object.entries(rg7Assets).map(([body,item])=>
+      new Promise(resolve=>{
+
+        const img=new Image();
+
+        rg7Images[body]=img;
+
+        img.onload=()=>resolve(true);
+
+        img.onerror=()=>{
+          console.error('RevG7: falha na textura',body);
+          resolve(false);
+        };
+
+        img.src=item.file;
+
+      })
+    )
+  ).then(results=>{
+
+    for(const body of Object.keys(rg7Assets)) {
+
+      if(body!=='Rings' && body!=='VenusSurface')
+        rg7Apply(body);
+
+    }
+
+    if(typeof rg6Planets==='function') rg6Planets();
+
+    if(typeof rg5Draw==='function') rg5Draw();
+
+    if(typeof queue3==='function') queue3();
+
+    console.log('ATLAS RevG7:',results);
+
+  });
+
+  // Ampliação utiliza as mesmas texturas do mapa.
+
+  rg5Draw=function(){
+
+    const body=rdGet('rg5Select').value;
+
+    const canvas=rdGet('rg5Canvas');
+
+    const ctx=canvas.getContext('2d');
+
+    const w=canvas.width;
+    const h=canvas.height;
+
+    ctx.clearRect(0,0,w,h);
+
+    const disk=rg7Disks[body];
+
+    if(!disk) return;
+
+    const zoom=Number(
+      rdGet('rg5Magnification').value
+    );
+
+    const size=Math.min(w,h)*zoom/5;
+
+    ctx.save();
+
+    ctx.translate(w/2,h/2);
+
+    if(body==='Moon') {
+
+      const phase=SunCalc.getMoonIllumination(
+        getSimulatedDate()
+      ).phase;
+
+      const r=size/2;
+
+      const c=Math.cos(phase*2*Math.PI);
+
+      ctx.beginPath();
+
+      const side=phase<.5 ? 1 : -1;
+
+      for(let i=0;i<=180;i++) {
+
+        const a=-Math.PI/2+i*Math.PI/180;
+
+        const x=side*r*Math.cos(a);
+        const y=r*Math.sin(a);
+
+        if(i===0)ctx.moveTo(x,y);
+        else ctx.lineTo(x,y);
+
+      }
+
+      for(let i=180;i>=0;i--) {
+
+        const a=-Math.PI/2+i*Math.PI/180;
+
+        ctx.lineTo(
+          side*c*r*Math.cos(a),
+          r*Math.sin(a)
+        );
+
+      }
+
+      ctx.closePath();
+      ctx.clip();
+
+    }
+
+    ctx.drawImage(
+      disk,-size/2,-size/2,size,size
+    );
+
+    ctx.restore();
+
+  };
+
+  rdGet('rg5Select').onchange=rg5Draw;
+
+  rdGet('rg5Magnification').oninput=rg5Draw;
+
+  window.atlasRevG7=()=>({
+    versao:'RevG7',
+    texturas:Object.keys(rg7Disks),
+    aneis:!!rg7Images.Rings?.naturalWidth
+  });
+
+
+
+  // ATLAS_REVG71
+
+  // 1. Barra superior de camadas em tela cheia.
+  const rg71Style = document.createElement('style');
+  rg71Style.textContent = `
+    #rg71Toolbar {
+      display:none;
+      position:absolute;
+      top:12px;
+      left:50%;
+      transform:translateX(-50%);
+      z-index:900;
+      max-width:85%;
+      padding:6px;
+      border:1px solid #77668f;
+      border-radius:12px;
+      background:rgba(12,14,24,.92);
+      color:#eee;
+      box-shadow:0 4px 18px #0006;
+    }
+    #rg71Toolbar button {
+      min-width:34px;
+      min-height:34px;
+      padding:5px 8px;
+      border:1px solid #454052;
+      border-radius:7px;
+      background:#191923;
+      color:#888;
+      cursor:pointer;
+      font-size:17px;
+    }
+    #rg71Toolbar button[data-active="true"] {
+      color:#e9d4ff;
+      background:#493366;
+      border-color:#b894ef;
+    }
+    #rg71Toolbar button[data-partial="true"] {
+      color:#e9d4ff;
+      border-color:#b894ef;
+      border-style:dashed;
+    }
+    #rg71Main {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:5px;
+    }
+    #rg71Sub {
+      padding:8px;
+      font-size:12px;
+    }
+    #rg71Sub label {
+      display:inline-flex;
+      align-items:center;
+      margin:4px 8px;
+      gap:5px;
+    }
+    #rg71Toolbar [hidden] {
+      display:none!important;
+    }
+    #atlasObjectBody .atlas-sphere-preview {
+      background:transparent!important;
+      box-shadow:none!important;
+      border:none!important;
+    }
+  `;
+  document.head.append(rg71Style);
+
+  const rg71Toolbar = document.createElement('section');
+  rg71Toolbar.id = 'rg71Toolbar';
+  rg71Toolbar.innerHTML = `
+    <button id="rg71Collapse" title="Recolher camadas">☷</button>
+    <div id="rg71Main"></div>
+    <div id="rg71Sub" hidden></div>
+  `;
+  mapWrap.append(rg71Toolbar);
+
+  for(const event of ['pointerdown','mousedown','dblclick','wheel']){
+    rg71Toolbar.addEventListener(event,e=>e.stopPropagation());
+  }
+
+  const rg71Main = rdGet('rg71Main');
+  const rg71Sub = rdGet('rg71Sub');
+  const rg71Icons = {
+    '0':'⊕',
+    '1.1':'☀',
+    '1.2':'☾',
+    '1.3':'♄',
+    '1.4':'✦',
+    '2':'▧',
+    '2.1':'▦',
+    '2.2':'◐',
+    '2.3':'◷'
+  };
+  const rg71Buttons = [];
+
+  function rg71Sync(){
+    for(const [button,layer] of rg71Buttons){
+      const cs = layer.controls.filter(c=>!c.disabled);
+      const all = cs.length>0 && cs.every(c=>c.checked);
+      button.dataset.active = String(all);
+      button.dataset.partial = String(
+        !all && cs.some(c=>c.checked)
+      );
+      button.setAttribute('aria-pressed',String(all));
+    }
+    for(const el of rg71Sub.querySelectorAll('input')){
+      const original = rdGet(el.dataset.original);
+      if(original) el.checked = original.checked;
+    }
+  }
+
+  for(const layer of atlasRegistry.values()){
+    if(!rg71Icons[layer.id]) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = rg71Icons[layer.id];
+    button.title = layer.name;
+    button.setAttribute('aria-label',layer.name);
+    button.onclick = ()=>{
+      const cs = layer.controls.filter(c=>!c.disabled);
+      const on = !cs.every(c=>c.checked);
+      cs.forEach(c=>changeLayer22(c,on));
+      renderAtlasLayers();
+      syncLayerMirror();
+      queueMini();
+      queue3();
+      rg71Sync();
+    };
+    rg71Main.append(button);
+    rg71Buttons.push([button,layer]);
+  }
+
+  function rg71Command(text,title,action){
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=text;
+    b.title=title;
+    b.onclick=action;
+    rg71Main.append(b);
+  }
+
+  rg71Command('+','Ativar todas',()=>{
+    bulk22(true);
+    rg71Sync();
+    queue3();
+  });
+  rg71Command('−','Desativar todas',()=>{
+    bulk22(false);
+    rg71Sync();
+    queue3();
+  });
+  rg71Command('⚙','Subcamadas celestes',()=>{
+    rg71Sub.hidden=!rg71Sub.hidden;
+    rg71Sync();
+  });
+
+  const rg71SubNames = {
+    atlasStarDots:'Estrelas',
+    zBounds:'Limites celestes',
+    zLines:'Traçados',
+    zNames:'Constelações',
+    zArt:'Símbolos zodiacais',
+    starNames:'Nomes das estrelas',
+    showPlanetNames:'Nomes dos planetas'
+  };
+
+  for(const [id,name] of Object.entries(rg71SubNames)){
+    const original=rdGet(id);
+    if(!original)continue;
+    const label=document.createElement('label');
+    const box=document.createElement('input');
+    box.type='checkbox';
+    box.dataset.original=id;
+    box.onchange=()=>{
+      changeLayer22(original,box.checked);
+      rg71Sync();
+      queue3();
+    };
+    label.append(box,document.createTextNode(name));
+    rg71Sub.append(label);
+  }
+
+  rdGet('rg71Collapse').onclick=()=>{
+    rg71Main.hidden=!rg71Main.hidden;
+    if(rg71Main.hidden)rg71Sub.hidden=true;
+  };
+
+  function rg71Fullscreen(){
+    const fs=document.fullscreenElement;
+    rg71Toolbar.style.display=
+      fs && (fs===mapWrap || fs.contains(mapWrap))
+      ?'block':'none';
+    rg71Sync();
+  }
+
+  document.addEventListener('fullscreenchange',rg71Fullscreen);
+  document.addEventListener('change',rg71Sync);
+  document.addEventListener('input',rg71Sync);
+  rg71Fullscreen();
+
+  // 2. Preservacao das duas cameras.
+  let rg71FirstState=null;
+  let rg71StructuralState=null;
+
+  const rg71OriginalStart=rfStart;
+  const rg71OriginalStop=rfStop;
+
+  rfStart=function(){
+    rg71OriginalStart();
+    if(rg71FirstState){
+      rfCam={...rg71FirstState};
+    }
+  };
+
+  rfStop=function(){
+    rg71FirstState={...rfCam};
+    rg71OriginalStop();
+  };
+
+  rdGet('rfStructural').onclick=()=>{
+    rfFirst=false;
+    rfStop();
+    rfBack.hidden=false;
+
+    if(rg71StructuralState){
+      ({
+        tilt3,yaw3,scale3,dx3,dy3
+      }=rg71StructuralState);
+      layout3();
+    }else{
+      reset3();
+    }
+  };
+
+  rfBack.onclick=()=>{
+    rg71StructuralState={tilt3,yaw3,scale3,dx3,dy3};
+    rfFirst=true;
+    rfStart();
+    layout3();
+  };
+
+  // 3. Miniaturas do Observatorio.
+  const rg71OriginalObject=updateObject;
+
+  function rg71Preview(){
+    if(objectPanel.hidden || !currentObject)return;
+
+    const name=currentObject.name;
+    const body=name==='Sol'?'Sun':
+      name==='Lua'?'Moon':
+      Object.keys(PLANET_NAMES).find(
+        k=>PLANET_NAMES[k]===name
+      );
+
+    const ball=objectPanel.querySelector('.atlas-sphere-preview');
+    if(!ball)return;
+
+    const disk=rg7Disks[body];
+    if(!disk){
+      ball.style.display='none';
+      return;
+    }
+
+    ball.style.display='';
+    ball.style.width='100%';
+    ball.style.height='150px';
+    ball.style.borderRadius='0';
+
+    const canvas=document.createElement('canvas');
+    canvas.width=256;
+    canvas.height=256;
+    canvas.style.cssText=
+      'display:block;width:150px;height:150px;margin:auto';
+
+    const ctx=canvas.getContext('2d');
+
+    if(body==='Moon'){
+      const phase=SunCalc.getMoonIllumination(
+        getSimulatedDate()
+      ).phase;
+      const side=phase<.5?1:-1;
+      const c=Math.cos(phase*2*Math.PI);
+      const r=128;
+
+      ctx.beginPath();
+
+      for(let i=0;i<=180;i++){
+        const a=-Math.PI/2+i*Math.PI/180;
+        const x=128+side*r*Math.cos(a);
+        const y=128+r*Math.sin(a);
+        if(i===0)ctx.moveTo(x,y);
+        else ctx.lineTo(x,y);
+      }
+
+      for(let i=180;i>=0;i--){
+        const a=-Math.PI/2+i*Math.PI/180;
+        ctx.lineTo(
+          128+side*c*r*Math.cos(a),
+          128+r*Math.sin(a)
+        );
+      }
+
+      ctx.closePath();
+      ctx.clip();
+    }
+
+    ctx.drawImage(disk,0,0,256,256);
+    ball.replaceChildren(canvas);
+
+    for(const p of objectPanel.querySelectorAll('p')){
+      if(p.textContent.includes('sem textura real')){
+        p.textContent=body==='Sun'
+          ?'Ilustração solar de referência.'
+          :'Textura de referência projetada sobre disco.';
+      }
+    }
+  }
+
+  updateObject=function(){
+    rg71OriginalObject();
+    rg71Preview();
+  };
+
+  // O intervalo antigo conserva a referencia original.
+  new MutationObserver(()=>{
+    const ball=objectPanel.querySelector('.atlas-sphere-preview');
+    if(ball && !ball.querySelector('canvas') &&
+       ball.style.display!=='none'){
+      rg71Preview();
+    }
+  }).observe(rdGet('atlasObjectBody'),{childList:true});
+
+  // 4. Consulta e identificacao dos eclipses.
+  let rg71Event=null;
+
+  const rg71Kinds={
+    total:'Total',
+    partial:'Parcial',
+    annular:'Anular',
+    penumbral:'Penumbral'
+  };
+
+  rdGet('calcSearch22').onclick=()=>{
+    rbEvent=null;
+    rg71Event=null;
+    rbJump.disabled=true;
+
+    try{
+      const A=window.Astronomy;
+      const date=getSimulatedDate();
+      const kind=rdGet('calcEvent22').value;
+
+      if(!A)throw Error('Motor astronômico indisponível.');
+
+      let event,when,description;
+
+      if(kind==='solar'){
+        event=A.SearchGlobalSolarEclipse(date);
+        when=event.peak;
+        description='Eclipse solar '+(
+          rg71Kinds[event.kind]||event.kind
+        )+' — evento global';
+
+      }else if(kind==='lunar'){
+        event=A.SearchLunarEclipse(date);
+        when=event.peak;
+        description='Eclipse lunar '+(
+          rg71Kinds[event.kind]||event.kind
+        );
+
+      }else{
+        const body=calcB22.value;
+        if(calcA22.value!=='Sun'||
+           !PLANET_BODIES.includes(body)){
+          throw Error('Selecione Sol em A e um planeta em B.');
+        }
+        when=A.SearchRelativeLongitude(body,0,date);
+        description='Conjunção em longitude eclíptica';
+      }
+
+      const peak=when instanceof Date?when:when?.date;
+
+      if(!(peak instanceof Date)||
+         !Number.isFinite(+peak)){
+        throw Error('Data do evento inválida.');
+      }
+
+      rbEvent=new Date(+peak);
+      rg71Event={kind,event,peak:rbEvent,description};
+      rbJump.disabled=false;
+
+      const rows=[
+        description,
+        'UTC: '+rbEvent.toISOString()
+      ];
+
+      if(Number.isFinite(event?.obscuration)){
+        rows.push('Obscurecimento: '+
+          (event.obscuration*100).toFixed(2)+'%');
+      }
+
+      if(kind==='lunar'&&Number.isFinite(event?.sd_penum)){
+        rows.push('Duração penumbral: '+
+          (event.sd_penum*2).toFixed(1)+' min');
+      }
+
+      if(kind==='solar'){
+        rows.push('Não implica visibilidade no local selecionado.');
+      }
+
+      rows.push('Fonte: Astronomy Engine.');
+      calcEventOut22.textContent=rows.join('\n');
+
+    }catch(e){
+      calcEventOut22.textContent=
+        'Consulta indisponível: '+e.message;
+    }
+  };
+
+  rbJump.onclick=()=>{
+    if(!rbEvent)return;
+
+    stopRealTimeForEditing();
+    stopPlayback();
+
+    const target=new Date(+rbEvent);
+
+    writePlaybackDate(target);
+    playbackInstant=+target;
+    lastAstroKey='';
+    update();
+
+    const actual=getSimulatedDate();
+    const delta=Math.abs(+actual-+target);
+
+    calcEventOut22.textContent+=
+      '\nRelógio: '+actual.toISOString()+
+      '\nDiferença: '+(delta/1000).toFixed(3)+' s';
+  };
+
+  // 5. Indicador lunar sem destruir a textura.
+  const rg71OriginalEclipse=rdEclipse;
+
+  rdEclipse=function(date,p){
+    const fill=moonPhase.getAttribute('fill');
+    rg71OriginalEclipse(date,p);
+
+    const label=rdGet('rdEclipseLabel');
+    const active=!!label?.textContent;
+
+    if(fill)moonPhase.setAttribute('fill',fill);
+
+    if(active){
+      moonPhase.style.opacity='.65';
+    }else{
+      moonPhase.style.opacity='';
+    }
+  };
+
+  window.atlasRevG71=()=>({
+    versao:'RevG7.1',
+    camadas:rg71Buttons.length,
+    texturas:Object.keys(rg7Disks),
+    camera:{...rfCam},
+    evento:rg71Event?.description||null,
+    data:getSimulatedDate().toISOString()
+  });
+
+  console.log('ATLAS RevG7.1 carregada');
+
 
   syncCountry21();
   loadElevation20();
