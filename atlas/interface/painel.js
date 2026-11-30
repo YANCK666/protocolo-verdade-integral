@@ -445,3 +445,91 @@
     window.addEventListener("load", init, { once: true });
   }
 })();
+
+/* ATLAS RevG8.3.1 — Expansão das subcamadas */
+
+(() => {
+  "use strict";
+
+  function expandir() {
+    const atlas = window.atlasRevG83;
+    if (!atlas || atlas.expanded831) return;
+
+    const grupo = id =>
+      atlas.groups.find(g => g.id === id);
+
+    function adicionar(id, secao, itens) {
+      const g = grupo(id);
+      if (!g) return;
+
+      let s = g.sections.find(x => x[0] === secao);
+
+      if (!s) {
+        s = [secao, []];
+        g.sections.push(s);
+      }
+
+      for (const item of itens) {
+        if (!s[1].some(x => x[2] === item[2])) {
+          s[1].push(item);
+        }
+      }
+    }
+
+    adicionar("ceu", "Estrelas e constelações", [
+      ["control", "Estrelas (pontos)", "atlasStarDots"],
+      ["control", "Limites celestes", "zBounds"],
+      ["control", "Traçados das constelações", "zLines"],
+      ["control", "Nomes das constelações", "zNames"],
+      ["control", "Símbolos zodiacais", "zArt"],
+      ["control", "Nomes das estrelas", "starNames"]
+    ]);
+
+    adicionar("ceu", "Planetas", [
+      ["control", "Nomes dos planetas", "showPlanetNames"]
+    ]);
+
+    adicionar("superficie", "Territórios", [
+      ["control", "Fronteiras dos estados", "stateToggle"],
+      ["control", "Nomes dos estados", "stateNameToggle"]
+    ]);
+
+    adicionar("tempo", "Zodíaco", [
+      ["control", "Relógio e símbolos", "rbSigns"],
+      ["control", "Casas zodiacais", "rbHouses"],
+      ["control", "Aspectos", "rbAspects"],
+      ["control", "Referência interpretativa", "rcReading"],
+      ["action", "Fixar mapa natal", "rcNatal"],
+      ["action", "Limpar mapa natal", "rcClear"]
+    ]);
+
+    adicionar("tempo", "Lua", [
+      ["layer", "Exibir Lua", "moon"]
+    ]);
+
+    adicionar("tempo", "Fusos horários", [
+      ["layer", "Exibir fusos", "timezones"]
+    ]);
+
+    adicionar("ceu", "Sol", [
+      ["control", "Iluminação solar", "reLight"]
+    ]);
+
+    adicionar("superficie", "Iluminação", [
+      ["control", "Luzes urbanas", "rgUrban"]
+    ]);
+
+    atlas.expanded831 = true;
+    atlas.close();
+
+    console.info("ATLAS — Subcamadas ampliadas.");
+  }
+
+  if (document.readyState === "complete") {
+    expandir();
+  } else {
+    window.addEventListener("load", expandir, {
+      once: true
+    });
+  }
+})();
