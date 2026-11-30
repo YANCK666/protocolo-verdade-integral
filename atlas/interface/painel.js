@@ -533,3 +533,141 @@
     });
   }
 })();
+
+/* ATLAS RevG8.3.2
+   Reutilização das janelas originais */
+
+(() => {
+  "use strict";
+
+  function iniciar() {
+    const root = document.getElementById("atlas83");
+
+    if (!root || root.dataset.native832) return;
+
+    root.dataset.native832 = "true";
+
+    const $ = id => document.getElementById(id);
+
+    function conectar(grupo, botaoOriginal) {
+      const tab = root.querySelector(
+        `.a83-tab[data-level="${grupo}"]`
+      );
+
+      const botao = $(botaoOriginal);
+
+      if (!tab || !botao) return;
+
+      tab.onclick = () => {
+        window.atlasRevG83?.close();
+        botao.click();
+      };
+    }
+
+    // Abre a Máquina do Tempo completa.
+    conectar("tempo", "mapTimeButton");
+
+    // Mantém o acesso à pesquisa original.
+    const pesquisa = $("mapSearchButton");
+    const janelaPesquisa = $("universalSearch");
+
+    if (pesquisa && janelaPesquisa) {
+      const abrirPesquisa = pesquisa.onclick;
+
+      pesquisa.onclick = function(event) {
+        if (!janelaPesquisa.hidden) {
+          janelaPesquisa.hidden = true;
+          return;
+        }
+
+        if (typeof abrirPesquisa === "function") {
+          abrirPesquisa.call(this, event);
+        }
+      };
+
+      const fechar = $("closeAtlasSearch");
+
+      if (fechar) {
+        fechar.onclick = () => {
+          janelaPesquisa.hidden = true;
+        };
+      }
+    }
+
+    // Aparência das janelas originais.
+    const style = document.createElement("style");
+
+    style.textContent = `
+      #timeOverlay,
+      #universalSearch,
+      .atlas-extra-panel {
+        background: #1c212a !important;
+        color: #dce0e7 !important;
+        border: 1px solid #353b45 !important;
+        border-radius: 8px !important;
+        box-shadow: 0 4px 16px #0004 !important;
+        --bg: #11151b;
+        --panel: #1c212a;
+        --ink: #dce0e7;
+        --muted: #939ba8;
+        --line: #353b45;
+      }
+
+      #timeOverlay:not([hidden]),
+      #universalSearch:not([hidden]) {
+        resize: both;
+        overflow: auto;
+        min-width: 230px;
+      }
+
+      #timeOverlay button,
+      #universalSearch button,
+      .atlas-extra-panel button {
+        background: #252b35 !important;
+        color: #dce0e7 !important;
+        border-color: #353b45 !important;
+      }
+
+      #timeOverlay input,
+      #timeOverlay select,
+      #universalSearch input,
+      .atlas-extra-panel input,
+      .atlas-extra-panel select {
+        color-scheme: dark;
+        accent-color: #89919d;
+      }
+
+      #timeOverlay {
+        top: 65px !important;
+      }
+
+      #universalSearch {
+        top: 65px !important;
+      }
+
+      #mapwrap:fullscreen #timeOverlay {
+        left: auto !important;
+        right: 60px !important;
+      }
+
+      #mapwrap:fullscreen #universalSearch {
+        left: 12px !important;
+        right: auto !important;
+      }
+    `;
+
+    document.head.append(style);
+
+    console.info(
+      "ATLAS RevG8.3.2 — Janelas originais integradas."
+    );
+  }
+
+  if (document.readyState === "complete") {
+    iniciar();
+  } else {
+    window.addEventListener("load", iniciar, {
+      once: true
+    });
+  }
+})();
