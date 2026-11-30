@@ -418,7 +418,9 @@
 
     host.append(root);
 
-
+    document.addEventListener("pointerdown", e => {
+  if (!root.contains(e.target)) close();
+});
 
     document.addEventListener("change", sync);
     document.addEventListener("input", sync);
