@@ -1,0 +1,298 @@
+
+/* ATLAS — RevG8.3
+   Interface unificada e hierarquia vertical */
+
+#atlas83 {
+  --profundezas: #e83b45;
+  --subsolo: #f07932;
+  --superficie: #e8ca39;
+  --troposfera: #a5ce43;
+  --estratosfera: #43c46b;
+  --mesosfera: #25bca7;
+  --termosfera: #29b5db;
+  --exosfera: #388bdc;
+  --ceu: #4169ef;
+  --referencia: #a855f7;
+  --neutro: #b7b9c6;
+  --fundo: #101019;
+  --texto: #f0e9fb;
+
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 950;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  color: var(--texto);
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+#atlas83 *,
+#atlas83 *::before,
+#atlas83 *::after {
+  box-sizing: border-box;
+}
+
+#atlas83 [hidden] {
+  display: none !important;
+}
+
+#atlas83 .a83-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  border: 1px solid #ffffff20;
+  border-radius: 12px;
+  background: #101019ed;
+  backdrop-filter: blur(14px);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  box-shadow: 0 6px 24px #0006;
+}
+
+#atlas83 button {
+  font: inherit;
+  cursor: pointer;
+}
+
+#atlas83 .a83-tab {
+  --cor: var(--neutro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-bottom: 2px solid var(--cor);
+  border-radius: 7px;
+  color: var(--cor);
+  background: transparent;
+  white-space: nowrap;
+  transition: background .18s, border-color .18s;
+}
+
+#atlas83 .a83-tab:hover,
+#atlas83 .a83-tab[aria-expanded="true"] {
+  border-color: var(--cor);
+  background: color-mix(
+    in srgb, var(--cor) 16%, transparent
+  );
+}
+
+#atlas83 [data-level="profundezas"] {
+  --cor: var(--profundezas);
+}
+
+#atlas83 [data-level="subsolo"] {
+  --cor: var(--subsolo);
+}
+
+#atlas83 [data-level="superficie"] {
+  --cor: var(--superficie);
+}
+
+#atlas83 [data-level="atmosfera"] {
+  --cor: var(--estratosfera);
+}
+
+#atlas83 [data-level="troposfera"] {
+  --cor: var(--troposfera);
+}
+
+#atlas83 [data-level="estratosfera"] {
+  --cor: var(--estratosfera);
+}
+
+#atlas83 [data-level="mesosfera"] {
+  --cor: var(--mesosfera);
+}
+
+#atlas83 [data-level="termosfera"] {
+  --cor: var(--termosfera);
+}
+
+#atlas83 [data-level="exosfera"] {
+  --cor: var(--exosfera);
+}
+
+#atlas83 [data-level="ceu"] {
+  --cor: var(--ceu);
+}
+
+#atlas83 [data-level="referencia"] {
+  --cor: var(--referencia);
+}
+
+#atlas83 .a83-gradient {
+  height: 2px;
+  margin: 4px 8px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--profundezas),
+    var(--subsolo),
+    var(--superficie),
+    var(--troposfera),
+    var(--estratosfera),
+    var(--mesosfera),
+    var(--termosfera),
+    var(--exosfera),
+    var(--ceu),
+    var(--referencia)
+  );
+}
+
+#atlas83 .a83-panel {
+  --cor: var(--neutro);
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 340px;
+  max-width: 100%;
+  max-height: min(65vh, 620px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid var(--cor);
+  border-radius: 12px;
+  background: #101019f5;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 40px #0008;
+}
+
+#atlas83 .a83-heading {
+  color: var(--cor);
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+#atlas83 details {
+  border: 1px solid #ffffff14;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  background: #ffffff04;
+}
+
+#atlas83 summary {
+  padding: 10px;
+  color: var(--cor);
+  cursor: pointer;
+  user-select: none;
+}
+
+#atlas83 details[open] > summary {
+  border-bottom: 1px solid #ffffff14;
+}
+
+#atlas83 .a83-controls {
+  display: grid;
+  gap: 7px;
+  padding: 10px;
+}
+
+#atlas83 .a83-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 30px;
+  padding: 5px 7px;
+  border-radius: 6px;
+  color: var(--texto);
+}
+
+#atlas83 .a83-control:hover {
+  background: #ffffff08;
+}
+
+#atlas83 input[type="checkbox"],
+#atlas83 input[type="range"] {
+  accent-color: var(--cor, #a855f7);
+}
+
+#atlas83 input:not([type="checkbox"]),
+#atlas83 select {
+  max-width: 100%;
+  min-width: 0;
+  color: var(--texto);
+  background: #1c1928;
+  border: 1px solid #ffffff24;
+  border-radius: 6px;
+  padding: 6px;
+}
+
+#atlas83 .a83-action {
+  padding: 7px 10px;
+  border: 1px solid #ffffff24;
+  border-radius: 6px;
+  background: #ffffff08;
+  color: var(--texto);
+}
+
+#atlas83 .a83-action:hover {
+  background: #ffffff18;
+}
+
+#atlas83 .a83-future {
+  color: #888594;
+  font-size: 11px;
+  padding: 8px;
+  opacity: .75;
+}
+
+#atlas83 .a83-icon {
+  font-size: 17px;
+  line-height: 1;
+}
+
+#atlas83 .a83-close {
+  float: right;
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+  font-size: 18px;
+}
+
+#atlas83 .a83-tab:focus-visible,
+#atlas83 button:focus-visible,
+#atlas83 summary:focus-visible {
+  outline: 2px solid var(--cor, #a855f7);
+  outline-offset: 2px;
+}
+
+#atlas83.a83-compact .a83-name {
+  display: none;
+}
+
+#atlas83.a83-compact .a83-tab {
+  min-width: 36px;
+}
+
+@media (max-width: 900px) {
+  #atlas83 .a83-name {
+    display: none;
+  }
+
+  #atlas83 .a83-tab {
+    min-width: 34px;
+    padding: 7px;
+  }
+
+  #atlas83 .a83-panel {
+    max-width: calc(100vw - 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #atlas83 * {
+    transition: none !important;
+  }
+}
