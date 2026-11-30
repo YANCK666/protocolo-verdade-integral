@@ -366,7 +366,7 @@
   function init() {
     if ($("atlas83")) return;
 
-    const host = $("mapWrap");
+    const host = $("atlasScene")?.parentElement;
 
     if (!host) {
       console.warn("ATLAS83: mapa não localizado.");
