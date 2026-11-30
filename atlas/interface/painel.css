@@ -296,3 +296,251 @@
     transition: none !important;
   }
 }
+
+/* ==========================================
+   ATLAS — RevG8.3.1
+   Interface grafite e conforto visual
+   ========================================== */
+
+#atlas83 {
+  --profundezas: #e35b60;
+  --subsolo: #db925b;
+  --superficie: #d8c36b;
+  --troposfera: #b0c77b;
+  --estratosfera: #78bc91;
+  --mesosfera: #65b8b0;
+  --termosfera: #70b4ce;
+  --exosfera: #719fd4;
+  --ceu: #779ce0;
+  --referencia: #b298d9;
+  --neutro: #b7bdc7;
+
+  --fundo: #151920;
+  --texto: #dce0e7;
+  --borda: #353b45;
+  --painel: #1c212a;
+  --atlas-font: 12px;
+  --atlas-opacity: 96%;
+
+  top: 10px;
+  font-size: var(--atlas-font);
+  max-width: calc(100% - 80px);
+}
+
+/* Barra principal */
+
+#atlas83 .a83-bar {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px;
+  overflow: visible;
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+#atlas83 .a83-tab {
+  min-height: 34px;
+  padding: 7px 9px;
+  color: var(--texto);
+  background: #20252e;
+  border: 1px solid transparent;
+  border-bottom: 2px solid var(--cor);
+  border-radius: 5px;
+}
+
+#atlas83 .a83-tab .a83-icon {
+  color: var(--cor);
+  font-size: 15px;
+}
+
+#atlas83 .a83-tab:hover {
+  background: #2b313b;
+  border-color: var(--borda);
+  border-bottom-color: var(--cor);
+}
+
+#atlas83 .a83-tab[aria-expanded="true"] {
+  background: #303640;
+  border-color: var(--cor);
+}
+
+#atlas83 .a83-gradient {
+  display: none;
+}
+
+/* Janelas e menus */
+
+#atlas83 .a83-panel {
+  width: 350px;
+  min-width: 240px;
+  min-height: 120px;
+  max-width: calc(100vw - 70px);
+  max-height: 75vh;
+  padding: 12px;
+
+  color: var(--texto);
+  background: color-mix(
+    in srgb,
+    var(--painel) var(--atlas-opacity),
+    transparent
+  );
+
+  border: 1px solid var(--borda);
+  border-top: 2px solid var(--cor);
+  border-radius: 8px;
+  backdrop-filter: none;
+  box-shadow: 0 4px 16px #0004;
+
+  resize: both;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #515966 transparent;
+}
+
+#atlas83 .a83-heading {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cor);
+  padding: 5px 0 10px;
+}
+
+#atlas83 details {
+  background: #ffffff03;
+  border: 1px solid var(--borda);
+  border-radius: 5px;
+}
+
+#atlas83 summary {
+  padding: 10px;
+  font-weight: 500;
+}
+
+#atlas83 .a83-controls {
+  gap: 5px;
+  padding: 8px;
+}
+
+#atlas83 .a83-control {
+  min-height: 32px;
+  color: var(--texto);
+}
+
+#atlas83 input:not([type="checkbox"]),
+#atlas83 select {
+  background: #11151b;
+  border: 1px solid var(--borda);
+  color: var(--texto);
+  font-size: inherit;
+}
+
+#atlas83 .a83-action {
+  background: #252b35;
+  border: 1px solid var(--borda);
+  color: var(--texto);
+  border-radius: 5px;
+}
+
+#atlas83 .a83-action:hover {
+  background: #353d48;
+}
+
+#atlas83 .a83-future {
+  color: #939ba8;
+  opacity: 1;
+}
+
+/* Botões operacionais discretos */
+
+#atlas83 [data-level="visao"],
+#atlas83 [data-level="config"] {
+  --cor: #89919d;
+}
+
+#atlas83 .a83-close {
+  color: #9da5b1;
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+
+#atlas83 .a83-close:hover {
+  color: #ffffff;
+  background: #ffffff10;
+}
+
+/* Preparação para janelas independentes */
+
+#atlas83 .a831-window-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+#atlas83 .a831-window-header:active {
+  cursor: grabbing;
+}
+
+#atlas83 .a831-window-tools {
+  display: flex;
+  gap: 4px;
+}
+
+#atlas83 .a831-window-tools button {
+  color: var(--texto);
+  background: transparent;
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  min-width: 25px;
+  min-height: 25px;
+}
+
+#atlas83 .a831-minimized {
+  min-height: 0;
+  height: auto !important;
+  resize: none;
+}
+
+#atlas83 .a831-minimized .a831-window-body {
+  display: none;
+}
+
+/* Tema claro opcional */
+
+#atlas83.a831-light {
+  --fundo: #e5e8ed;
+  --painel: #f2f4f7;
+  --texto: #252b35;
+  --borda: #bfc5ce;
+}
+
+#atlas83.a831-light .a83-tab,
+#atlas83.a831-light .a83-action {
+  background: #dce0e6;
+  color: var(--texto);
+}
+
+#atlas83.a831-light input:not([type="checkbox"]),
+#atlas83.a831-light select {
+  background: #ffffff;
+  color: var(--texto);
+}
+
+/* Adaptação ao tamanho da tela */
+
+@media (max-width: 900px) {
+  #atlas83 .a83-bar {
+    gap: 3px;
+  }
+
+  #atlas83 .a83-tab {
+    min-width: 32px;
+    padding: 6px;
+  }
+}
