@@ -1743,7 +1743,11 @@ sunMoveCheckbox.addEventListener("change", () => {
   mapWrap.appendChild(timeOverlay);
   const timeButton=document.getElementById('mapTimeButton');
   function closeTimeOverlay(){timeHome.after(timeControls);timeOverlay.hidden=true;timeButton.setAttribute('aria-expanded','false');}
-  function openTimeOverlay(){if(document.fullscreenElement!==mapWrap)return;timeOverlay.appendChild(timeControls);timeOverlay.hidden=false;timeButton.setAttribute('aria-expanded','true');}
+  function openTimeOverlay(){
+  timeOverlay.appendChild(timeControls);
+  timeOverlay.hidden=false;
+  timeButton.setAttribute('aria-expanded','true');
+}
   timeButton.onclick=()=>timeOverlay.hidden?openTimeOverlay():closeTimeOverlay();
   timeOverlay.querySelector('#closeTimeOverlay').onclick=closeTimeOverlay;
   timeOverlay.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeTimeOverlay();}});
