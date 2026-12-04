@@ -46,7 +46,7 @@
       name: "Atmosfera",
       color: "#78bc91",
       items: [
-        ["Sombra (Noite)", "Atmosfera"]
+        ["Sombra (Noite)", "Atmosfera"],["Ventos · modelo","Ventos · modelo"],["Nuvens · cobertura local","Nuvens · cobertura local"],["Precipitação · modelo","Precipitação · modelo"],["Neve · modelo","Neve · modelo"]
       ]
     },
     {
@@ -59,10 +59,13 @@
         ["Nomes estaduais", "Nomes estaduais", 1],
         ["Divisões mundiais locais", "Divisões administrativas", 1],
         ["Lat/Long", "Latitude e longitude"],
+        ["Grade espacial progressiva", "Grade espacial progressiva"],
         ["Trópicos", "Trópicos"],
-        ["Fusos Horários", "Fusos horários"]
+        ["Fusos Horários", "Fusos horários"],
+        ["Rios","Rios"],["Lagos","Lagos"],["Água regional · OSM","Água regional · OSM"],["Fluxo potencial","Fluxo potencial"],["Geologia · GLiM","Litologia superficial · GLiM"]
       ]
     }
+    ,{id:"subsoil",name:"Subsolo",color:"#db925b",items:[]}
   ];
 
   const registry = new Map();
@@ -203,6 +206,28 @@
   /* Reorganiza os próprios controles da janela.
      Não cria novas caixas de seleção. */
 
+  function layerIcon(title){
+    const t=normalize(title);
+    const patterns=[
+      [/grade|latitude|longitude/,'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>'],
+      [/pais|continente|fronteira|divis|territor/,'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>'],
+      [/nome/,'<path d="M4 5h16M12 5v14M8 19h8"/>'],
+      [/sol$/,'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>'],
+      [/lua/,'<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/>'],
+      [/estrela|constel|polaris|zodiac|celeste|visual/,'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/>'],
+      [/planeta|tropico/,'<circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="11" ry="3" transform="rotate(-30 12 12)"/>'],
+      [/vento|fluxo/,'<path d="M3 8h13a3 3 0 1 0-3-3M3 12h17M3 16h10a3 3 0 1 1-3 3"/>'],
+      [/nuvem|atmosfera/,'<path d="M6 18a4 4 0 0 1 0-8 6 6 0 0 1 11-2 5 5 0 0 1 1 10Z"/>'],
+      [/rio|lago|agua|precipit/,'<path d="M12 3C9 8 5 12 5 15a7 7 0 0 0 14 0c0-3-4-7-7-12Z"/>'],
+      [/neve/,'<path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3"/>'],
+      [/geolog|litolog|relevo|solo/,'<path d="m3 19 7-13 4 7 3-5 4 11Z"/>'],
+      [/fuso|tempo|relog/,'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>'],
+      [/satel/,'<path d="m8 8 8 8m-6-10 8 8-4 4-8-8Z M3 3l5 1-4 4ZM21 21l-5-1 4-4Z"/>']
+    ];
+    const body=patterns.find(([p])=>p.test(t))?.[1]||'<path d="m12 3 9 5-9 5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>';
+    const span=document.createElement('span');span.className='a842-option-icon';span.setAttribute('aria-hidden','true');span.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+body+'</svg>';return span;
+  }
+  function decorateOptions(mirror){for(const row of mirror.querySelectorAll('label.a842-layer-row')){if(row.querySelector('.a842-option-icon'))continue;const title=row.querySelector('.a842-layer-name')?.textContent||row.textContent;row.insertBefore(layerIcon(title),row.querySelector('.a842-layer-name')||row.firstChild);}}
   function organizeLayerPanel() {
     const panel = $("atlasLayerPanel");
     const mirror = $("atlasLayerMirror");
@@ -387,6 +412,8 @@
     $("atlasHeightToggle")?.classList.add("a842-redundant");
   }
 
+  function moveLocalSurface665(mirror){const target=mirror.querySelector('.a842-layer-group:has([data-layer-group="surface"])');if(!target)return;const names=['ruas · osm','edificacoes · osm','cursos de agua locais · osm','lagos e represas locais · osm'];for(const row of mirror.querySelectorAll('label')){if(!names.includes(normalize(row.textContent)))continue;if(row.parentElement!==target){row.classList.add('a842-layer-row');row.dataset.layerGroup='surface';target.append(row);}}}
+  const defaults69=new WeakMap(),closed69=new Map();function accordion69(mirror){const palette={"Sheol":"#e35b60","Subsolo":"#db925b","Superfície":"#d8c36b","Atmosfera":"#78bc91","Céu":"#779ce0","Referência":"#b298d9","Outras funções":"#a3a9b4"};for(const name of Object.keys(palette).slice(0,6)){if(![...mirror.querySelectorAll("section h4")].some(h=>(h.dataset.name69||h.textContent)===name)){const sec=document.createElement("section");sec.className="a842-layer-group";sec.dataset.atlasGroup=name;const h=document.createElement("h4");h.textContent=name;sec.append(h);mirror.append(sec);}}const sections=[...mirror.querySelectorAll('section.a842-layer-group')];for(const section of sections){const heading=section.querySelector('h4');if(!heading)continue;const name=heading.dataset.name69||heading.textContent;heading.dataset.name69=name;section.style.setProperty("--layer-color",palette[name]||"#a3a9b4");const canonical=sections.find(x=>x!==section&&x.querySelector('h4')?.dataset.name69===name);if(canonical&&sections.indexOf(canonical)<sections.indexOf(section)){for(const row of [...section.children])if(row!==heading)canonical.append(row);section.remove();continue;}const inputs=[...section.querySelectorAll('label input[type=checkbox]')];for(const c of inputs)if(!defaults69.has(c))defaults69.set(c,c.checked);if(!heading.dataset.ready69){heading.dataset.ready69='1';heading.replaceChildren();const b=document.createElement('button'),eye=document.createElement('button');b.type=eye.type='button';b.className='a69-expand';eye.className='a69-eye';b.onclick=()=>{closed69.set(name,!(closed69.get(name)??true));accordion69(mirror);};eye.onclick=()=>{const rows=[...section.querySelectorAll('label input[type=checkbox]')].filter(c=>!c.disabled);const on=!rows.some(c=>c.checked);for(const c of rows)if(c.checked!==on)c.click();accordion69(mirror);};heading.append(b,eye);}const closed=closed69.get(name)??true;section.dataset.closed69=String(closed);const n=inputs.filter(c=>c.checked).length;heading.firstChild.textContent=(closed?'▸ ':'▾ ')+name+' · '+n+'/'+inputs.length;heading.firstChild.setAttribute('aria-expanded',String(!closed));heading.lastChild.innerHTML=n?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>':'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM3 3l18 18"/></svg>';heading.lastChild.disabled=!inputs.length;heading.lastChild.title=n?'Desativar categoria':'Ativar categoria';}const ordered=[...mirror.querySelectorAll('section.a842-layer-group')].sort((a,b)=>Object.keys(palette).indexOf(a.querySelector('h4')?.dataset.name69)-Object.keys(palette).indexOf(b.querySelector('h4')?.dataset.name69));for(let j=0;j<ordered.length;j++){ordered[j].style.order=String(j+1);}if(!mirror.querySelector('.a69-global')){const bar=document.createElement('div');bar.className='a69-global';for(const [name,fn] of [['Expandir',()=>{for(const x of mirror.querySelectorAll('h4[data-name69]'))closed69.set(x.dataset.name69,false);}],['Recolher',()=>closed69.clear()],['Restaurar padrão',()=>{for(const c of mirror.querySelectorAll('label input[type=checkbox]'))if(!c.disabled&&defaults69.has(c)&&c.checked!==defaults69.get(c))c.click();}]]){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>{fn();accordion69(mirror);};bar.append(b);}mirror.prepend(bar);}}
   function synchronize() {
     pending = false;
 
@@ -402,6 +429,7 @@
     const mirror = $("atlasLayerMirror");
 
     if (!mirror) return;
+    moveLocalSurface665(mirror);decorateOptions(mirror);accordion69(mirror);
 
     for (const label of mirror.querySelectorAll(
       ".a842-layer-row"
@@ -448,6 +476,11 @@
     style.id = "atlas-interface-842";
 
     style.textContent = `
+      #atlasLayerMirror section[data-closed69="true"] > :not(h4){display:none!important}
+      #atlasLayerMirror h4{display:flex;align-items:center;gap:4px}
+      #atlasLayerMirror h4 button{color:var(--layer-color);background:transparent;border:1px solid #ffffff22;padding:5px;border-radius:4px}
+      #mapwrap #atlasLayerMirror .a842-layer-group h4 button.a69-expand,#mapwrap #atlasLayerMirror .a842-layer-group h4 button.a69-eye{color:var(--layer-color)!important;border-color:color-mix(in srgb,var(--layer-color) 50%,transparent)!important;background:color-mix(in srgb,var(--layer-color) 12%,#151920)!important;font-size:12px!important}
+      .a69-expand{flex:1;text-align:left}.a69-global{display:flex;flex-wrap:wrap;gap:4px}
       /* Barra antiga: preservada no DOM,
          retirada da área de observação. */
 
@@ -536,6 +569,9 @@
         filter: brightness(1.18);
       }
 
+      .a842-option-icon {display:inline-flex;flex:0 0 13px;opacity:.78;align-items:center;}
+      .atlas-grid-info {font-size:10px;color:#aab1bb;padding:2px 8px;}
+      .atlas-grid-info[hidden]{display:none!important;}
       .a842-layer-name {
         flex: 1;
       }

@@ -17,7 +17,7 @@
   let bar;
   let zIndex = 4000;
 
-  const storageKey = "atlas-interface-84";
+  const storageKey = "atlas-lab-interface-84";
 
   const defaults = {
     compact: false,
@@ -217,7 +217,7 @@
       minimize.title = "Minimizar janela";
       minimize.classList.add("a84-minimize");
 
-      header.append(minimize);
+      const close=[...header.querySelectorAll("button")].find(b=>/^[×✕X]$/i.test(b.textContent.trim()));if(close){header.insertBefore(minimize,close);close.style.order="99";close.style.marginLeft="4px";}else header.append(minimize);header.style.position="sticky";header.style.top="0";header.style.zIndex="2";header.style.background="var(--panel,#151920)";
     }
 
     panel.addEventListener(
@@ -315,9 +315,7 @@
   }
 
   function shortcut(body, label, id) {
-    body.append(
-      button(label, () => openWindow(id))
-    );
+    const b=button(id==="camadas"?"CAMADAS":label, () => {const parent=body.closest(".a84-window");const target=windows.get(id);if(target&&target.panel.hidden){if(parent)parent.hidden=true;openWindow(id);}else if(target){raise(target.panel);syncTabs();}}); if(id==="camadas"){b.innerHTML=icons.eyeoff+" CAMADAS";b.classList.add("atlas-shared");}body.append(b);
   }
 
   function action(body, label, originalId) {
@@ -341,6 +339,9 @@
     return content;
   }
 
+  const svgIcon=(body)=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+body+'</svg>';
+  const arrows=(open,diagonal=false)=>svgIcon('<g transform="'+(diagonal?'rotate(45 12 12)':'')+'">'+(open?'<path d="M12 2v7m-4-4 4 4 4-4M12 22v-7m-4 4 4-4 4 4"/>':'<path d="M12 9V2m-4 4 4-4 4 4M12 15v7m-4-4 4 4 4-4"/>')+'</g>');
+  const icons={eyeoff:svgIcon('<path d="M3 3l18 18M2 12s4-7 10-7 10 7 10 7a18 18 0 0 1-4 4M14 19c-7 2-12-7-12-7"/>'),eye:svgIcon('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'),search:svgIcon('<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>'),compass:svgIcon('<circle cx="12" cy="12" r="10"/><path d="m12 3-4 9h8Z" fill="#e35b60" stroke="none"/><path d="m12 21-4-9h8Z" fill="#ddd" stroke="none"/>'),gear:svgIcon('<path fill="#89939f" d="M9 2h6l1 4 4-1 3 5-3 2 3 2-3 5-4-1-1 4H9l-1-4-4 1-3-5 3-2-3-2 3-5 4 1Z"/><circle cx="12" cy="12" r="3" fill="#1b222c"/>')};
   function createMenus() {
     const sky = createWindow("ceu", "Céu");
 
@@ -355,6 +356,18 @@
     shortcut(surface, "Territórios e bandeiras", "territorio");
     shortcut(surface, "Camadas territoriais", "camadas");
     shortcut(surface, "Pesquisa universal", "pesquisa");
+    const relief = createWindow("relevo", "Relevo e satélite");
+    shortcut(surface, "Relevo 3D e satélite", "relevo");
+    const nativeMesh = $("meshOn31")?.closest("details");
+    if(nativeMesh){relief.append(nativeMesh);nativeMesh.open=true;}
+    else relief.append(el("p","","Controles de relevo indisponíveis nesta versão."));
+    shortcut(relief,"Base cartográfica e satélite","territorio");
+
+    relief.append(el("p","","ETOPO 2022 · altitude em metros · nível médio do mar como referência aproximada."));
+    const hydro = createWindow("hidrografia","Hidrografia");
+    shortcut(surface,"Hidrografia","hidrografia");
+    const hp=$("atlasHydroPanel34");if(hp)hydro.append(hp);hydro.append(el("p","","Bacias e fluxo: ainda não integrados."));
+
 
     const atmosphere = createWindow(
       "atmosfera", "Atmosfera"
@@ -384,13 +397,8 @@
 
     const vision = createWindow("visao", "Visão");
 
-    action(vision, "Alternar 2D / 3D", "atlas3dToggle");
-    action(vision, "Câmera estrutural", "rfStructural");
-    action(vision, "Primeira pessoa", "rfBack");
-    action(vision, "Travar câmera", "cameraLock");
-    action(vision, "Tela cheia", "btnFullscreen");
-
-    shortcut(vision, "Pesquisa", "pesquisa");
+    for(const [mode,name] of [["ra","Olho de Rá · Superior"],["horus","Olho de Hórus · Terrestre"],["third","Terceiro Olho · Livre"]]){const b=button(name,()=>{window.AtlasPerspective.set(mode);syncTabs();});b.dataset.perspective=mode;vision.append(b);}
+    vision.append(button("Centralizar visão",()=>window.AtlasPerspective.reset()));
 
     const config = createWindow(
       "config", "Configurações"
@@ -453,20 +461,31 @@
     );
 
     const deep = createWindow(
-      "profundezas", "Profundezas"
+      "profundezas", "Sheol"
     );
 
     deep.append(
-      el("p", "a83-future", "Camadas em desenvolvimento.")
+      el("p", "a83-future", "Sheol — referência simbólica para as profundezas. Observações, evidências indiretas, modelos e hipóteses serão distinguidos; dados ausentes não serão inventados.")
     );
 
     const underground = createWindow(
       "subsolo", "Subsolo"
     );
 
-    underground.append(
-      el("p", "a83-future", "Geologia e batimetria em desenvolvimento.")
-    );
+
+    shortcut(underground,"Relevo e profundidade oceânica","relevo");
+    const geology=createWindow("geologia","Geologia e águas subterrâneas");
+    shortcut(underground,"Geologia e aquíferos","geologia");
+    for(const [name,url,description] of [
+      ["GLiM","https://doi.org/10.1029/2012GC004370","Litologia mundial"],
+      ["WHYMAP","https://www.whymap.org/","Aquíferos e recursos subterrâneos"],
+      ["SoilGrids","https://soilgrids.org/","Propriedades dos solos"],
+      ["GeoSGB","https://geosgb.sgb.gov.br/","Geologia brasileira"]
+    ]){
+      const a=el("a","",name+" — "+description);a.href=url;a.target="_blank";a.rel="noopener";geology.append(a);
+    }
+    const geoPanel=document.getElementById("atlasGeology33");if(geoPanel)geology.prepend(geoPanel);geology.append(el("p","a83-future","Litologia superficial; aquíferos e profundidades ainda não integrados."));for(const link of geology.querySelectorAll("a")){link.style.color="inherit";link.style.textDecoration="underline";link.style.display="block";}
+
   }
 
   function cleanMode() {
@@ -515,15 +534,16 @@
     );
 
     createMenus();
+    for(const id of ["subsolo","profundezas"]){const body=windows.get(id).panel.querySelector(".a84-body");shortcut(body,"CAMADAS","camadas");}
 
     const groups = [
-      ["profundezas", "◉", "Profundezas"],
+      ["profundezas", "◉", "Sheol"],
       ["subsolo", "▱", "Subsolo"],
       ["superficie", "◎", "Superfície"],
       ["atmosfera", "◒", "Atmosfera"],
       ["ceu", "✦", "Céu"],
       ["referencia", "✧", "Referência"],
-      ["tempo", "◷", "Tempo"]
+      ["tempo", "◷", "Tempo"],["visao","", "Perspectiva"]
     ];
 
     for (const [id, icon, name] of groups) {
@@ -539,6 +559,7 @@
         el("span", "a83-name", name)
       );
 
+      if(id==="visao"){tab.innerHTML=icons.eye;tab.setAttribute("aria-label","Perspectivas");}
       tabs.set(id, tab);
       bar.append(tab);
     }
@@ -555,13 +576,25 @@
 
     config.title = "Configurações";
 
-    const vision = button(
-      "◈", () => openWindow("visao")
-    );
-
-    vision.title = "Visão";
-
-    tools.append(clean, vision, config);
+    const search=button("",()=>openWindow("pesquisa"));search.innerHTML=icons.search;search.title="Pesquisa universal";search.style.color="#b8d1e5";
+    const layers=button("",()=>openWindow("camadas"));layers.title="Camadas";layers.style.color="#e5d34c";
+    const center=button("",()=>window.AtlasPerspective.reset());center.innerHTML=icons.compass;center.title="Centralizar visão";
+    config.innerHTML=icons.gear;
+    const full=$("btnFullscreen");full.style.color="#b298d9";
+    function syncIcons(){layers.innerHTML=arrows(!windows.get("camadas").panel.hidden);full.innerHTML=arrows(Boolean(document.fullscreenElement),true);for(const b of host.querySelectorAll("[data-perspective]"))if(b.tagName==="BUTTON")b.setAttribute("aria-pressed",String(b.dataset.perspective===window.AtlasPerspective.mode));}
+    document.addEventListener("fullscreenchange",syncIcons);
+    new MutationObserver(syncIcons).observe(windows.get("camadas").panel,{attributes:true,attributeFilter:["hidden"]});
+    tools.append(search,layers,center,$("cameraLock"),$("btnZoomIn"),$("btnZoomOut"),$("clockLockButton"),full,clean,config);
+    syncIcons();
+    const style=el("style");style.textContent="#mapwrap .map-controls{display:none!important} #mapwrap #rfBack,#mapwrap #rfStructural{display:none!important} #mapwrap .a84-tools button{display:flex;align-items:center;justify-content:center} #mapwrap .atlas-shared{color:#e5d34c!important;border-color:#e5d34c66!important;display:flex;align-items:center;justify-content:center;gap:6px} #mapwrap .a84-window[data-family] .a83-action:not(.atlas-shared){color:var(--family);border-color:color-mix(in srgb,var(--family) 35%,transparent)} #mapwrap button[data-perspective][aria-pressed=true]{outline:1px solid #b298d9}";document.head.append(style);
+    for(const [id,color] of [["profundezas","#e35b60"],["subsolo","#db925b"],["superficie","#d8c36b"],["atmosfera","#78bc91"],["ceu","#779ce0"],["referencia","#b298d9"],["relevo","#d8c36b"],["hidrografia","#b9b58a"],["geologia","#db925b"]]){const p=windows.get(id)?.panel;if(p){p.dataset.family=id;p.style.setProperty("--family",color);}}
+    const toolColors=["#b8d1e5","#e5d34c","#b7bec9","#b298d9","#aebac9","#aebac9","#b298d9","#b298d9","#aebac9","#89939f"];
+    const toolNames=["Pesquisa universal","Camadas","Centralizar visão","Trava da câmera","Aproximar","Afastar","Trava do relógio","Tela cheia","Modo de observação","Configurações"];
+    [...tools.children].forEach((b,i)=>{
+      b.dataset.toolColor="true";b.style.setProperty("--tool-color",toolColors[i]);
+      const sync=()=>{const label=b.title||toolNames[i];b.dataset.tooltip=label;b.setAttribute("aria-label",label);};
+      sync();new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:["title"]});
+    });
     host.append(tools);
 
     for (const event of [
