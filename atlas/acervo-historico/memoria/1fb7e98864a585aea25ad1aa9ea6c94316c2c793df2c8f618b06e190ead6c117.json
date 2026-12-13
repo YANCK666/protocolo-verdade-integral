@@ -1,0 +1,3646 @@
+{
+  "discovery": {
+    "claims": {
+      "Q40477": {
+        "aliases": {
+          "af": [
+            {
+              "language": "af",
+              "value": "Slawe"
+            }
+          ],
+          "an": [
+            {
+              "language": "an",
+              "value": "Pueblos eslabos"
+            },
+            {
+              "language": "an",
+              "value": "Eslabos"
+            },
+            {
+              "language": "an",
+              "value": "Esclavonia"
+            },
+            {
+              "language": "an",
+              "value": "Pueblo eslavo"
+            },
+            {
+              "language": "an",
+              "value": "Eslavos"
+            },
+            {
+              "language": "an",
+              "value": "Pueblo eslabo"
+            }
+          ],
+          "ar": [
+            {
+              "language": "ar",
+              "value": "صقلب"
+            },
+            {
+              "language": "ar",
+              "value": "السلافي"
+            },
+            {
+              "language": "ar",
+              "value": "شعوب سلافية"
+            },
+            {
+              "language": "ar",
+              "value": "الشعوب السلافية"
+            },
+            {
+              "language": "ar",
+              "value": "السلافيين"
+            },
+            {
+              "language": "ar",
+              "value": "السلاف"
+            },
+            {
+              "language": "ar",
+              "value": "قبائل سلافية"
+            },
+            {
+              "language": "ar",
+              "value": "الصقالبة"
+            },
+            {
+              "language": "ar",
+              "value": "سلافيون"
+            },
+            {
+              "language": "ar",
+              "value": "سلافيين"
+            },
+            {
+              "language": "ar",
+              "value": "السلافيون"
+            },
+            {
+              "language": "ar",
+              "value": "سلاف"
+            }
+          ],
+          "az": [
+            {
+              "language": "az",
+              "value": "Slav"
+            },
+            {
+              "language": "az",
+              "value": "Slavyan"
+            }
+          ],
+          "be-tarask": [
+            {
+              "language": "be-tarask",
+              "value": "славянін"
+            },
+            {
+              "language": "be-tarask",
+              "value": "славянка"
+            },
+            {
+              "language": "be-tarask",
+              "value": "славянкі"
+            },
+            {
+              "language": "be-tarask",
+              "value": "славянскія народы"
+            }
+          ],
+          "bg": [
+            {
+              "language": "bg",
+              "value": "Източната криза"
+            }
+          ],
+          "ca": [
+            {
+              "language": "ca",
+              "value": "Tribus eslaves"
+            },
+            {
+              "language": "ca",
+              "value": "Ètnies eslaves"
+            },
+            {
+              "language": "ca",
+              "value": "Pobles eslaus"
+            },
+            {
+              "language": "ca",
+              "value": "Sakaliba"
+            },
+            {
+              "language": "ca",
+              "value": "Poble eslau"
+            },
+            {
+              "language": "ca",
+              "value": "Saqàliba"
+            }
+          ],
+          "cs": [
+            {
+              "language": "cs",
+              "value": "Slovani"
+            },
+            {
+              "language": "cs",
+              "value": "Slovanské barvy"
+            },
+            {
+              "language": "cs",
+              "value": "Slovan"
+            },
+            {
+              "language": "cs",
+              "value": "Slovanka"
+            }
+          ],
+          "cy": [
+            {
+              "language": "cy",
+              "value": "Pobl Slafonig"
+            },
+            {
+              "language": "cy",
+              "value": "Y Slafiaid"
+            },
+            {
+              "language": "cy",
+              "value": "Pobol Slafig"
+            },
+            {
+              "language": "cy",
+              "value": "Pobloedd Slafonig"
+            }
+          ],
+          "da": [
+            {
+              "language": "da",
+              "value": "Slavere"
+            },
+            {
+              "language": "da",
+              "value": "Slav"
+            },
+            {
+              "language": "da",
+              "value": "Slavisk"
+            }
+          ],
+          "de": [
+            {
+              "language": "de",
+              "value": "Slaven"
+            },
+            {
+              "language": "de",
+              "value": "Slawische Völker"
+            },
+            {
+              "language": "de",
+              "value": "Slawisches Volk"
+            },
+            {
+              "language": "de",
+              "value": "Slawe"
+            }
+          ],
+          "en": [
+            {
+              "language": "en",
+              "value": "Slavic peoples"
+            }
+          ],
+          "eo": [
+            {
+              "language": "eo",
+              "value": "slavo"
+            },
+            {
+              "language": "eo",
+              "value": "slavaj"
+            },
+            {
+              "language": "eo",
+              "value": "slava"
+            },
+            {
+              "language": "eo",
+              "value": "slavaj popoloj"
+            }
+          ],
+          "es": [
+            {
+              "language": "es",
+              "value": "Europa eslava"
+            },
+            {
+              "language": "es",
+              "value": "Pueblo eslavo"
+            },
+            {
+              "language": "es",
+              "value": "eslavas"
+            },
+            {
+              "language": "es",
+              "value": "eslavos"
+            }
+          ],
+          "eu": [
+            {
+              "language": "eu",
+              "value": "Eslaviar herrialdeak"
+            },
+            {
+              "language": "eu",
+              "value": "Eslaviar"
+            },
+            {
+              "language": "eu",
+              "value": "Eslaviarrak"
+            }
+          ],
+          "fa": [
+            {
+              "language": "fa",
+              "value": "سقلاب"
+            },
+            {
+              "language": "fa",
+              "value": "مردمان اسلاو"
+            },
+            {
+              "language": "fa",
+              "value": "مردم اسلاو"
+            },
+            {
+              "language": "fa",
+              "value": "اسلاو ها"
+            },
+            {
+              "language": "fa",
+              "value": "صقالبه"
+            },
+            {
+              "language": "fa",
+              "value": "قوم اسلاو"
+            },
+            {
+              "language": "fa",
+              "value": "اسلاو"
+            }
+          ],
+          "fi": [
+            {
+              "language": "fi",
+              "value": "slaavilaiset"
+            }
+          ],
+          "fr": [
+            {
+              "language": "fr",
+              "value": "peuple slave"
+            }
+          ],
+          "fy": [
+            {
+              "language": "fy",
+              "value": "Slavyske folken"
+            }
+          ],
+          "gd": [
+            {
+              "language": "gd",
+              "value": "Slàbhach"
+            },
+            {
+              "language": "gd",
+              "value": "Slàbhaich"
+            }
+          ],
+          "gl": [
+            {
+              "language": "gl",
+              "value": "tribos eslavas"
+            },
+            {
+              "language": "gl",
+              "value": "pobo eslavo"
+            },
+            {
+              "language": "gl",
+              "value": "eslavos"
+            }
+          ],
+          "he": [
+            {
+              "language": "he",
+              "value": "סלבים"
+            },
+            {
+              "language": "he",
+              "value": "העמים הסלאבים"
+            },
+            {
+              "language": "he",
+              "value": "הסלווים"
+            },
+            {
+              "language": "he",
+              "value": "סלאביים"
+            },
+            {
+              "language": "he",
+              "value": "עמים סלאביים"
+            },
+            {
+              "language": "he",
+              "value": "סלאווים"
+            }
+          ],
+          "hi": [
+            {
+              "language": "hi",
+              "value": "स्लाव लोगों"
+            },
+            {
+              "language": "hi",
+              "value": "स्लावी लोग"
+            },
+            {
+              "language": "hi",
+              "value": "स्लाव"
+            }
+          ],
+          "hr": [
+            {
+              "language": "hr",
+              "value": "Slaven"
+            },
+            {
+              "language": "hr",
+              "value": "Sakalibi"
+            },
+            {
+              "language": "hr",
+              "value": "Slavenski narodi"
+            }
+          ],
+          "hsb": [
+            {
+              "language": "hsb",
+              "value": "słowjanske ludy"
+            },
+            {
+              "language": "hsb",
+              "value": "Słowjan"
+            }
+          ],
+          "hu": [
+            {
+              "language": "hu",
+              "value": "szlávok"
+            }
+          ],
+          "hy": [
+            {
+              "language": "hy",
+              "value": "Սլավոն"
+            },
+            {
+              "language": "hy",
+              "value": "Սլաբունացիներ"
+            },
+            {
+              "language": "hy",
+              "value": "Սլաբոնացի"
+            },
+            {
+              "language": "hy",
+              "value": "Սլաբունացի"
+            },
+            {
+              "language": "hy",
+              "value": "Սլաբոնացիներ"
+            }
+          ],
+          "it": [
+            {
+              "language": "it",
+              "value": "Tribù slave"
+            },
+            {
+              "language": "it",
+              "value": "Mondo slavo"
+            },
+            {
+              "language": "it",
+              "value": "Popolazioni slave"
+            },
+            {
+              "language": "it",
+              "value": "Popoli slavi"
+            },
+            {
+              "language": "it",
+              "value": "Antichi Slavi"
+            }
+          ],
+          "ja": [
+            {
+              "language": "ja",
+              "value": "スラブ人"
+            },
+            {
+              "language": "ja",
+              "value": "スラヴ族"
+            },
+            {
+              "language": "ja",
+              "value": "スラヴ"
+            },
+            {
+              "language": "ja",
+              "value": "スラブ系"
+            },
+            {
+              "language": "ja",
+              "value": "スラヴ民族"
+            },
+            {
+              "language": "ja",
+              "value": "スラヴ系"
+            },
+            {
+              "language": "ja",
+              "value": "スラブ民族"
+            },
+            {
+              "language": "ja",
+              "value": "スラブ化"
+            }
+          ],
+          "kk": [
+            {
+              "language": "kk",
+              "value": "Славян халықтары"
+            }
+          ],
+          "ko": [
+            {
+              "language": "ko",
+              "value": "슬라브인"
+            },
+            {
+              "language": "ko",
+              "value": "슬라브 민족"
+            },
+            {
+              "language": "ko",
+              "value": "슬라브 족"
+            },
+            {
+              "language": "ko",
+              "value": "슬라브"
+            }
+          ],
+          "la": [
+            {
+              "language": "la",
+              "value": "Sclavi"
+            },
+            {
+              "language": "la",
+              "value": "Sclaveni"
+            }
+          ],
+          "mn": [
+            {
+              "language": "mn",
+              "value": "Славууд"
+            }
+          ],
+          "ms": [
+            {
+              "language": "ms",
+              "value": "Slav"
+            }
+          ],
+          "my": [
+            {
+              "language": "my",
+              "value": "ဆလဗ်လူမျိုး"
+            }
+          ],
+          "nb": [
+            {
+              "language": "nb",
+              "value": "slaviske folkeslag"
+            },
+            {
+              "language": "nb",
+              "value": "slaverne"
+            }
+          ],
+          "nl": [
+            {
+              "language": "nl",
+              "value": "Slavisch Europa"
+            },
+            {
+              "language": "nl",
+              "value": "Slavische volken"
+            }
+          ],
+          "nn": [
+            {
+              "language": "nn",
+              "value": "Slavarar"
+            },
+            {
+              "language": "nn",
+              "value": "Slavarane"
+            }
+          ],
+          "os": [
+            {
+              "language": "os",
+              "value": "славянтæ"
+            },
+            {
+              "language": "os",
+              "value": "славяйнаг адæмтæ"
+            }
+          ],
+          "pt": [
+            {
+              "language": "pt",
+              "value": "Eslávicos"
+            },
+            {
+              "language": "pt",
+              "value": "Eslavo"
+            },
+            {
+              "language": "pt",
+              "value": "Povos eslavos"
+            }
+          ],
+          "ro": [
+            {
+              "language": "ro",
+              "value": "Slav"
+            },
+            {
+              "language": "ro",
+              "value": "Popoare slave"
+            },
+            {
+              "language": "ro",
+              "value": "Popor slav"
+            }
+          ],
+          "ru": [
+            {
+              "language": "ru",
+              "value": "славянские народы"
+            },
+            {
+              "language": "ru",
+              "value": "славянин"
+            },
+            {
+              "language": "ru",
+              "value": "словяне"
+            },
+            {
+              "language": "ru",
+              "value": "славянка"
+            },
+            {
+              "language": "ru",
+              "value": "славянки"
+            }
+          ],
+          "sh": [
+            {
+              "language": "sh",
+              "value": "Sloveni"
+            }
+          ],
+          "sl": [
+            {
+              "language": "sl",
+              "value": "Južni Slovani"
+            },
+            {
+              "language": "sl",
+              "value": "Vzhodni Slovani"
+            },
+            {
+              "language": "sl",
+              "value": "Slovanska ljudstva"
+            }
+          ],
+          "sq": [
+            {
+              "language": "sq",
+              "value": "Sllave"
+            },
+            {
+              "language": "sq",
+              "value": "Sllavet"
+            },
+            {
+              "language": "sq",
+              "value": "Sllavë"
+            }
+          ],
+          "sr": [
+            {
+              "language": "sr",
+              "value": "Podela slovena"
+            },
+            {
+              "language": "sr",
+              "value": "Етногенеза Словена"
+            },
+            {
+              "language": "sr",
+              "value": "Словен"
+            },
+            {
+              "language": "sr",
+              "value": "Словенски народи"
+            },
+            {
+              "language": "sr",
+              "value": "Стари Словени"
+            },
+            {
+              "language": "sr",
+              "value": "Славени"
+            }
+          ],
+          "sv": [
+            {
+              "language": "sv",
+              "value": "Slaverna"
+            },
+            {
+              "language": "sv",
+              "value": "Slavisk"
+            },
+            {
+              "language": "sv",
+              "value": "Slaviska folk"
+            }
+          ],
+          "ta": [
+            {
+              "language": "ta",
+              "value": "இசுலாவியர்"
+            }
+          ],
+          "th": [
+            {
+              "language": "th",
+              "value": "Slavic people"
+            },
+            {
+              "language": "th",
+              "value": "Slavic peoples"
+            },
+            {
+              "language": "th",
+              "value": "Slav"
+            },
+            {
+              "language": "th",
+              "value": "สเลฟ"
+            },
+            {
+              "language": "th",
+              "value": "ชนสลาฟ"
+            },
+            {
+              "language": "th",
+              "value": "Slavic tribes"
+            },
+            {
+              "language": "th",
+              "value": "Slavs"
+            },
+            {
+              "language": "th",
+              "value": "สลาฟ"
+            }
+          ],
+          "tr": [
+            {
+              "language": "tr",
+              "value": "İslavlar"
+            },
+            {
+              "language": "tr",
+              "value": "Slav"
+            },
+            {
+              "language": "tr",
+              "value": "İslav"
+            },
+            {
+              "language": "tr",
+              "value": "Slav toplumları"
+            },
+            {
+              "language": "tr",
+              "value": "Slav halkları"
+            }
+          ],
+          "uk": [
+            {
+              "language": "uk",
+              "value": "слов'янські племена"
+            },
+            {
+              "language": "uk",
+              "value": "словяни"
+            },
+            {
+              "language": "uk",
+              "value": "слов'янин"
+            }
+          ],
+          "ur": [
+            {
+              "language": "ur",
+              "value": "اسلاو"
+            }
+          ],
+          "vi": [
+            {
+              "language": "vi",
+              "value": "Slav"
+            },
+            {
+              "language": "vi",
+              "value": "người Tư Lạp Phu"
+            },
+            {
+              "language": "vi",
+              "value": "người Slavơ"
+            },
+            {
+              "language": "vi",
+              "value": "người Sla-vơ"
+            }
+          ],
+          "zh": [
+            {
+              "language": "zh",
+              "value": "斯拉夫民族"
+            },
+            {
+              "language": "zh",
+              "value": "斯拉夫"
+            },
+            {
+              "language": "zh",
+              "value": "斯拉夫地區"
+            }
+          ]
+        },
+        "claims": {
+          "P18": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P18",
+                "hash": "f46a54b1ba13e99d203b0c575dd8cf21f06b9e60",
+                "datavalue": {
+                  "value": "Grandmother and the granddaughter.jpg",
+                  "type": "string"
+                },
+                "datatype": "commonsMedia"
+              },
+              "type": "statement",
+              "id": "Q40477$f7255081-4146-fde3-9041-7e4e13d52839",
+              "rank": "normal"
+            }
+          ],
+          "P242": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P242",
+                "hash": "a62d9db75b98b9132f4f24a4a22f15ca0e76f94d",
+                "datavalue": {
+                  "value": "Slavic languages-BLANK.png",
+                  "type": "string"
+                },
+                "datatype": "commonsMedia"
+              },
+              "type": "statement",
+              "id": "Q40477$e40d8621-4479-89e9-0020-35a0945af6ef",
+              "rank": "normal"
+            }
+          ],
+          "P31": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P31",
+                "hash": "b498fdf635c1028fce64eb8790f4b8d5fb4a2ff0",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 719642,
+                    "id": "Q719642"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q40477$B9A0733B-6507-4A29-BF08-5DFCB3384E1B",
+              "rank": "preferred"
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P31",
+                "hash": "2e5c00d017851096eb4b049c89cdc83871a03ec3",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 103817,
+                    "id": "Q103817"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P5102": [
+                  {
+                    "snaktype": "value",
+                    "property": "P5102",
+                    "hash": "e3d8b18fe4ec20814e3f1f8c759ae5c4496957bf",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 18912752,
+                        "id": "Q18912752"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P805": [
+                  {
+                    "snaktype": "value",
+                    "property": "P805",
+                    "hash": "b24b146a2879bb5cdcbe73bc1efe7626671cdcf6",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 30912532,
+                        "id": "Q30912532"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P5102",
+                "P805"
+              ],
+              "id": "Q40477$aa2ca80e-4b8e-68cd-3783-73a2b28c4493",
+              "rank": "normal"
+            }
+          ]
+        },
+        "labels": {
+          "af": {
+            "language": "af",
+            "value": "Slawiërs"
+          },
+          "an": {
+            "language": "an",
+            "value": "Pueblos eslavos"
+          },
+          "ar": {
+            "language": "ar",
+            "value": "صقالبة"
+          },
+          "arz": {
+            "language": "arz",
+            "value": "سلافيين"
+          },
+          "ast": {
+            "language": "ast",
+            "value": "Pueblos eslavos"
+          },
+          "av": {
+            "language": "av",
+            "value": "Славянал"
+          },
+          "az": {
+            "language": "az",
+            "value": "Slavyanlar"
+          },
+          "bar": {
+            "language": "bar",
+            "value": "Slawn"
+          },
+          "be": {
+            "language": "be",
+            "value": "славяне"
+          },
+          "be-tarask": {
+            "language": "be-tarask",
+            "value": "славяне"
+          },
+          "bg": {
+            "language": "bg",
+            "value": "Славяни"
+          },
+          "bs": {
+            "language": "bs",
+            "value": "Slaveni"
+          },
+          "ca": {
+            "language": "ca",
+            "value": "eslaus"
+          },
+          "ckb": {
+            "language": "ckb",
+            "value": "سلاڤ"
+          },
+          "cs": {
+            "language": "cs",
+            "value": "Slované"
+          },
+          "csb": {
+            "language": "csb",
+            "value": "Słowiónie"
+          },
+          "cu": {
+            "language": "cu",
+            "value": "Словѣнє"
+          },
+          "cv": {
+            "language": "cv",
+            "value": "Славянсем"
+          },
+          "cy": {
+            "language": "cy",
+            "value": "Slafiaid"
+          },
+          "da": {
+            "language": "da",
+            "value": "Slaverne"
+          },
+          "de": {
+            "language": "de",
+            "value": "Slawen"
+          },
+          "dsb": {
+            "language": "dsb",
+            "value": "Słowjany"
+          },
+          "el": {
+            "language": "el",
+            "value": "Σλάβοι"
+          },
+          "en": {
+            "language": "en",
+            "value": "Slavs"
+          },
+          "eo": {
+            "language": "eo",
+            "value": "slavoj"
+          },
+          "es": {
+            "language": "es",
+            "value": "pueblos eslavos"
+          },
+          "et": {
+            "language": "et",
+            "value": "Slaavlased"
+          },
+          "eu": {
+            "language": "eu",
+            "value": "Eslaviar herriak"
+          },
+          "fa": {
+            "language": "fa",
+            "value": "اسلاوها"
+          },
+          "fi": {
+            "language": "fi",
+            "value": "slaavit"
+          },
+          "fr": {
+            "language": "fr",
+            "value": "Slaves"
+          },
+          "fy": {
+            "language": "fy",
+            "value": "Slaven"
+          },
+          "ga": {
+            "language": "ga",
+            "value": "Slavaigh"
+          },
+          "gd": {
+            "language": "gd",
+            "value": "Na Slàbhaich"
+          },
+          "gl": {
+            "language": "gl",
+            "value": "pobos eslavos"
+          },
+          "glk": {
+            "language": "glk",
+            "value": "اسلاوان"
+          },
+          "got": {
+            "language": "got",
+            "value": "Slavs"
+          },
+          "gsw": {
+            "language": "gsw",
+            "value": "Slawe"
+          },
+          "he": {
+            "language": "he",
+            "value": "סלאבים"
+          },
+          "hi": {
+            "language": "hi",
+            "value": "स्लाव लोग"
+          },
+          "hr": {
+            "language": "hr",
+            "value": "Slaveni"
+          },
+          "hsb": {
+            "language": "hsb",
+            "value": "Słowjenjo"
+          },
+          "hu": {
+            "language": "hu",
+            "value": "szláv népek"
+          },
+          "hy": {
+            "language": "hy",
+            "value": "Սլավոններ"
+          },
+          "id": {
+            "language": "id",
+            "value": "rumpun suku bangsa Slavia"
+          },
+          "io": {
+            "language": "io",
+            "value": "Slavi"
+          },
+          "is": {
+            "language": "is",
+            "value": "Slavar"
+          },
+          "isv-cyrl": {
+            "language": "isv-cyrl",
+            "value": "Словјани"
+          },
+          "it": {
+            "language": "it",
+            "value": "slavi"
+          },
+          "ja": {
+            "language": "ja",
+            "value": "スラヴ人"
+          },
+          "ka": {
+            "language": "ka",
+            "value": "სლავები"
+          },
+          "kk": {
+            "language": "kk",
+            "value": "Славяндар"
+          },
+          "ko": {
+            "language": "ko",
+            "value": "슬라브족"
+          },
+          "ku": {
+            "language": "ku",
+            "value": "slav"
+          },
+          "la": {
+            "language": "la",
+            "value": "Slavi"
+          },
+          "lfn": {
+            "language": "lfn",
+            "value": "Popla slavica"
+          },
+          "li": {
+            "language": "li",
+            "value": "Slave"
+          },
+          "lt": {
+            "language": "lt",
+            "value": "slavai"
+          },
+          "lv": {
+            "language": "lv",
+            "value": "slāvi"
+          },
+          "mg": {
+            "language": "mg",
+            "value": "Slava (vahoaka)"
+          },
+          "min": {
+            "language": "min",
+            "value": "Bangso Slavia"
+          },
+          "mk": {
+            "language": "mk",
+            "value": "Словени"
+          },
+          "ml": {
+            "language": "ml",
+            "value": "സ്ലാവുകൾ"
+          },
+          "mn": {
+            "language": "mn",
+            "value": "Слав"
+          },
+          "ms": {
+            "language": "ms",
+            "value": "Puak Slav"
+          },
+          "my": {
+            "language": "my",
+            "value": "ဆလဗလူမျိုး"
+          },
+          "nan": {
+            "language": "nan",
+            "value": "Slav Lâng"
+          },
+          "nb": {
+            "language": "nb",
+            "value": "slavere"
+          },
+          "nds-nl": {
+            "language": "nds-nl",
+            "value": "Slaviske völker"
+          },
+          "nl": {
+            "language": "nl",
+            "value": "Slavische volkeren"
+          },
+          "nn": {
+            "language": "nn",
+            "value": "Slaviske folk"
+          },
+          "oc": {
+            "language": "oc",
+            "value": "Eslaus"
+          },
+          "os": {
+            "language": "os",
+            "value": "славяйнæгтæ"
+          },
+          "pa": {
+            "language": "pa",
+            "value": "ਸਲਾਵ"
+          },
+          "pl": {
+            "language": "pl",
+            "value": "Słowianie"
+          },
+          "pms": {
+            "language": "pms",
+            "value": "Slav"
+          },
+          "pnb": {
+            "language": "pnb",
+            "value": "سلاو"
+          },
+          "pt": {
+            "language": "pt",
+            "value": "Eslavos"
+          },
+          "ro": {
+            "language": "ro",
+            "value": "Slavi"
+          },
+          "ru": {
+            "language": "ru",
+            "value": "славяне"
+          },
+          "rue": {
+            "language": "rue",
+            "value": "Славяне"
+          },
+          "sco": {
+            "language": "sco",
+            "value": "Slavs"
+          },
+          "sd": {
+            "language": "sd",
+            "value": "سلاو"
+          },
+          "sgs": {
+            "language": "sgs",
+            "value": "Slavā"
+          },
+          "sh": {
+            "language": "sh",
+            "value": "Slaveni"
+          },
+          "sk": {
+            "language": "sk",
+            "value": "Slovania"
+          },
+          "sl": {
+            "language": "sl",
+            "value": "Slovani"
+          },
+          "sq": {
+            "language": "sq",
+            "value": "Sllavët"
+          },
+          "sr": {
+            "language": "sr",
+            "value": "Словени"
+          },
+          "sv": {
+            "language": "sv",
+            "value": "slaver"
+          },
+          "sw": {
+            "language": "sw",
+            "value": "Waslavi"
+          },
+          "szl": {
+            "language": "szl",
+            "value": "Słowjany"
+          },
+          "ta": {
+            "language": "ta",
+            "value": "சிலாவிக் மக்கள்"
+          },
+          "th": {
+            "language": "th",
+            "value": "ชาวสลาฟ"
+          },
+          "tl": {
+            "language": "tl",
+            "value": "Mga Eslabo"
+          },
+          "tr": {
+            "language": "tr",
+            "value": "Slavlar"
+          },
+          "tt": {
+            "language": "tt",
+            "value": "славяннар"
+          },
+          "tt-cyrl": {
+            "language": "tt-cyrl",
+            "value": "славяннар"
+          },
+          "uk": {
+            "language": "uk",
+            "value": "слов’яни"
+          },
+          "ur": {
+            "language": "ur",
+            "value": "سلاو"
+          },
+          "uz": {
+            "language": "uz",
+            "value": "Slavyanlar"
+          },
+          "vec": {
+            "language": "vec",
+            "value": "slavi"
+          },
+          "vi": {
+            "language": "vi",
+            "value": "người Slav"
+          },
+          "war": {
+            "language": "war",
+            "value": "Eslabo"
+          },
+          "wuu": {
+            "language": "wuu",
+            "value": "斯拉夫人"
+          },
+          "yue": {
+            "language": "yue",
+            "value": "斯拉夫人"
+          },
+          "zh": {
+            "language": "zh",
+            "value": "斯拉夫人"
+          }
+        }
+      }
+    },
+    "commons": [
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Mexico.svg",
+        "pageid": 2638888,
+        "size": 2918,
+        "wordcount": 91,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Mexico British English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Mexico Welsh Arfbais Mecsico German Wappen von Mexiko French Emblème du Mexique Icelandic",
+        "timestamp": "2026-11-16T06:27:38Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Seychelles.svg",
+        "pageid": 19418383,
+        "size": 2156,
+        "wordcount": 159,
+        "snippet": "3.0 Creative Commons Attribution-Share Alike 3.0 truetrue English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Seychelles Vietnamese Quốc huy của Cộng hòa Seychelles. Hindi सेशेल्स",
+        "timestamp": "2026-11-16T19:00:06Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Royal coat of arms of the United Kingdom (St. Edward's Crown).svg",
+        "pageid": 21101265,
+        "size": 8908,
+        "wordcount": 340,
+        "snippet": "rose, shamrock and thistle engrafted on the same stem English Royal <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the United Kingdom Russian Королевский герб Соединённого Королевства",
+        "timestamp": "2026-11-16T19:20:00Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Siam (greater).svg",
+        "pageid": 6046685,
+        "size": 3190,
+        "wordcount": 20,
+        "snippet": "(Reusing this file) This image shows a <span class=\"searchmatch\">flag</span>, a <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span>, a seal or some other official insignia. The use <span class=\"searchmatch\">of</span> such symbols is restricted in many countries",
+        "timestamp": "2026-07-02T09:31:00Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Royal Coat of Arms of the Kingdom of Scotland.svg",
+        "pageid": 10952193,
+        "size": 5772,
+        "wordcount": 27,
+        "snippet": "English Royal <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Kingdom <span class=\"searchmatch\">of</span> Scotland Hindi स्कॉटलैंड के राज्य का शाही ध्वज applies to part: Scotland determination method or standard:",
+        "timestamp": "2026-11-16T10:59:38Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Lesser coat of arms of the Russian Empire.svg",
+        "pageid": 11482393,
+        "size": 10836,
+        "wordcount": 307,
+        "snippet": "<span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> the Kingdom <span class=\"searchmatch\">of</span> Kazan Deutsch: Wappen des Königreichs Kasan 370 168 45 53 470 568 Русский: Герб царства Астраханского English: <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span>",
+        "timestamp": "2026-11-16T11:12:15Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Trinidad and Tobago (1962-2025).svg",
+        "pageid": 18484190,
+        "size": 2212,
+        "wordcount": 28,
+        "snippet": "Description<span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Trinidad and Tobago (1962-2025).svg English: <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Republic <span class=\"searchmatch\">of</span> Trinidad and Tobago The palm tree at the top <span class=\"searchmatch\">of</span> the <span class=\"searchmatch\">coat</span>",
+        "timestamp": "2025-12-17T09:28:37Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Lesser Coat of Arms of Ukraine.svg",
+        "pageid": 1843080,
+        "size": 1167,
+        "wordcount": 29,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Ukraine Ukrainian Герб України Russian Герб Украины Turkish Ukrayna arması German Ukrainischen Staatswappen Finnish Ukrainan vaakuna",
+        "timestamp": "2026-10-24T21:42:55Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Stained Glass Coat of Arms dated 1674, Sforza Castle, Milan.jpg",
+        "pageid": 175645062,
+        "size": 2101,
+        "wordcount": 87,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: English A 1674 stained glass <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> in Sforza Castle, Milan",
+        "timestamp": "2026-11-21T13:08:53Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Blair castle - coat of arms.jpg",
+        "pageid": 9789643,
+        "size": 1352,
+        "wordcount": 137,
+        "snippet": "== Summary == I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution",
+        "timestamp": "2025-12-20T16:33:01Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Kentucky state coat of arms (illustrated, 1876).jpg",
+        "pageid": 31905257,
+        "size": 6242,
+        "wordcount": 174,
+        "snippet": "English Commonwealth <span class=\"searchmatch\">of</span> Kentucky <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span>, also known as the Kentucky Colonel <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> is one <span class=\"searchmatch\">of</span> 38 states that have a &quot;<span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span>&quot; is created for",
+        "timestamp": "2026-07-14T16:53:02Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of the British Antarctic Territory.svg",
+        "pageid": 1979604,
+        "size": 1841,
+        "wordcount": 164,
+        "snippet": "2.5 Creative Commons Attribution-Share Alike 2.5 truetrue English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> the British Antarctic Territory.svg Hindi ब्रिटिश अंटार्कटिक क्षेत्र",
+        "timestamp": "2026-11-16T06:06:45Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Imperial Coat of Arms of the Empire of Austria.svg",
+        "pageid": 22838831,
+        "size": 4460,
+        "wordcount": 222,
+        "snippet": "1608 Order <span class=\"searchmatch\">of</span> the Golden Fleece 599 985 107 99 1305 1608 Austrian Imperial Order <span class=\"searchmatch\">of</span> Leopold English Imperial <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Empire <span class=\"searchmatch\">of</span> Austria-Hungary",
+        "timestamp": "2026-11-29T18:03:00Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Saint-Malo - armes de Bretagne.jpg",
+        "pageid": 8794776,
+        "size": 1232,
+        "wordcount": 137,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution 3.0 Unported",
+        "timestamp": "2026-04-26T15:36:52Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Paul Henri Delatte.svg",
+        "pageid": 53539642,
+        "size": 1547,
+        "wordcount": 166,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-07-11T17:40:33Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Nova Scotia.svg",
+        "pageid": 8667810,
+        "size": 1767,
+        "wordcount": 182,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following licenses: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-07-05T14:15:49Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Guatemala.svg",
+        "pageid": 975110,
+        "size": 903,
+        "wordcount": 24,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Guatemala Turkish Guatemala Arması Hindi ग्वाटेमाला का ध्वज start time: 29 September 2022 determination method or standard: SHA-1",
+        "timestamp": "2026-11-14T20:21:04Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of Arms of Trump International Golf Club.svg",
+        "pageid": 65853186,
+        "size": 3319,
+        "wordcount": 236,
+        "snippet": "truetrue You may select the license <span class=\"searchmatch\">of</span> your choice. Guest (January 17, 2012). &quot;Donald Trump awarded Scottish <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> after four year battle&quot;. Deadline",
+        "timestamp": "2025-10-20T16:30:59Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of the Polish-Lithuanian Commonwealth.svg",
+        "pageid": 8507656,
+        "size": 999,
+        "wordcount": 180,
+        "snippet": "Attribution-Share Alike 3.0 truetrue You may select the license <span class=\"searchmatch\">of</span> your choice. English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Polish-Lithuanian Commonwealth Hindi पोलिश-लिथुआनियाई",
+        "timestamp": "2026-11-16T09:02:54Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Grand Royal Coat of Arms of France & Navarre.svg",
+        "pageid": 8072931,
+        "size": 9039,
+        "wordcount": 193,
+        "snippet": "d&#039;or&#039; 411 858 378 514 1190 1542 Chain <span class=\"searchmatch\">of</span> the Order <span class=\"searchmatch\">of</span> Saint Michael 324 799 547 709 1190 1542 Collar <span class=\"searchmatch\">of</span> the Order <span class=\"searchmatch\">of</span> the Holy Spirit 3 329 406 1043 1190",
+        "timestamp": "2026-09-16T01:33:53Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Grand Coat of Arms of Grand Duchy of Poznań.svg",
+        "pageid": 9394032,
+        "size": 2321,
+        "wordcount": 157,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following licenses: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-09-15T21:15:25Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of Arms of Georgian Orthodox Church.svg",
+        "pageid": 10822840,
+        "size": 2231,
+        "wordcount": 54,
+        "snippet": "Grapevine cross.svg 136 307 23 55 512 517 Grapevine cross.svg English object <span class=\"searchmatch\">of</span> statement has role: photographer URL: https://commons.wikimedia.org/wiki/User:Rastrelli_F",
+        "timestamp": "2026-03-28T20:52:54Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Royal Coat of Arms of Greece.svg",
+        "pageid": 9732894,
+        "size": 8704,
+        "wordcount": 175,
+        "snippet": "Schleswig-Holstein-Sonderburg-Glücksburg 167 996 716 218 1050 1235 The motto <span class=\"searchmatch\">of</span> the <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> and <span class=\"searchmatch\">of</span> the dynasty, depicted on a golden ribbon below the pedestal reads:",
+        "timestamp": "2026-10-20T14:56:25Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Nauru (2020).svg",
+        "pageid": 195050950,
+        "size": 1998,
+        "wordcount": 62,
+        "snippet": "vectorization I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Republic <span class=\"searchmatch\">of</span> Nauru, as specified in Naoero",
+        "timestamp": "2026-11-11T01:47:26Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:PFA Coat of Arms.jpg",
+        "pageid": 134326941,
+        "size": 1247,
+        "wordcount": 379,
+        "snippet": "your use. https://creativecommons.org/licenses/by/4.0CC BY 4.0 Creative Commons Attribution 4.0 truetrue English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Argentina used by PFA",
+        "timestamp": "2024-07-20T17:28:03Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Yeniseysk.svg",
+        "pageid": 47697281,
+        "size": 1706,
+        "wordcount": 19,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Yeniseysk Russian Герб Енисейска Hindi येनिसेस्क का ध्वज determination method or standard: SHA-1",
+        "timestamp": "2026-11-17T02:55:07Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Dresden Germany Door-with-Coat-of-Arms-01.jpg",
+        "pageid": 34873455,
+        "size": 1135,
+        "wordcount": 177,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-04-12T17:07:10Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Gagauzia.svg",
+        "pageid": 4140976,
+        "size": 1421,
+        "wordcount": 15,
+        "snippet": "LAW <span class=\"searchmatch\">OF</span> GAGAUZIA Title I – Legal status <span class=\"searchmatch\">of</span> Gagauzia within the Republic <span class=\"searchmatch\">of</span> Moldova Article 14 (3) The <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> represents an image <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">heraldic</span> shield",
+        "timestamp": "2025-10-23T13:07:10Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Hong Kong (1959–1997).svg",
+        "pageid": 4816350,
+        "size": 1391,
+        "wordcount": 36,
+        "snippet": "0/PDMCreative Commons Public Domain Mark 1.0falsefalse English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> Hong Kong (1959–1997) Hindi हांगकांग का ध्वज (१९५९ से १९९७) determination",
+        "timestamp": "2026-11-16T07:37:23Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Royal Coat of Arms of Hawaii.svg",
+        "pageid": 18442383,
+        "size": 2128,
+        "wordcount": 32,
+        "snippet": "(Reusing this file) This image shows a <span class=\"searchmatch\">flag</span>, a <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span>, a seal or some other official insignia. The use <span class=\"searchmatch\">of</span> such symbols is restricted in many countries",
+        "timestamp": "2026-08-12T07:19:56Z"
+      }
+    ],
+    "commons_done": true,
+    "equivalences": [
+      {
+        "text": "Slavs",
+        "language": "en",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Slavic peoples",
+        "language": "en",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Eslavos",
+        "language": "pt",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Eslávicos",
+        "language": "pt",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Eslavo",
+        "language": "pt",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Povos eslavos",
+        "language": "pt",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "pueblos eslavos",
+        "language": "es",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Europa eslava",
+        "language": "es",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Pueblo eslavo",
+        "language": "es",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "eslavas",
+        "language": "es",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "eslavos",
+        "language": "es",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Slaves",
+        "language": "fr",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "peuple slave",
+        "language": "fr",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Slawen",
+        "language": "de",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Slaven",
+        "language": "de",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Slawische Völker",
+        "language": "de",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Slawisches Volk",
+        "language": "de",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Slawe",
+        "language": "de",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "славяне",
+        "language": "ru",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "славянские народы",
+        "language": "ru",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "славянин",
+        "language": "ru",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "словяне",
+        "language": "ru",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "славянка",
+        "language": "ru",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "славянки",
+        "language": "ru",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "صقالبة",
+        "language": "ar",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "صقلب",
+        "language": "ar",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "السلافي",
+        "language": "ar",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "شعوب سلافية",
+        "language": "ar",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "الشعوب السلافية",
+        "language": "ar",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "السلافيين",
+        "language": "ar",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "السلاف",
+        "language": "ar",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "قبائل سلافية",
+        "language": "ar",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "الصقالبة",
+        "language": "ar",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "سلافيون",
+        "language": "ar",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "سلافيين",
+        "language": "ar",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "السلافيون",
+        "language": "ar",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "سلاف",
+        "language": "ar",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "斯拉夫人",
+        "language": "zh",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "斯拉夫民族",
+        "language": "zh",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "斯拉夫",
+        "language": "zh",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "斯拉夫地區",
+        "language": "zh",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "スラヴ人",
+        "language": "ja",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "スラブ人",
+        "language": "ja",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "スラヴ族",
+        "language": "ja",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "スラヴ",
+        "language": "ja",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "スラブ系",
+        "language": "ja",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "スラヴ民族",
+        "language": "ja",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "スラヴ系",
+        "language": "ja",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "スラブ民族",
+        "language": "ja",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "スラブ化",
+        "language": "ja",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "슬라브족",
+        "language": "ko",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "슬라브인",
+        "language": "ko",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "슬라브 민족",
+        "language": "ko",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "슬라브 족",
+        "language": "ko",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "슬라브",
+        "language": "ko",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "slavi",
+        "language": "it",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Tribù slave",
+        "language": "it",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Mondo slavo",
+        "language": "it",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Popolazioni slave",
+        "language": "it",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Popoli slavi",
+        "language": "it",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Antichi Slavi",
+        "language": "it",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "اسلاوها",
+        "language": "fa",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "سقلاب",
+        "language": "fa",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "مردمان اسلاو",
+        "language": "fa",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "مردم اسلاو",
+        "language": "fa",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "اسلاو ها",
+        "language": "fa",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "صقالبه",
+        "language": "fa",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "قوم اسلاو",
+        "language": "fa",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "اسلاو",
+        "language": "fa",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Slavlar",
+        "language": "tr",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "İslavlar",
+        "language": "tr",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Slav",
+        "language": "tr",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "İslav",
+        "language": "tr",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Slav toplumları",
+        "language": "tr",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Slav halkları",
+        "language": "tr",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Slavische volkeren",
+        "language": "nl",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Slavisch Europa",
+        "language": "nl",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Slavische volken",
+        "language": "nl",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "Słowianie",
+        "language": "pl",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "स्लाव लोग",
+        "language": "hi",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "स्लाव लोगों",
+        "language": "hi",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "स्लावी लोग",
+        "language": "hi",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      },
+      {
+        "text": "स्लाव",
+        "language": "hi",
+        "entity": "Q40477",
+        "source": "https://www.wikidata.org/wiki/Q40477",
+        "status": "candidate"
+      }
+    ],
+    "expanded_done": [
+      "en|Slavs",
+      "en|Slavic peoples",
+      "pt|Eslavos",
+      "pt|Eslávicos",
+      "pt|Eslavo",
+      "pt|Povos eslavos",
+      "es|pueblos eslavos",
+      "es|Europa eslava",
+      "es|Pueblo eslavo",
+      "es|eslavas",
+      "es|eslavos",
+      "fr|Slaves",
+      "fr|peuple slave",
+      "de|Slawen",
+      "de|Slaven",
+      "de|Slawische Völker",
+      "de|Slawisches Volk",
+      "de|Slawe",
+      "ru|славяне",
+      "ru|славянские народы",
+      "ru|славянин",
+      "ru|словяне",
+      "ru|славянка",
+      "ru|славянки",
+      "ar|صقالبة",
+      "ar|صقلب",
+      "ar|السلافي",
+      "ar|شعوب سلافية",
+      "ar|الشعوب السلافية",
+      "ar|السلافيين",
+      "ar|السلاف",
+      "ar|قبائل سلافية",
+      "ar|الصقالبة",
+      "ar|سلافيون",
+      "ar|سلافيين",
+      "ar|السلافيون",
+      "ar|سلاف",
+      "zh|斯拉夫人",
+      "zh|斯拉夫民族",
+      "zh|斯拉夫",
+      "zh|斯拉夫地區",
+      "ja|スラヴ人",
+      "ja|スラブ人",
+      "ja|スラヴ族",
+      "ja|スラヴ",
+      "ja|スラブ系",
+      "ja|スラヴ民族",
+      "ja|スラヴ系",
+      "ja|スラブ民族",
+      "ja|スラブ化",
+      "ko|슬라브족",
+      "ko|슬라브인",
+      "ko|슬라브 민족",
+      "ko|슬라브 족",
+      "ko|슬라브",
+      "it|slavi",
+      "it|Tribù slave",
+      "it|Mondo slavo",
+      "it|Popolazioni slave",
+      "it|Popoli slavi",
+      "it|Antichi Slavi",
+      "fa|اسلاوها",
+      "fa|سقلاب",
+      "fa|مردمان اسلاو",
+      "fa|مردم اسلاو",
+      "fa|اسلاو ها",
+      "fa|صقالبه",
+      "fa|قوم اسلاو",
+      "fa|اسلاو",
+      "tr|Slavlar",
+      "tr|İslavlar",
+      "tr|Slav",
+      "tr|İslav",
+      "tr|Slav toplumları",
+      "tr|Slav halkları",
+      "nl|Slavische volkeren",
+      "nl|Slavisch Europa",
+      "nl|Slavische volken",
+      "pl|Słowianie",
+      "hi|स्लाव लोग",
+      "hi|स्लाव लोगों",
+      "hi|स्लावी लोग",
+      "hi|स्लाव"
+    ],
+    "hits": {
+      "Q100548485": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Sławek"
+        }
+      },
+      "Q100715841": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Slaven Reese"
+        }
+      },
+      "Q105109123": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Славяне"
+        }
+      },
+      "Q10686779": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "Western South Slavic"
+        }
+      },
+      "Q107586452": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Yan Petrovsky"
+        }
+      },
+      "Q108693331": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "tr": "Slav"
+        }
+      },
+      "Q108983372": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "pl": "Słowianie"
+        }
+      },
+      "Q11001": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "zh": "Riva degli Schiavoni"
+        }
+      },
+      "Q110459901": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "pl": "Słowianie"
+        }
+      },
+      "Q11207684": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Slaven Knezović"
+        }
+      },
+      "Q1122094": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "tr": "dependent clause"
+        }
+      },
+      "Q112664686": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Славяне"
+        }
+      },
+      "Q113442806": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "tr": "Islavath Ramchander Naik"
+        }
+      },
+      "Q1137457": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Muslims"
+        }
+      },
+      "Q113881633": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "tr": "Slav"
+        }
+      },
+      "Q1146457": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "es": "Slavic Europe"
+        }
+      },
+      "Q1165833": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "it": "FC Slavia-Mozyr"
+        }
+      },
+      "Q117364": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "tr": "clause"
+        }
+      },
+      "Q119003480": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "zh": "斯拉夫民族的起源及其原居地"
+        }
+      },
+      "Q1210322": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Slavyanka, Primorsky Krai"
+        }
+      },
+      "Q126427": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "en": "Slavsky District"
+        }
+      },
+      "Q130673": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "it": "NK Varteks"
+        }
+      },
+      "Q131366181": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "الصقالبة"
+        }
+      },
+      "Q1317821": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ja": "National Anthem of the Kingdom of Yugoslavia"
+        }
+      },
+      "Q1402059": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "tr": "relative clause"
+        }
+      },
+      "Q146665": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "pt": "South Slavic"
+        }
+      },
+      "Q14731906": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Slawe"
+        }
+      },
+      "Q147367": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ja": "Hey, Slavs",
+          "ko": "Hey, Slavs"
+        }
+      },
+      "Q149234": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "Polabian Slavs",
+          "es": "Polabian Slavs",
+          "fa": "Polabian Slavs",
+          "pl": "Polabian Slavs",
+          "pt": "Polabian Slavs"
+        }
+      },
+      "Q156864": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fa": "Slavic studies",
+          "it": "Slavic studies",
+          "ja": "Slavic studies",
+          "ko": "Slavic studies",
+          "zh": "Slavic studies"
+        }
+      },
+      "Q157692": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ja": "list of Slavic names"
+        }
+      },
+      "Q15947409": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Slaven"
+        }
+      },
+      "Q15976341": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "it": "slavist",
+          "zh": "slavist"
+        }
+      },
+      "Q16021211": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "tr": "Islavskoye"
+        }
+      },
+      "Q1639124": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "es": "Slavonic-Serbian",
+          "pt": "Slavonic-Serbian"
+        }
+      },
+      "Q1641705": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "it": "Slavičín"
+        }
+      },
+      "Q16698483": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Славянин"
+        }
+      },
+      "Q17088326": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fr": "Slaves"
+        }
+      },
+      "Q1746291": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "es": "Asia Minor Slavs",
+          "pt": "Asia Minor Slavs"
+        }
+      },
+      "Q18015244": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ko": "Slavko Vinčič"
+        }
+      },
+      "Q18166663": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fr": "Slaves of Socorro"
+        }
+      },
+      "Q182267": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "pan-slavism",
+          "tr": "pan-slavism"
+        }
+      },
+      "Q184750": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fa": "Slavoj Žižek",
+          "hi": "Slavoj Žižek",
+          "zh": "Slavoj Žižek"
+        }
+      },
+      "Q18832": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "hi": "Sławomir Mrożek"
+        }
+      },
+      "Q192253": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "zh": "ŠK Slovan Bratislava"
+        }
+      },
+      "Q193443": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "hi": "Salavat"
+        }
+      },
+      "Q193724": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "Slavkov u Brna",
+          "ko": "Slavkov u Brna",
+          "tr": "Slavkov u Brna"
+        }
+      },
+      "Q194393": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "SK Slavia Prague",
+          "it": "SK Slavia Prague",
+          "ja": "SK Slavia Prague",
+          "tr": "SK Slavia Prague"
+        }
+      },
+      "Q194693": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "hi": "Slavgorod",
+          "ko": "Slavgorod"
+        }
+      },
+      "Q194708": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "en": "Slavsk"
+        }
+      },
+      "Q19604547": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fr": "Soft Play"
+        }
+      },
+      "Q1961149": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "NK Slaven Živinice"
+        }
+      },
+      "Q199898": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Slaven"
+        }
+      },
+      "Q201571": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ko": "Slavic mythology",
+          "zh": "Slavic mythology"
+        }
+      },
+      "Q21072462": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ko": "King of the Slavs",
+          "zh": "King of the Slavs"
+        }
+      },
+      "Q211052": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "East Slavs",
+          "es": "East Slavs",
+          "fa": "East Slavs",
+          "fr": "East Slavs",
+          "pl": "East Slavs",
+          "pt": "East Slavs"
+        }
+      },
+      "Q211907": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fa": "Slough",
+          "ja": "Slough"
+        }
+      },
+      "Q21209867": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Славяне"
+        }
+      },
+      "Q23526": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "Slavic",
+          "hi": "Slavic",
+          "ja": "Slavic",
+          "ko": "Slavic",
+          "pt": "Slavic",
+          "tr": "Slavic",
+          "zh": "Slavic"
+        }
+      },
+      "Q2378782": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "Early Slavs",
+          "fa": "Early Slavs"
+        }
+      },
+      "Q2382637": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Sławięcice"
+        }
+      },
+      "Q239925": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Saints Cyril and Methodius"
+        }
+      },
+      "Q2436423": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ja": "Macedonians"
+        }
+      },
+      "Q248810": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fr": "Dwarf Fortress"
+        }
+      },
+      "Q2495257": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "pl": "Carantanians"
+        }
+      },
+      "Q251355": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fr": "slave ship"
+        }
+      },
+      "Q2619343": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "en": "Slavsko"
+        }
+      },
+      "Q273824": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "South Slavs",
+          "es": "South Slavs",
+          "fa": "South Slavs",
+          "pl": "South Slavs",
+          "pt": "South Slavs"
+        }
+      },
+      "Q2742554": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Slavyanka"
+        }
+      },
+      "Q2991432": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Slavic speakers of Aegean Macedonia"
+        }
+      },
+      "Q302656": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "hi": "Salavan Province"
+        }
+      },
+      "Q30637073": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "North Slavs",
+          "fa": "North Slavs"
+        }
+      },
+      "Q313838": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ja": "Thomas the Slav",
+          "zh": "Thomas the Slav"
+        }
+      },
+      "Q3168447": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fr": "Slaves"
+        }
+      },
+      "Q320134": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Slawenburg Raddusch"
+        }
+      },
+      "Q33251": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "Church Slavonic",
+          "fa": "Church Slavonic",
+          "pt": "Church Slavonic"
+        }
+      },
+      "Q3326323": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "Scalabis"
+        }
+      },
+      "Q3491640": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "Soulef"
+        }
+      },
+      "Q3511422": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "en": "Slavsko Polje"
+        }
+      },
+      "Q35228": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "Old East Slavic",
+          "fa": "Old East Slavic"
+        }
+      },
+      "Q35499": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "Old Church Slavonic"
+        }
+      },
+      "Q3658888": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "zh": "Kingdom of the Slavs"
+        }
+      },
+      "Q37273592": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Slawek"
+        }
+      },
+      "Q37308458": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "tr": "Islava"
+        }
+      },
+      "Q37500945": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "en": "Slavsky"
+        }
+      },
+      "Q377414": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Slavo-Serbia",
+          "es": "Slavo-Serbia",
+          "pt": "Slavo-Serbia"
+        }
+      },
+      "Q3812": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ja": "Sulawesi"
+        }
+      },
+      "Q40477": {
+        "descriptions": {
+          "ar": "مجموعة عرقية",
+          "de": "ethnolinguistische Gruppe von indoeuropäischen Völkern",
+          "en": "Indo-European group living in Central Europe, Eastern Europe, Southeastern Europe, Northern Asia, and Central Asia",
+          "es": "grupo etnolingüístico originario de Europa",
+          "fa": "گروه قومی-زبانی اروپایی",
+          "fr": "groupe ethno-linguistique",
+          "hi": "Indo-European group living in Central Europe, Eastern Europe, Southeastern Europe, Northern Asia, and Central Asia",
+          "it": "popolazione indoeuropea",
+          "ja": "ヨーロッパの民族",
+          "ko": "중부 유럽, 동유럽, 남동부 유럽, 북아시아 및 중앙 아시아에 거주하는 인도-유럽 민족 언어 그룹",
+          "nl": "de Indo-Europese volken die een taal uit de Slavische taalfamilie spreken en worden aan de hand van de onderverdeling van deze taalfamilie onderscheiden in Oost-, West- en Zuid-Slaven",
+          "pl": "grupa etnojęzykowa narodów indoeuropejskich",
+          "pt": "grupo étnico europeu",
+          "ru": "крупнейшая в Европе этноязыковая общность",
+          "tr": "Avrupa kökenli bazı etnik toplulukların ortak adı",
+          "zh": "族群"
+        },
+        "exact": true,
+        "labels": {
+          "ar": "Slavs",
+          "de": "Slavs",
+          "en": "Slavs",
+          "es": "Slavs",
+          "fa": "Slavs",
+          "fr": "Slavs",
+          "hi": "Slavs",
+          "it": "Slavs",
+          "ja": "Slavs",
+          "ko": "Slavs",
+          "nl": "Slavs",
+          "pl": "Slavs",
+          "pt": "Slavs",
+          "ru": "Slavs",
+          "tr": "Slavs",
+          "zh": "Slavs"
+        }
+      },
+      "Q4380254": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "en": "Slavs"
+        }
+      },
+      "Q4423011": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Slavyane"
+        }
+      },
+      "Q4423017": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Slavyanin"
+        }
+      },
+      "Q4423018": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Slovianka"
+        }
+      },
+      "Q4423021": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Slavyanka"
+        }
+      },
+      "Q4423024": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Slovianka"
+        }
+      },
+      "Q4423025": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Slovianka"
+        }
+      },
+      "Q4423050": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ja": "Slavic colonization of North-East Rus"
+        }
+      },
+      "Q459325": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ja": "Great Slav Rising"
+        }
+      },
+      "Q4686": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fa": "Slavonski Brod",
+          "hi": "Slavonski Brod",
+          "tr": "Slavonski Brod"
+        }
+      },
+      "Q489107": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Slaven Bilić"
+        }
+      },
+      "Q50885": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Slavyanka"
+        }
+      },
+      "Q542963": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Chronica Slavorum"
+        }
+      },
+      "Q58806954": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "The Slavs"
+        }
+      },
+      "Q60616795": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ja": "Apotheosis of the Slavs"
+        }
+      },
+      "Q614294": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fa": "Slawharad"
+        }
+      },
+      "Q632976": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ko": "Slavic invasion of the Balkans",
+          "zh": "Slavic invasion of the Balkans"
+        }
+      },
+      "Q643434": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ja": "PFC Slavia Sofia",
+          "tr": "PFC Slavia Sofia"
+        }
+      },
+      "Q6593111": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Christianization of the Slavs",
+          "ko": "Christianization of the Slavs",
+          "tr": "Christianization of the Slavs",
+          "zh": "Christianization of the Slavs"
+        }
+      },
+      "Q681964": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "pt": "Slavonia"
+        }
+      },
+      "Q741731": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "Saqaliba",
+          "fa": "Saqaliba"
+        }
+      },
+      "Q747537": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ko": "Proto-Slavic"
+        }
+      },
+      "Q7539352": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "it": "Slavic Review"
+        }
+      },
+      "Q7667154": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Sławek Jaskułke"
+        }
+      },
+      "Q8209": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "zh": "Cyrillic script"
+        }
+      },
+      "Q838267": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ja": "Slavic religion"
+        }
+      },
+      "Q840454": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ar": "West Slavs",
+          "es": "West Slavs",
+          "fa": "West Slavs",
+          "pl": "West Slavs",
+          "pt": "West Slavs"
+        }
+      },
+      "Q856018": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fa": "Slavuta"
+        }
+      },
+      "Q9353445": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "zh": "斯拉夫地區"
+        }
+      },
+      "Q940793": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "en": "Slavskoye"
+        }
+      }
+    },
+    "languages_done": [
+      "en",
+      "pt",
+      "es",
+      "fr",
+      "de",
+      "ru",
+      "ar",
+      "zh",
+      "ja",
+      "ko",
+      "it",
+      "fa",
+      "tr",
+      "nl",
+      "pl",
+      "hi"
+    ],
+    "local": {
+      "errors": [],
+      "records": [],
+      "status": "provider_not_configured"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Mexico.svg",
+        "pageid": 2638888,
+        "size": 2918,
+        "wordcount": 91,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Mexico British English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Mexico Welsh Arfbais Mecsico German Wappen von Mexiko French Emblème du Mexique Icelandic",
+        "timestamp": "2026-11-16T06:27:38Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Seychelles.svg",
+        "pageid": 19418383,
+        "size": 2156,
+        "wordcount": 159,
+        "snippet": "3.0 Creative Commons Attribution-Share Alike 3.0 truetrue English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Seychelles Vietnamese Quốc huy của Cộng hòa Seychelles. Hindi सेशेल्स",
+        "timestamp": "2026-11-16T19:00:06Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Royal coat of arms of the United Kingdom (St. Edward's Crown).svg",
+        "pageid": 21101265,
+        "size": 8908,
+        "wordcount": 340,
+        "snippet": "rose, shamrock and thistle engrafted on the same stem English Royal <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the United Kingdom Russian Королевский герб Соединённого Королевства",
+        "timestamp": "2026-11-16T19:20:00Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Siam (greater).svg",
+        "pageid": 6046685,
+        "size": 3190,
+        "wordcount": 20,
+        "snippet": "(Reusing this file) This image shows a <span class=\"searchmatch\">flag</span>, a <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span>, a seal or some other official insignia. The use <span class=\"searchmatch\">of</span> such symbols is restricted in many countries",
+        "timestamp": "2026-07-02T09:31:00Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Royal Coat of Arms of the Kingdom of Scotland.svg",
+        "pageid": 10952193,
+        "size": 5772,
+        "wordcount": 27,
+        "snippet": "English Royal <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Kingdom <span class=\"searchmatch\">of</span> Scotland Hindi स्कॉटलैंड के राज्य का शाही ध्वज applies to part: Scotland determination method or standard:",
+        "timestamp": "2026-11-16T10:59:38Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Lesser coat of arms of the Russian Empire.svg",
+        "pageid": 11482393,
+        "size": 10836,
+        "wordcount": 307,
+        "snippet": "<span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> the Kingdom <span class=\"searchmatch\">of</span> Kazan Deutsch: Wappen des Königreichs Kasan 370 168 45 53 470 568 Русский: Герб царства Астраханского English: <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span>",
+        "timestamp": "2026-11-16T11:12:15Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Trinidad and Tobago (1962-2025).svg",
+        "pageid": 18484190,
+        "size": 2212,
+        "wordcount": 28,
+        "snippet": "Description<span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Trinidad and Tobago (1962-2025).svg English: <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Republic <span class=\"searchmatch\">of</span> Trinidad and Tobago The palm tree at the top <span class=\"searchmatch\">of</span> the <span class=\"searchmatch\">coat</span>",
+        "timestamp": "2025-12-17T09:28:37Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Lesser Coat of Arms of Ukraine.svg",
+        "pageid": 1843080,
+        "size": 1167,
+        "wordcount": 29,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Ukraine Ukrainian Герб України Russian Герб Украины Turkish Ukrayna arması German Ukrainischen Staatswappen Finnish Ukrainan vaakuna",
+        "timestamp": "2026-10-24T21:42:55Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Stained Glass Coat of Arms dated 1674, Sforza Castle, Milan.jpg",
+        "pageid": 175645062,
+        "size": 2101,
+        "wordcount": 87,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: English A 1674 stained glass <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> in Sforza Castle, Milan",
+        "timestamp": "2026-11-21T13:08:53Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Blair castle - coat of arms.jpg",
+        "pageid": 9789643,
+        "size": 1352,
+        "wordcount": 137,
+        "snippet": "== Summary == I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution",
+        "timestamp": "2025-12-20T16:33:01Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Kentucky state coat of arms (illustrated, 1876).jpg",
+        "pageid": 31905257,
+        "size": 6242,
+        "wordcount": 174,
+        "snippet": "English Commonwealth <span class=\"searchmatch\">of</span> Kentucky <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span>, also known as the Kentucky Colonel <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> is one <span class=\"searchmatch\">of</span> 38 states that have a &quot;<span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span>&quot; is created for",
+        "timestamp": "2026-07-14T16:53:02Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of the British Antarctic Territory.svg",
+        "pageid": 1979604,
+        "size": 1841,
+        "wordcount": 164,
+        "snippet": "2.5 Creative Commons Attribution-Share Alike 2.5 truetrue English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> the British Antarctic Territory.svg Hindi ब्रिटिश अंटार्कटिक क्षेत्र",
+        "timestamp": "2026-11-16T06:06:45Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Imperial Coat of Arms of the Empire of Austria.svg",
+        "pageid": 22838831,
+        "size": 4460,
+        "wordcount": 222,
+        "snippet": "1608 Order <span class=\"searchmatch\">of</span> the Golden Fleece 599 985 107 99 1305 1608 Austrian Imperial Order <span class=\"searchmatch\">of</span> Leopold English Imperial <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Empire <span class=\"searchmatch\">of</span> Austria-Hungary",
+        "timestamp": "2026-11-29T18:03:00Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Saint-Malo - armes de Bretagne.jpg",
+        "pageid": 8794776,
+        "size": 1232,
+        "wordcount": 137,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution 3.0 Unported",
+        "timestamp": "2026-04-26T15:36:52Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Paul Henri Delatte.svg",
+        "pageid": 53539642,
+        "size": 1547,
+        "wordcount": 166,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-07-11T17:40:33Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Nova Scotia.svg",
+        "pageid": 8667810,
+        "size": 1767,
+        "wordcount": 182,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following licenses: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-07-05T14:15:49Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Guatemala.svg",
+        "pageid": 975110,
+        "size": 903,
+        "wordcount": 24,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Guatemala Turkish Guatemala Arması Hindi ग्वाटेमाला का ध्वज start time: 29 September 2022 determination method or standard: SHA-1",
+        "timestamp": "2026-11-14T20:21:04Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of Arms of Trump International Golf Club.svg",
+        "pageid": 65853186,
+        "size": 3319,
+        "wordcount": 236,
+        "snippet": "truetrue You may select the license <span class=\"searchmatch\">of</span> your choice. Guest (January 17, 2012). &quot;Donald Trump awarded Scottish <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> after four year battle&quot;. Deadline",
+        "timestamp": "2025-10-20T16:30:59Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of the Polish-Lithuanian Commonwealth.svg",
+        "pageid": 8507656,
+        "size": 999,
+        "wordcount": 180,
+        "snippet": "Attribution-Share Alike 3.0 truetrue You may select the license <span class=\"searchmatch\">of</span> your choice. English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Polish-Lithuanian Commonwealth Hindi पोलिश-लिथुआनियाई",
+        "timestamp": "2026-11-16T09:02:54Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Grand Royal Coat of Arms of France & Navarre.svg",
+        "pageid": 8072931,
+        "size": 9039,
+        "wordcount": 193,
+        "snippet": "d&#039;or&#039; 411 858 378 514 1190 1542 Chain <span class=\"searchmatch\">of</span> the Order <span class=\"searchmatch\">of</span> Saint Michael 324 799 547 709 1190 1542 Collar <span class=\"searchmatch\">of</span> the Order <span class=\"searchmatch\">of</span> the Holy Spirit 3 329 406 1043 1190",
+        "timestamp": "2026-09-16T01:33:53Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Grand Coat of Arms of Grand Duchy of Poznań.svg",
+        "pageid": 9394032,
+        "size": 2321,
+        "wordcount": 157,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following licenses: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-09-15T21:15:25Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of Arms of Georgian Orthodox Church.svg",
+        "pageid": 10822840,
+        "size": 2231,
+        "wordcount": 54,
+        "snippet": "Grapevine cross.svg 136 307 23 55 512 517 Grapevine cross.svg English object <span class=\"searchmatch\">of</span> statement has role: photographer URL: https://commons.wikimedia.org/wiki/User:Rastrelli_F",
+        "timestamp": "2026-03-28T20:52:54Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Royal Coat of Arms of Greece.svg",
+        "pageid": 9732894,
+        "size": 8704,
+        "wordcount": 175,
+        "snippet": "Schleswig-Holstein-Sonderburg-Glücksburg 167 996 716 218 1050 1235 The motto <span class=\"searchmatch\">of</span> the <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> and <span class=\"searchmatch\">of</span> the dynasty, depicted on a golden ribbon below the pedestal reads:",
+        "timestamp": "2026-10-20T14:56:25Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Nauru (2020).svg",
+        "pageid": 195050950,
+        "size": 1998,
+        "wordcount": 62,
+        "snippet": "vectorization I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Republic <span class=\"searchmatch\">of</span> Nauru, as specified in Naoero",
+        "timestamp": "2026-11-11T01:47:26Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:PFA Coat of Arms.jpg",
+        "pageid": 134326941,
+        "size": 1247,
+        "wordcount": 379,
+        "snippet": "your use. https://creativecommons.org/licenses/by/4.0CC BY 4.0 Creative Commons Attribution 4.0 truetrue English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Argentina used by PFA",
+        "timestamp": "2024-07-20T17:28:03Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Yeniseysk.svg",
+        "pageid": 47697281,
+        "size": 1706,
+        "wordcount": 19,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Yeniseysk Russian Герб Енисейска Hindi येनिसेस्क का ध्वज determination method or standard: SHA-1",
+        "timestamp": "2026-11-17T02:55:07Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Dresden Germany Door-with-Coat-of-Arms-01.jpg",
+        "pageid": 34873455,
+        "size": 1135,
+        "wordcount": 177,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-04-12T17:07:10Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Gagauzia.svg",
+        "pageid": 4140976,
+        "size": 1421,
+        "wordcount": 15,
+        "snippet": "LAW <span class=\"searchmatch\">OF</span> GAGAUZIA Title I – Legal status <span class=\"searchmatch\">of</span> Gagauzia within the Republic <span class=\"searchmatch\">of</span> Moldova Article 14 (3) The <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> represents an image <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">heraldic</span> shield",
+        "timestamp": "2025-10-23T13:07:10Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Hong Kong (1959–1997).svg",
+        "pageid": 4816350,
+        "size": 1391,
+        "wordcount": 36,
+        "snippet": "0/PDMCreative Commons Public Domain Mark 1.0falsefalse English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> Hong Kong (1959–1997) Hindi हांगकांग का ध्वज (१९५९ से १९९७) determination",
+        "timestamp": "2026-11-16T07:37:23Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Royal Coat of Arms of Hawaii.svg",
+        "pageid": 18442383,
+        "size": 2128,
+        "wordcount": 32,
+        "snippet": "(Reusing this file) This image shows a <span class=\"searchmatch\">flag</span>, a <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span>, a seal or some other official insignia. The use <span class=\"searchmatch\">of</span> such symbols is restricted in many countries",
+        "timestamp": "2026-08-12T07:19:56Z"
+      }
+    }
+  ],
+  "name": "Slavic tribes"
+}

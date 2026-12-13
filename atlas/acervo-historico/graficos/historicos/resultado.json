@@ -1,0 +1,8 @@
+{
+  "candidates": 6,
+  "downloaded_references": 503,
+  "unique_files": 503,
+  "errors": [],
+  "dated_eligible": 6,
+  "policy": "identity and bounded dates before download"
+}

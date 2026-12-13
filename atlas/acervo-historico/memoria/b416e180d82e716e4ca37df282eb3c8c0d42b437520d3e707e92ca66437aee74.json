@@ -1,0 +1,3252 @@
+{
+  "discovery": {
+    "claims": {
+      "Q109365062": {
+        "aliases": {
+          "ast": [
+            {
+              "language": "ast",
+              "value": "semites"
+            }
+          ]
+        },
+        "claims": {
+          "P31": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P31",
+                "hash": "0ebb78ffecd3415a2dbc8db900881ff784fead2a",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 4167410,
+                    "id": "Q4167410"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q109365062$F16BD130-1A4C-4FF6-9EE6-14B286B04E7D",
+              "rank": "normal"
+            }
+          ]
+        },
+        "labels": {
+          "ast": {
+            "language": "ast",
+            "value": "semita"
+          },
+          "en": {
+            "language": "en",
+            "value": "Semites"
+          },
+          "es": {
+            "language": "es",
+            "value": "Semita"
+          }
+        }
+      },
+      "Q11948151": {
+        "aliases": {},
+        "claims": {},
+        "labels": {
+          "ca": {
+            "language": "ca",
+            "value": "Semites de Mesopotàmia"
+          },
+          "en": {
+            "language": "en",
+            "value": "Mesopotamian Semites"
+          },
+          "eo": {
+            "language": "eo",
+            "value": "Mezopotamiaj semidoj"
+          }
+        }
+      },
+      "Q121065185": {
+        "aliases": {},
+        "claims": {
+          "P31": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P31",
+                "hash": "7d261aaf92dd9be13f2bd79d7024b98d449f1f89",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 3331189,
+                    "id": "Q3331189"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q121065185$EACF3D68-786A-483F-BEEB-BE88F0635847",
+              "rank": "normal"
+            }
+          ]
+        },
+        "labels": {
+          "ar": {
+            "language": "ar",
+            "value": "الساميون والإيرانيون واليونانيون والرومان: دراسات في تفاعلاتهم"
+          },
+          "en": {
+            "language": "en",
+            "value": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions"
+          }
+        }
+      },
+      "Q165082": {
+        "aliases": {
+          "de": [
+            {
+              "language": "de",
+              "value": "Halbschweres Wasser"
+            }
+          ],
+          "en": [
+            {
+              "language": "en",
+              "value": "semi-heavy water"
+            }
+          ],
+          "id": [
+            {
+              "language": "id",
+              "value": "deuterium hidrogen monoksida"
+            },
+            {
+              "language": "id",
+              "value": "deuterium hidrogen oksida"
+            },
+            {
+              "language": "id",
+              "value": "H2HO"
+            },
+            {
+              "language": "id",
+              "value": "HDO"
+            }
+          ]
+        },
+        "claims": {
+          "P31": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P31",
+                "hash": "709145637d6ecae287cd5af6d57c52c393728f4d",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 113145171,
+                    "id": "Q113145171"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q165082$8D6CB8E2-EB36-4077-8785-616993677F85",
+              "rank": "normal"
+            }
+          ]
+        },
+        "labels": {
+          "ar": {
+            "language": "ar",
+            "value": "ماء شبه ثقيل"
+          },
+          "cs": {
+            "language": "cs",
+            "value": "polotěžká voda"
+          },
+          "de": {
+            "language": "de",
+            "value": "Hydrodeuteriumoxid"
+          },
+          "en": {
+            "language": "en",
+            "value": "semiheavy water"
+          },
+          "eo": {
+            "language": "eo",
+            "value": "duonpeza akvo"
+          },
+          "fa": {
+            "language": "fa",
+            "value": "آب نیمه‌سنگین"
+          },
+          "hsb": {
+            "language": "hsb",
+            "value": "Połćežka woda"
+          },
+          "id": {
+            "language": "id",
+            "value": "air semiberat"
+          },
+          "ja": {
+            "language": "ja",
+            "value": "半重水"
+          },
+          "ru": {
+            "language": "ru",
+            "value": "Полутяжёлая вода"
+          },
+          "sh": {
+            "language": "sh",
+            "value": "Semiteška voda"
+          },
+          "sr": {
+            "language": "sr",
+            "value": "Semiteška voda"
+          },
+          "ur": {
+            "language": "ur",
+            "value": "نیم بھاری پانی"
+          },
+          "zh": {
+            "language": "zh",
+            "value": "半重水"
+          }
+        }
+      },
+      "Q23808759": {
+        "aliases": {
+          "en": [
+            {
+              "language": "en",
+              "value": "Ancient Semites"
+            }
+          ],
+          "fr": [
+            {
+              "language": "fr",
+              "value": "Sémites antiques"
+            }
+          ],
+          "he": [
+            {
+              "language": "he",
+              "value": "עמים שמיים עתיקים"
+            }
+          ],
+          "it": [
+            {
+              "language": "it",
+              "value": "semiti antichi"
+            }
+          ]
+        },
+        "claims": {
+          "P31": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P31",
+                "hash": "60ad0dd896dd69c49fae8d852460f15080fbe401",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 851990,
+                    "id": "Q851990"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q23808759$943f108a-4537-d39a-854e-c4c9c21ddffa",
+              "rank": "normal"
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P31",
+                "hash": "917cd142cd4bff9a5d3c75abe47f13e9f0d94b8b",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 15893266,
+                    "id": "Q15893266"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q23808759$7682017e-45ba-62eb-9a2c-652d01721e53",
+              "rank": "normal"
+            }
+          ]
+        },
+        "labels": {
+          "ar": {
+            "language": "ar",
+            "value": "الشعوب الناطقة بالسامية القديمة"
+          },
+          "ca": {
+            "language": "ca",
+            "value": "antics pobles semítics"
+          },
+          "en": {
+            "language": "en",
+            "value": "Ancient Semitic-speaking peoples"
+          },
+          "fa": {
+            "language": "fa",
+            "value": "اقوام سامی زبان باستان"
+          },
+          "fr": {
+            "language": "fr",
+            "value": "peuples sémitiques antiques"
+          },
+          "he": {
+            "language": "he",
+            "value": "שמיים עתיקים"
+          },
+          "hu": {
+            "language": "hu",
+            "value": "Szemita népek"
+          },
+          "it": {
+            "language": "it",
+            "value": "antichi semiti"
+          },
+          "sl": {
+            "language": "sl",
+            "value": "antična semitsko govoreča ljudstva"
+          },
+          "sr": {
+            "language": "sr",
+            "value": "Древни народи који су говорили семитски језик"
+          },
+          "vi": {
+            "language": "vi",
+            "value": "Các dân tộc nói tiếng Semit cổ đại"
+          }
+        }
+      },
+      "Q62928": {
+        "aliases": {
+          "ar": [
+            {
+              "language": "ar",
+              "value": "شعوب سامية"
+            },
+            {
+              "language": "ar",
+              "value": "الشعوب السامية"
+            },
+            {
+              "language": "ar",
+              "value": "الساميون"
+            }
+          ],
+          "ast": [
+            {
+              "language": "ast",
+              "value": "semites"
+            },
+            {
+              "language": "ast",
+              "value": "semita"
+            }
+          ],
+          "be-tarask": [
+            {
+              "language": "be-tarask",
+              "value": "сэміт"
+            },
+            {
+              "language": "be-tarask",
+              "value": "сэміцкі народ"
+            }
+          ],
+          "bg": [
+            {
+              "language": "bg",
+              "value": "Семитски народи"
+            }
+          ],
+          "ca": [
+            {
+              "language": "ca",
+              "value": "Semita"
+            }
+          ],
+          "ce": [
+            {
+              "language": "ce",
+              "value": "Самхо"
+            },
+            {
+              "language": "ce",
+              "value": "Самийн къаьмнаш"
+            }
+          ],
+          "cs": [
+            {
+              "language": "cs",
+              "value": "Semita"
+            },
+            {
+              "language": "cs",
+              "value": "Semit"
+            }
+          ],
+          "de": [
+            {
+              "language": "de",
+              "value": "Semitische Völker"
+            }
+          ],
+          "en": [
+            {
+              "language": "en",
+              "value": "Semites"
+            },
+            {
+              "language": "en",
+              "value": "Semitic"
+            },
+            {
+              "language": "en",
+              "value": "Semitic race"
+            },
+            {
+              "language": "en",
+              "value": "Semitic races"
+            }
+          ],
+          "eo": [
+            {
+              "language": "eo",
+              "value": "semidoj"
+            }
+          ],
+          "es": [
+            {
+              "language": "es",
+              "value": "semita"
+            },
+            {
+              "language": "es",
+              "value": "pueblos semitas"
+            },
+            {
+              "language": "es",
+              "value": "pueblo semita"
+            }
+          ],
+          "fa": [
+            {
+              "language": "fa",
+              "value": "اقوام سامی"
+            }
+          ],
+          "fi": [
+            {
+              "language": "fi",
+              "value": "seemiläiset kansat"
+            },
+            {
+              "language": "fi",
+              "value": "seemiläinen"
+            }
+          ],
+          "fr": [
+            {
+              "language": "fr",
+              "value": "Sémite"
+            },
+            {
+              "language": "fr",
+              "value": "Semites"
+            }
+          ],
+          "gl": [
+            {
+              "language": "gl",
+              "value": "semitas"
+            },
+            {
+              "language": "gl",
+              "value": "semita"
+            }
+          ],
+          "he": [
+            {
+              "language": "he",
+              "value": "שמים"
+            },
+            {
+              "language": "he",
+              "value": "עמים שמיים"
+            },
+            {
+              "language": "he",
+              "value": "מוצא שמי"
+            }
+          ],
+          "hi": [
+            {
+              "language": "hi",
+              "value": "सामीती लोगों"
+            }
+          ],
+          "hr": [
+            {
+              "language": "hr",
+              "value": "Semitski narodi"
+            }
+          ],
+          "hu": [
+            {
+              "language": "hu",
+              "value": "szemita nép"
+            },
+            {
+              "language": "hu",
+              "value": "sémiek"
+            },
+            {
+              "language": "hu",
+              "value": "szemiták"
+            }
+          ],
+          "hy": [
+            {
+              "language": "hy",
+              "value": "Սեմիթներ"
+            }
+          ],
+          "it": [
+            {
+              "language": "it",
+              "value": "Semita"
+            },
+            {
+              "language": "it",
+              "value": "Semitica"
+            }
+          ],
+          "kk": [
+            {
+              "language": "kk",
+              "value": "СЕМИТТЕР"
+            }
+          ],
+          "ko": [
+            {
+              "language": "ko",
+              "value": "고대 셈족"
+            },
+            {
+              "language": "ko",
+              "value": "셈계"
+            },
+            {
+              "language": "ko",
+              "value": "셈 족"
+            },
+            {
+              "language": "ko",
+              "value": "셈계 민족"
+            }
+          ],
+          "ml": [
+            {
+              "language": "ml",
+              "value": "Semitic"
+            }
+          ],
+          "nb": [
+            {
+              "language": "nb",
+              "value": "semittene"
+            },
+            {
+              "language": "nb",
+              "value": "semitt"
+            },
+            {
+              "language": "nb",
+              "value": "semittere"
+            },
+            {
+              "language": "nb",
+              "value": "de semittiske folkeslagene"
+            }
+          ],
+          "nl": [
+            {
+              "language": "nl",
+              "value": "Semitische volk"
+            },
+            {
+              "language": "nl",
+              "value": "Semitische volkeren"
+            }
+          ],
+          "pl": [
+            {
+              "language": "pl",
+              "value": "Semita"
+            },
+            {
+              "language": "pl",
+              "value": "Semici"
+            },
+            {
+              "language": "pl",
+              "value": "Lud semicki"
+            }
+          ],
+          "pt": [
+            {
+              "language": "pt",
+              "value": "semítica"
+            },
+            {
+              "language": "pt",
+              "value": "semita"
+            },
+            {
+              "language": "pt",
+              "value": "semítico"
+            },
+            {
+              "language": "pt",
+              "value": "povos semitas"
+            }
+          ],
+          "pt-br": [
+            {
+              "language": "pt-br",
+              "value": "semítica"
+            },
+            {
+              "language": "pt-br",
+              "value": "semita"
+            },
+            {
+              "language": "pt-br",
+              "value": "semítico"
+            },
+            {
+              "language": "pt-br",
+              "value": "povos semitas"
+            }
+          ],
+          "ro": [
+            {
+              "language": "ro",
+              "value": "semitic"
+            },
+            {
+              "language": "ro",
+              "value": "semit"
+            }
+          ],
+          "ru": [
+            {
+              "language": "ru",
+              "value": "Семит"
+            },
+            {
+              "language": "ru",
+              "value": "Симиты"
+            }
+          ],
+          "sl": [
+            {
+              "language": "sl",
+              "value": "semitinja"
+            },
+            {
+              "language": "sl",
+              "value": "semitski"
+            }
+          ],
+          "sr": [
+            {
+              "language": "sr",
+              "value": "Семитски народи"
+            },
+            {
+              "language": "sr",
+              "value": "Семићани"
+            }
+          ],
+          "tr": [
+            {
+              "language": "tr",
+              "value": "Semitik halklar"
+            },
+            {
+              "language": "tr",
+              "value": "Semitik"
+            },
+            {
+              "language": "tr",
+              "value": "Sami halkları"
+            }
+          ],
+          "vi": [
+            {
+              "language": "vi",
+              "value": "người Semitic"
+            },
+            {
+              "language": "vi",
+              "value": "nền văn hóa Semitic"
+            },
+            {
+              "language": "vi",
+              "value": "người Xê-mít"
+            },
+            {
+              "language": "vi",
+              "value": "dân tộc nói tiếng Semit"
+            }
+          ],
+          "zh": [
+            {
+              "language": "zh",
+              "value": "塞姆人"
+            },
+            {
+              "language": "zh",
+              "value": "閃族人"
+            },
+            {
+              "language": "zh",
+              "value": "闪族"
+            },
+            {
+              "language": "zh",
+              "value": "塞母族"
+            },
+            {
+              "language": "zh",
+              "value": "閃米特民族"
+            },
+            {
+              "language": "zh",
+              "value": "闪米特"
+            },
+            {
+              "language": "zh",
+              "value": "闪人"
+            },
+            {
+              "language": "zh",
+              "value": "闪米特人"
+            },
+            {
+              "language": "zh",
+              "value": "閃族"
+            }
+          ]
+        },
+        "claims": {
+          "P31": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P31",
+                "hash": "b498fdf635c1028fce64eb8790f4b8d5fb4a2ff0",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 719642,
+                    "id": "Q719642"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q62928$9632c10e-4021-a58a-7f82-04e7ef08977e",
+              "rank": "normal"
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P31",
+                "hash": "147327db936cd4922b2bf8db8b08497dabdd66c6",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 4533081,
+                    "id": "Q4533081"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q62928$f4064287-48f5-bd66-c13b-4d5d2ebf308d",
+              "rank": "normal"
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P31",
+                "hash": "6ea5682b18eafffd3c9c65423ca237c52b2484c2",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 181970,
+                    "id": "Q181970"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q62928$4e597da7-4813-751f-6351-15080525edac",
+              "rank": "normal"
+            }
+          ]
+        },
+        "labels": {
+          "ar": {
+            "language": "ar",
+            "value": "ساميون"
+          },
+          "arz": {
+            "language": "arz",
+            "value": "ساميين"
+          },
+          "ast": {
+            "language": "ast",
+            "value": "pueblos semites"
+          },
+          "az": {
+            "language": "az",
+            "value": "Samilər"
+          },
+          "ba": {
+            "language": "ba",
+            "value": "Семиттар"
+          },
+          "be": {
+            "language": "be",
+            "value": "семіты"
+          },
+          "be-tarask": {
+            "language": "be-tarask",
+            "value": "сэміты"
+          },
+          "bg": {
+            "language": "bg",
+            "value": "Семити"
+          },
+          "bn": {
+            "language": "bn",
+            "value": "সেমিটিক"
+          },
+          "bs": {
+            "language": "bs",
+            "value": "Semitski"
+          },
+          "ca": {
+            "language": "ca",
+            "value": "semites"
+          },
+          "ce": {
+            "language": "ce",
+            "value": "Самхой"
+          },
+          "ceb": {
+            "language": "ceb",
+            "value": "mga Semita"
+          },
+          "ckb": {
+            "language": "ckb",
+            "value": "سامییەکان"
+          },
+          "cs": {
+            "language": "cs",
+            "value": "Semité"
+          },
+          "cv": {
+            "language": "cv",
+            "value": "Семитсем"
+          },
+          "cy": {
+            "language": "cy",
+            "value": "Semitiaid"
+          },
+          "da": {
+            "language": "da",
+            "value": "Semit"
+          },
+          "de": {
+            "language": "de",
+            "value": "Semiten"
+          },
+          "el": {
+            "language": "el",
+            "value": "Σημίτες"
+          },
+          "en": {
+            "language": "en",
+            "value": "Semitic people"
+          },
+          "en-us": {
+            "language": "en-us",
+            "value": "Semitic people"
+          },
+          "eo": {
+            "language": "eo",
+            "value": "ŝemidoj"
+          },
+          "es": {
+            "language": "es",
+            "value": "semitas"
+          },
+          "et": {
+            "language": "et",
+            "value": "Semiidid"
+          },
+          "eu": {
+            "language": "eu",
+            "value": "Semita"
+          },
+          "fa": {
+            "language": "fa",
+            "value": "سامی"
+          },
+          "fi": {
+            "language": "fi",
+            "value": "seemiläiset"
+          },
+          "fo": {
+            "language": "fo",
+            "value": "Semittar"
+          },
+          "fr": {
+            "language": "fr",
+            "value": "sémites"
+          },
+          "ga": {
+            "language": "ga",
+            "value": "pobal Seimiteach"
+          },
+          "gl": {
+            "language": "gl",
+            "value": "pobo semita"
+          },
+          "gsw": {
+            "language": "gsw",
+            "value": "Semiten"
+          },
+          "he": {
+            "language": "he",
+            "value": "שמיים"
+          },
+          "hi": {
+            "language": "hi",
+            "value": "सामीती लोग"
+          },
+          "hr": {
+            "language": "hr",
+            "value": "Semiti"
+          },
+          "hu": {
+            "language": "hu",
+            "value": "sémi nép"
+          },
+          "hy": {
+            "language": "hy",
+            "value": "Սեմական ժողովուրդներ"
+          },
+          "id": {
+            "language": "id",
+            "value": "Semit"
+          },
+          "io": {
+            "language": "io",
+            "value": "Semidi"
+          },
+          "it": {
+            "language": "it",
+            "value": "semiti"
+          },
+          "ja": {
+            "language": "ja",
+            "value": "セム族 (民族集団)"
+          },
+          "ka": {
+            "language": "ka",
+            "value": "სემიტები"
+          },
+          "kk": {
+            "language": "kk",
+            "value": "Семиттер"
+          },
+          "ko": {
+            "language": "ko",
+            "value": "셈족"
+          },
+          "ky": {
+            "language": "ky",
+            "value": "Семиттер"
+          },
+          "la": {
+            "language": "la",
+            "value": "Semitae"
+          },
+          "lt": {
+            "language": "lt",
+            "value": "semitai"
+          },
+          "lv": {
+            "language": "lv",
+            "value": "semīti"
+          },
+          "mg": {
+            "language": "mg",
+            "value": "Vahoaka semitika"
+          },
+          "mk": {
+            "language": "mk",
+            "value": "Семити"
+          },
+          "ml": {
+            "language": "ml",
+            "value": "സെമിറ്റിക്"
+          },
+          "ms": {
+            "language": "ms",
+            "value": "Semitik"
+          },
+          "mt": {
+            "language": "mt",
+            "value": "Semitiku"
+          },
+          "nan": {
+            "language": "nan",
+            "value": "Siám-cho̍k"
+          },
+          "nb": {
+            "language": "nb",
+            "value": "semitter"
+          },
+          "nl": {
+            "language": "nl",
+            "value": "Semieten"
+          },
+          "nov": {
+            "language": "nov",
+            "value": "Semides"
+          },
+          "pcm": {
+            "language": "pcm",
+            "value": "Semitic people"
+          },
+          "pl": {
+            "language": "pl",
+            "value": "ludy semickie"
+          },
+          "pnb": {
+            "language": "pnb",
+            "value": "سامی قوم"
+          },
+          "pt": {
+            "language": "pt",
+            "value": "semitas"
+          },
+          "pt-br": {
+            "language": "pt-br",
+            "value": "semitas"
+          },
+          "ro": {
+            "language": "ro",
+            "value": "semiți"
+          },
+          "ru": {
+            "language": "ru",
+            "value": "семиты"
+          },
+          "rue": {
+            "language": "rue",
+            "value": "Семиты"
+          },
+          "sd": {
+            "language": "sd",
+            "value": "سامي قوم"
+          },
+          "sh": {
+            "language": "sh",
+            "value": "Semiti"
+          },
+          "sk": {
+            "language": "sk",
+            "value": "Semiti"
+          },
+          "sl": {
+            "language": "sl",
+            "value": "semit"
+          },
+          "sn": {
+            "language": "sn",
+            "value": "Marudzi aShem"
+          },
+          "sr": {
+            "language": "sr",
+            "value": "Семити"
+          },
+          "sv": {
+            "language": "sv",
+            "value": "semiter"
+          },
+          "ta": {
+            "language": "ta",
+            "value": "செமிட்டிய மக்கள்"
+          },
+          "tr": {
+            "language": "tr",
+            "value": "Samiler"
+          },
+          "uk": {
+            "language": "uk",
+            "value": "семіти"
+          },
+          "ur": {
+            "language": "ur",
+            "value": "سامی قوم"
+          },
+          "uz": {
+            "language": "uz",
+            "value": "Somiylar"
+          },
+          "vi": {
+            "language": "vi",
+            "value": "người Semit"
+          },
+          "war": {
+            "language": "war",
+            "value": "Semita"
+          },
+          "wuu": {
+            "language": "wuu",
+            "value": "闪米特人"
+          },
+          "xmf": {
+            "language": "xmf",
+            "value": "სემიტეფი"
+          },
+          "yue": {
+            "language": "yue",
+            "value": "閃米人"
+          },
+          "zh": {
+            "language": "zh",
+            "value": "閃米特人"
+          },
+          "zh-hant": {
+            "language": "zh-hant",
+            "value": "閃米特人"
+          }
+        }
+      }
+    },
+    "commons": [
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Mexico.svg",
+        "pageid": 2638888,
+        "size": 2918,
+        "wordcount": 91,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Mexico British English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Mexico Welsh Arfbais Mecsico German Wappen von Mexiko French Emblème du Mexique Icelandic",
+        "timestamp": "2026-11-16T06:27:38Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Seychelles.svg",
+        "pageid": 19418383,
+        "size": 2156,
+        "wordcount": 159,
+        "snippet": "3.0 Creative Commons Attribution-Share Alike 3.0 truetrue English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Seychelles Vietnamese Quốc huy của Cộng hòa Seychelles. Hindi सेशेल्स",
+        "timestamp": "2026-11-16T19:00:06Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Royal coat of arms of the United Kingdom (St. Edward's Crown).svg",
+        "pageid": 21101265,
+        "size": 8908,
+        "wordcount": 340,
+        "snippet": "rose, shamrock and thistle engrafted on the same stem English Royal <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the United Kingdom Russian Королевский герб Соединённого Королевства",
+        "timestamp": "2026-11-16T19:20:00Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Siam (greater).svg",
+        "pageid": 6046685,
+        "size": 3190,
+        "wordcount": 20,
+        "snippet": "(Reusing this file) This image shows a <span class=\"searchmatch\">flag</span>, a <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span>, a seal or some other official insignia. The use <span class=\"searchmatch\">of</span> such symbols is restricted in many countries",
+        "timestamp": "2026-07-02T09:31:00Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Royal Coat of Arms of the Kingdom of Scotland.svg",
+        "pageid": 10952193,
+        "size": 5772,
+        "wordcount": 27,
+        "snippet": "English Royal <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Kingdom <span class=\"searchmatch\">of</span> Scotland Hindi स्कॉटलैंड के राज्य का शाही ध्वज applies to part: Scotland determination method or standard:",
+        "timestamp": "2026-11-16T10:59:38Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Lesser coat of arms of the Russian Empire.svg",
+        "pageid": 11482393,
+        "size": 10836,
+        "wordcount": 307,
+        "snippet": "<span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> the Kingdom <span class=\"searchmatch\">of</span> Kazan Deutsch: Wappen des Königreichs Kasan 370 168 45 53 470 568 Русский: Герб царства Астраханского English: <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span>",
+        "timestamp": "2026-11-16T11:12:15Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Trinidad and Tobago (1962-2025).svg",
+        "pageid": 18484190,
+        "size": 2212,
+        "wordcount": 28,
+        "snippet": "Description<span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Trinidad and Tobago (1962-2025).svg English: <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Republic <span class=\"searchmatch\">of</span> Trinidad and Tobago The palm tree at the top <span class=\"searchmatch\">of</span> the <span class=\"searchmatch\">coat</span>",
+        "timestamp": "2025-12-17T09:28:37Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Lesser Coat of Arms of Ukraine.svg",
+        "pageid": 1843080,
+        "size": 1167,
+        "wordcount": 29,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Ukraine Ukrainian Герб України Russian Герб Украины Turkish Ukrayna arması German Ukrainischen Staatswappen Finnish Ukrainan vaakuna",
+        "timestamp": "2026-10-24T21:42:55Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Stained Glass Coat of Arms dated 1674, Sforza Castle, Milan.jpg",
+        "pageid": 175645062,
+        "size": 2101,
+        "wordcount": 87,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: English A 1674 stained glass <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> in Sforza Castle, Milan",
+        "timestamp": "2026-11-21T13:08:53Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Blair castle - coat of arms.jpg",
+        "pageid": 9789643,
+        "size": 1352,
+        "wordcount": 137,
+        "snippet": "== Summary == I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution",
+        "timestamp": "2025-12-20T16:33:01Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Kentucky state coat of arms (illustrated, 1876).jpg",
+        "pageid": 31905257,
+        "size": 6242,
+        "wordcount": 174,
+        "snippet": "English Commonwealth <span class=\"searchmatch\">of</span> Kentucky <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span>, also known as the Kentucky Colonel <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> is one <span class=\"searchmatch\">of</span> 38 states that have a &quot;<span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span>&quot; is created for",
+        "timestamp": "2026-07-14T16:53:02Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of the British Antarctic Territory.svg",
+        "pageid": 1979604,
+        "size": 1841,
+        "wordcount": 164,
+        "snippet": "2.5 Creative Commons Attribution-Share Alike 2.5 truetrue English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> the British Antarctic Territory.svg Hindi ब्रिटिश अंटार्कटिक क्षेत्र",
+        "timestamp": "2026-11-16T06:06:45Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Imperial Coat of Arms of the Empire of Austria.svg",
+        "pageid": 22838831,
+        "size": 4460,
+        "wordcount": 222,
+        "snippet": "1608 Order <span class=\"searchmatch\">of</span> the Golden Fleece 599 985 107 99 1305 1608 Austrian Imperial Order <span class=\"searchmatch\">of</span> Leopold English Imperial <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Empire <span class=\"searchmatch\">of</span> Austria-Hungary",
+        "timestamp": "2026-11-29T18:03:00Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Saint-Malo - armes de Bretagne.jpg",
+        "pageid": 8794776,
+        "size": 1232,
+        "wordcount": 137,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution 3.0 Unported",
+        "timestamp": "2026-04-26T15:36:52Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Paul Henri Delatte.svg",
+        "pageid": 53539642,
+        "size": 1547,
+        "wordcount": 166,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-07-11T17:40:33Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Nova Scotia.svg",
+        "pageid": 8667810,
+        "size": 1767,
+        "wordcount": 182,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following licenses: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-07-05T14:15:49Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Guatemala.svg",
+        "pageid": 975110,
+        "size": 903,
+        "wordcount": 24,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Guatemala Turkish Guatemala Arması Hindi ग्वाटेमाला का ध्वज start time: 29 September 2022 determination method or standard: SHA-1",
+        "timestamp": "2026-11-14T20:21:04Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of Arms of Trump International Golf Club.svg",
+        "pageid": 65853186,
+        "size": 3319,
+        "wordcount": 236,
+        "snippet": "truetrue You may select the license <span class=\"searchmatch\">of</span> your choice. Guest (January 17, 2012). &quot;Donald Trump awarded Scottish <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> after four year battle&quot;. Deadline",
+        "timestamp": "2025-10-20T16:30:59Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of the Polish-Lithuanian Commonwealth.svg",
+        "pageid": 8507656,
+        "size": 999,
+        "wordcount": 180,
+        "snippet": "Attribution-Share Alike 3.0 truetrue You may select the license <span class=\"searchmatch\">of</span> your choice. English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Polish-Lithuanian Commonwealth Hindi पोलिश-लिथुआनियाई",
+        "timestamp": "2026-11-16T09:02:54Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Grand Royal Coat of Arms of France & Navarre.svg",
+        "pageid": 8072931,
+        "size": 9039,
+        "wordcount": 193,
+        "snippet": "d&#039;or&#039; 411 858 378 514 1190 1542 Chain <span class=\"searchmatch\">of</span> the Order <span class=\"searchmatch\">of</span> Saint Michael 324 799 547 709 1190 1542 Collar <span class=\"searchmatch\">of</span> the Order <span class=\"searchmatch\">of</span> the Holy Spirit 3 329 406 1043 1190",
+        "timestamp": "2026-09-16T01:33:53Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Grand Coat of Arms of Grand Duchy of Poznań.svg",
+        "pageid": 9394032,
+        "size": 2321,
+        "wordcount": 157,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following licenses: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-09-15T21:15:25Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of Arms of Georgian Orthodox Church.svg",
+        "pageid": 10822840,
+        "size": 2231,
+        "wordcount": 54,
+        "snippet": "Grapevine cross.svg 136 307 23 55 512 517 Grapevine cross.svg English object <span class=\"searchmatch\">of</span> statement has role: photographer URL: https://commons.wikimedia.org/wiki/User:Rastrelli_F",
+        "timestamp": "2026-03-28T20:52:54Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Nauru (2020).svg",
+        "pageid": 195050950,
+        "size": 1998,
+        "wordcount": 62,
+        "snippet": "vectorization I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Republic <span class=\"searchmatch\">of</span> Nauru, as specified in Naoero",
+        "timestamp": "2026-11-11T01:47:26Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Royal Coat of Arms of Greece.svg",
+        "pageid": 9732894,
+        "size": 8704,
+        "wordcount": 175,
+        "snippet": "Schleswig-Holstein-Sonderburg-Glücksburg 167 996 716 218 1050 1235 The motto <span class=\"searchmatch\">of</span> the <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> and <span class=\"searchmatch\">of</span> the dynasty, depicted on a golden ribbon below the pedestal reads:",
+        "timestamp": "2026-10-20T14:56:25Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:PFA Coat of Arms.jpg",
+        "pageid": 134326941,
+        "size": 1247,
+        "wordcount": 379,
+        "snippet": "your use. https://creativecommons.org/licenses/by/4.0CC BY 4.0 Creative Commons Attribution 4.0 truetrue English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Argentina used by PFA",
+        "timestamp": "2024-07-20T17:28:03Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Yeniseysk.svg",
+        "pageid": 47697281,
+        "size": 1706,
+        "wordcount": 19,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Yeniseysk Russian Герб Енисейска Hindi येनिसेस्क का ध्वज determination method or standard: SHA-1",
+        "timestamp": "2026-11-17T02:55:07Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Dresden Germany Door-with-Coat-of-Arms-01.jpg",
+        "pageid": 34873455,
+        "size": 1135,
+        "wordcount": 177,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-04-12T17:07:10Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Gagauzia.svg",
+        "pageid": 4140976,
+        "size": 1421,
+        "wordcount": 15,
+        "snippet": "LAW <span class=\"searchmatch\">OF</span> GAGAUZIA Title I – Legal status <span class=\"searchmatch\">of</span> Gagauzia within the Republic <span class=\"searchmatch\">of</span> Moldova Article 14 (3) The <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> represents an image <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">heraldic</span> shield",
+        "timestamp": "2025-10-23T13:07:10Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Coat of arms of Hong Kong (1959–1997).svg",
+        "pageid": 4816350,
+        "size": 1391,
+        "wordcount": 36,
+        "snippet": "0/PDMCreative Commons Public Domain Mark 1.0falsefalse English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> Hong Kong (1959–1997) Hindi हांगकांग का ध्वज (१९५९ से १९९७) determination",
+        "timestamp": "2026-11-16T07:37:23Z"
+      },
+      {
+        "ns": 6,
+        "title": "File:Royal Coat of Arms of Hawaii.svg",
+        "pageid": 18442383,
+        "size": 2128,
+        "wordcount": 32,
+        "snippet": "(Reusing this file) This image shows a <span class=\"searchmatch\">flag</span>, a <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span>, a seal or some other official insignia. The use <span class=\"searchmatch\">of</span> such symbols is restricted in many countries",
+        "timestamp": "2026-08-12T07:19:56Z"
+      }
+    ],
+    "commons_done": true,
+    "equivalences": [
+      {
+        "text": "Semitic people",
+        "language": "en",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semites",
+        "language": "en",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semitic",
+        "language": "en",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semitic race",
+        "language": "en",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semitic races",
+        "language": "en",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "semitas",
+        "language": "pt",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "semítica",
+        "language": "pt",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "semita",
+        "language": "pt",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "semítico",
+        "language": "pt",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "povos semitas",
+        "language": "pt",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "semitas",
+        "language": "es",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "semita",
+        "language": "es",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "pueblos semitas",
+        "language": "es",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "pueblo semita",
+        "language": "es",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "sémites",
+        "language": "fr",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Sémite",
+        "language": "fr",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semites",
+        "language": "fr",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semiten",
+        "language": "de",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semitische Völker",
+        "language": "de",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "семиты",
+        "language": "ru",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Семит",
+        "language": "ru",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Симиты",
+        "language": "ru",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "ساميون",
+        "language": "ar",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "شعوب سامية",
+        "language": "ar",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "الشعوب السامية",
+        "language": "ar",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "الساميون",
+        "language": "ar",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "閃米特人",
+        "language": "zh",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "塞姆人",
+        "language": "zh",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "閃族人",
+        "language": "zh",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "闪族",
+        "language": "zh",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "塞母族",
+        "language": "zh",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "閃米特民族",
+        "language": "zh",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "闪米特",
+        "language": "zh",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "闪人",
+        "language": "zh",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "闪米特人",
+        "language": "zh",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "閃族",
+        "language": "zh",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "セム族 (民族集団)",
+        "language": "ja",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "셈족",
+        "language": "ko",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "고대 셈족",
+        "language": "ko",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "셈계",
+        "language": "ko",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "셈 족",
+        "language": "ko",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "셈계 민족",
+        "language": "ko",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "semiti",
+        "language": "it",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semita",
+        "language": "it",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semitica",
+        "language": "it",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "سامی",
+        "language": "fa",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "اقوام سامی",
+        "language": "fa",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Samiler",
+        "language": "tr",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semitik halklar",
+        "language": "tr",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semitik",
+        "language": "tr",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Sami halkları",
+        "language": "tr",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semieten",
+        "language": "nl",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semitische volk",
+        "language": "nl",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semitische volkeren",
+        "language": "nl",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "ludy semickie",
+        "language": "pl",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semita",
+        "language": "pl",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semici",
+        "language": "pl",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Lud semicki",
+        "language": "pl",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "सामीती लोग",
+        "language": "hi",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "सामीती लोगों",
+        "language": "hi",
+        "entity": "Q62928",
+        "source": "https://www.wikidata.org/wiki/Q62928",
+        "status": "candidate"
+      },
+      {
+        "text": "Semites",
+        "language": "en",
+        "entity": "Q109365062",
+        "source": "https://www.wikidata.org/wiki/Q109365062",
+        "status": "candidate"
+      },
+      {
+        "text": "Semita",
+        "language": "es",
+        "entity": "Q109365062",
+        "source": "https://www.wikidata.org/wiki/Q109365062",
+        "status": "candidate"
+      },
+      {
+        "text": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+        "language": "en",
+        "entity": "Q121065185",
+        "source": "https://www.wikidata.org/wiki/Q121065185",
+        "status": "candidate"
+      },
+      {
+        "text": "الساميون والإيرانيون واليونانيون والرومان: دراسات في تفاعلاتهم",
+        "language": "ar",
+        "entity": "Q121065185",
+        "source": "https://www.wikidata.org/wiki/Q121065185",
+        "status": "candidate"
+      },
+      {
+        "text": "Ancient Semitic-speaking peoples",
+        "language": "en",
+        "entity": "Q23808759",
+        "source": "https://www.wikidata.org/wiki/Q23808759",
+        "status": "candidate"
+      },
+      {
+        "text": "Ancient Semites",
+        "language": "en",
+        "entity": "Q23808759",
+        "source": "https://www.wikidata.org/wiki/Q23808759",
+        "status": "candidate"
+      },
+      {
+        "text": "peuples sémitiques antiques",
+        "language": "fr",
+        "entity": "Q23808759",
+        "source": "https://www.wikidata.org/wiki/Q23808759",
+        "status": "candidate"
+      },
+      {
+        "text": "Sémites antiques",
+        "language": "fr",
+        "entity": "Q23808759",
+        "source": "https://www.wikidata.org/wiki/Q23808759",
+        "status": "candidate"
+      },
+      {
+        "text": "الشعوب الناطقة بالسامية القديمة",
+        "language": "ar",
+        "entity": "Q23808759",
+        "source": "https://www.wikidata.org/wiki/Q23808759",
+        "status": "candidate"
+      },
+      {
+        "text": "antichi semiti",
+        "language": "it",
+        "entity": "Q23808759",
+        "source": "https://www.wikidata.org/wiki/Q23808759",
+        "status": "candidate"
+      },
+      {
+        "text": "semiti antichi",
+        "language": "it",
+        "entity": "Q23808759",
+        "source": "https://www.wikidata.org/wiki/Q23808759",
+        "status": "candidate"
+      },
+      {
+        "text": "اقوام سامی زبان باستان",
+        "language": "fa",
+        "entity": "Q23808759",
+        "source": "https://www.wikidata.org/wiki/Q23808759",
+        "status": "candidate"
+      },
+      {
+        "text": "semiheavy water",
+        "language": "en",
+        "entity": "Q165082",
+        "source": "https://www.wikidata.org/wiki/Q165082",
+        "status": "candidate"
+      },
+      {
+        "text": "semi-heavy water",
+        "language": "en",
+        "entity": "Q165082",
+        "source": "https://www.wikidata.org/wiki/Q165082",
+        "status": "candidate"
+      },
+      {
+        "text": "Hydrodeuteriumoxid",
+        "language": "de",
+        "entity": "Q165082",
+        "source": "https://www.wikidata.org/wiki/Q165082",
+        "status": "candidate"
+      },
+      {
+        "text": "Halbschweres Wasser",
+        "language": "de",
+        "entity": "Q165082",
+        "source": "https://www.wikidata.org/wiki/Q165082",
+        "status": "candidate"
+      },
+      {
+        "text": "Полутяжёлая вода",
+        "language": "ru",
+        "entity": "Q165082",
+        "source": "https://www.wikidata.org/wiki/Q165082",
+        "status": "candidate"
+      },
+      {
+        "text": "ماء شبه ثقيل",
+        "language": "ar",
+        "entity": "Q165082",
+        "source": "https://www.wikidata.org/wiki/Q165082",
+        "status": "candidate"
+      },
+      {
+        "text": "半重水",
+        "language": "zh",
+        "entity": "Q165082",
+        "source": "https://www.wikidata.org/wiki/Q165082",
+        "status": "candidate"
+      },
+      {
+        "text": "半重水",
+        "language": "ja",
+        "entity": "Q165082",
+        "source": "https://www.wikidata.org/wiki/Q165082",
+        "status": "candidate"
+      },
+      {
+        "text": "آب نیمه‌سنگین",
+        "language": "fa",
+        "entity": "Q165082",
+        "source": "https://www.wikidata.org/wiki/Q165082",
+        "status": "candidate"
+      },
+      {
+        "text": "Mesopotamian Semites",
+        "language": "en",
+        "entity": "Q11948151",
+        "source": "https://www.wikidata.org/wiki/Q11948151",
+        "status": "candidate"
+      }
+    ],
+    "expanded_done": [
+      "en|Semitic people",
+      "en|Semites",
+      "en|Semitic",
+      "en|Semitic race",
+      "en|Semitic races",
+      "pt|semitas",
+      "pt|semítica",
+      "pt|semita",
+      "pt|semítico",
+      "pt|povos semitas",
+      "es|semitas",
+      "es|semita",
+      "es|pueblos semitas",
+      "es|pueblo semita",
+      "fr|sémites",
+      "fr|Sémite",
+      "fr|Semites",
+      "de|Semiten",
+      "de|Semitische Völker",
+      "ru|семиты",
+      "ru|Семит",
+      "ru|Симиты",
+      "ar|ساميون",
+      "ar|شعوب سامية",
+      "ar|الشعوب السامية",
+      "ar|الساميون",
+      "zh|閃米特人",
+      "zh|塞姆人",
+      "zh|閃族人",
+      "zh|闪族",
+      "zh|塞母族",
+      "zh|閃米特民族",
+      "zh|闪米特",
+      "zh|闪人",
+      "zh|闪米特人",
+      "zh|閃族",
+      "ja|セム族 (民族集団)",
+      "ko|셈족",
+      "ko|고대 셈족",
+      "ko|셈계",
+      "ko|셈 족",
+      "ko|셈계 민족",
+      "it|semiti",
+      "it|Semita",
+      "it|Semitica",
+      "fa|سامی",
+      "fa|اقوام سامی",
+      "tr|Samiler",
+      "tr|Semitik halklar",
+      "tr|Semitik",
+      "tr|Sami halkları",
+      "nl|Semieten",
+      "nl|Semitische volk",
+      "nl|Semitische volkeren",
+      "pl|ludy semickie",
+      "pl|Semita",
+      "pl|Semici",
+      "pl|Lud semicki",
+      "hi|सामीती लोग",
+      "hi|सामीती लोगों",
+      "es|Semita",
+      "en|Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+      "ar|الساميون والإيرانيون واليونانيون والرومان: دراسات في تفاعلاتهم",
+      "en|Ancient Semitic-speaking peoples",
+      "en|Ancient Semites",
+      "fr|peuples sémitiques antiques",
+      "fr|Sémites antiques",
+      "ar|الشعوب الناطقة بالسامية القديمة",
+      "it|antichi semiti",
+      "it|semiti antichi",
+      "fa|اقوام سامی زبان باستان",
+      "en|semiheavy water",
+      "en|semi-heavy water",
+      "de|Hydrodeuteriumoxid",
+      "de|Halbschweres Wasser",
+      "ru|Полутяжёлая вода",
+      "ar|ماء شبه ثقيل",
+      "zh|半重水",
+      "ja|半重水",
+      "fa|آب نیمه‌سنگین",
+      "en|Mesopotamian Semites"
+    ],
+    "hits": {
+      "Q1000642": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fa": "Summit"
+        }
+      },
+      "Q105700678": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "en": "Workshop on Computational Approaches to Semitic Languages"
+        }
+      },
+      "Q1065250": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "zh": "Proto-Sinaitic"
+        }
+      },
+      "Q10665538": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "pl": "Semicixius denticula"
+        }
+      },
+      "Q107254658": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "pl": "Semicirculara"
+        }
+      },
+      "Q107268076": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "pl": "Semicinctipora"
+        }
+      },
+      "Q109353074": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "es": "Cemita",
+          "it": "Cemita",
+          "pl": "Cemita",
+          "pt": "Cemita"
+        }
+      },
+      "Q109365062": {
+        "descriptions": {
+          "ar": "صفحة توضيح لويكيميديا",
+          "de": "Wikimedia-Begriffsklärungsseite",
+          "en": "Wikimedia disambiguation page",
+          "es": "página de desambiguación de Wikimedia",
+          "fa": "یک صفحهٔ ابهام‌زدایی در ویکی‌مدیا",
+          "fr": "page d'homonymie de Wikimedia",
+          "hi": "बहुविकल्पी पृष्ठ",
+          "it": "pagina di disambiguazione di un progetto Wikimedia",
+          "ja": "ウィキメディアの曖昧さ回避ページ",
+          "ko": "위키미디어 동음이의어 문서",
+          "nl": "Wikimedia-doorverwijspagina",
+          "pl": "strona ujednoznaczniająca w projekcie Wikimedia",
+          "pt": "página de desambiguação da Wikimedia",
+          "ru": "страница значений в проекте Викимедиа",
+          "tr": "Wikimedia anlam ayrımı sayfası",
+          "zh": "维基媒体消歧义页"
+        },
+        "exact": true,
+        "labels": {
+          "ar": "Semites",
+          "de": "Semites",
+          "en": "Semites",
+          "es": "Semita",
+          "fa": "Semites",
+          "fr": "Semites",
+          "hi": "Semites",
+          "it": "Semites",
+          "ja": "Semites",
+          "ko": "Semites",
+          "nl": "Semites",
+          "pl": "Semites",
+          "pt": "Semites",
+          "ru": "Semites",
+          "tr": "Semites",
+          "zh": "Semites"
+        }
+      },
+      "Q10971339": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "en": "Semiotica",
+          "it": "Semiotica",
+          "pt": "Semiotica"
+        }
+      },
+      "Q112895910": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "it": "Semitica Hiberno-Latina",
+          "pt": "Semitica Hiberno-Latina"
+        }
+      },
+      "Q112895947": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "it": "Semitica Hiberno-Latina III: Symon Symeonis on the Sultan’s slaves in Old Cairo",
+          "pt": "Semitica Hiberno-Latina III: Symon Symeonis on the Sultan’s slaves in Old Cairo"
+        }
+      },
+      "Q113899112": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Semitendinosus Graft as Meniscal Transplant"
+        }
+      },
+      "Q1163035": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "semitendinosus muscle",
+          "fr": "semitendinosus muscle"
+        }
+      },
+      "Q118742157": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "pl": "Semicixius denticulus"
+        }
+      },
+      "Q11948151": {
+        "descriptions": {
+          "ar": "",
+          "de": "",
+          "en": "",
+          "es": "",
+          "fa": "",
+          "fr": "",
+          "hi": "",
+          "it": "",
+          "ja": "",
+          "ko": "",
+          "nl": "",
+          "pl": "",
+          "pt": "",
+          "ru": "",
+          "tr": "",
+          "zh": ""
+        },
+        "exact": false,
+        "labels": {
+          "ar": "Mesopotamian Semites",
+          "de": "Mesopotamian Semites",
+          "en": "Mesopotamian Semites",
+          "es": "Mesopotamian Semites",
+          "fa": "Mesopotamian Semites",
+          "fr": "Mesopotamian Semites",
+          "hi": "Mesopotamian Semites",
+          "it": "Mesopotamian Semites",
+          "ja": "Mesopotamian Semites",
+          "ko": "Mesopotamian Semites",
+          "nl": "Mesopotamian Semites",
+          "pl": "Mesopotamian Semites",
+          "pt": "Mesopotamian Semites",
+          "ru": "Mesopotamian Semites",
+          "tr": "Mesopotamian Semites",
+          "zh": "Mesopotamian Semites"
+        }
+      },
+      "Q121065185": {
+        "descriptions": {
+          "ar": "كتاب صدر في عام 1990",
+          "de": "book published in 1990",
+          "en": "book published in 1990",
+          "es": "book published in 1990",
+          "fa": "book published in 1990",
+          "fr": "book published in 1990",
+          "hi": "book published in 1990",
+          "it": "book published in 1990",
+          "ja": "book published in 1990",
+          "ko": "book published in 1990",
+          "nl": "book published in 1990",
+          "pl": "book published in 1990",
+          "pt": "book published in 1990",
+          "ru": "book published in 1990",
+          "tr": "book published in 1990",
+          "zh": "book published in 1990"
+        },
+        "exact": false,
+        "labels": {
+          "ar": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+          "de": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+          "en": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+          "es": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+          "fa": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+          "fr": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+          "hi": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+          "it": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+          "ja": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+          "ko": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+          "nl": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+          "pl": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+          "pt": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+          "ru": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+          "tr": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions",
+          "zh": "Semites, Iranians, Greeks, and Romans: Studies in their Interactions"
+        }
+      },
+      "Q12219994": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fr": "Semitextulariidae"
+        }
+      },
+      "Q12219995": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fr": "Semitextulariinae"
+        }
+      },
+      "Q142110689": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "es": "Semita",
+          "it": "Semita",
+          "pl": "Semita",
+          "pt": "Semita"
+        }
+      },
+      "Q152416": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fa": "samizdat"
+        }
+      },
+      "Q155890": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ja": "heavy water",
+          "zh": "heavy water"
+        }
+      },
+      "Q159543": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Coccinella septempunctata"
+        }
+      },
+      "Q162996": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "pt": "Northwest Semitic"
+        }
+      },
+      "Q165082": {
+        "descriptions": {
+          "ar": "مركب كيميائي",
+          "de": "chemische Verbindung",
+          "en": "chemical compound",
+          "es": "compuesto químico",
+          "fa": "chemical compound",
+          "fr": "composé chimique",
+          "hi": "chemical compound",
+          "it": "composto chimico",
+          "ja": "chemical compound",
+          "ko": "chemical compound",
+          "nl": "chemische verbinding",
+          "pl": "związek chemiczny",
+          "pt": "composto químico",
+          "ru": "химическое соединение",
+          "tr": "kimyasal bileşik",
+          "zh": "化合物"
+        },
+        "exact": false,
+        "labels": {
+          "ar": "semiheavy water",
+          "de": "semiheavy water",
+          "en": "semiheavy water",
+          "es": "semiheavy water",
+          "fa": "semiheavy water",
+          "fr": "semiheavy water",
+          "hi": "semiheavy water",
+          "it": "semiheavy water",
+          "ja": "semiheavy water",
+          "ko": "semiheavy water",
+          "nl": "semiheavy water",
+          "pl": "semiheavy water",
+          "pt": "semiheavy water",
+          "ru": "semiheavy water",
+          "tr": "semiheavy water",
+          "zh": "semiheavy water"
+        }
+      },
+      "Q172365": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "zh": "San people"
+        }
+      },
+      "Q18101837": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "pl": "Semicixius"
+        }
+      },
+      "Q19361455": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "en": "Semitist",
+          "it": "Semitist",
+          "ru": "Semitist"
+        }
+      },
+      "Q19793980": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "en": "Semitic letter",
+          "zh": "Semitic letter"
+        }
+      },
+      "Q2142577": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "en": "Semitic studies",
+          "it": "Semitic studies",
+          "ru": "Semitic studies",
+          "zh": "Semitic studies"
+        }
+      },
+      "Q2195289": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "es": "Semitaspongia nigrachorda",
+          "it": "Semitaspongia nigrachorda",
+          "pl": "Semitaspongia nigrachorda",
+          "pt": "Semitaspongia nigrachorda"
+        }
+      },
+      "Q2260961": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "zh": "Semitic Neopaganism"
+        }
+      },
+      "Q23012512": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fr": "Semitextularia"
+        }
+      },
+      "Q2378958": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "es": "Semitaspongia pulvinata",
+          "it": "Semitaspongia pulvinata",
+          "pl": "Semitaspongia pulvinata",
+          "pt": "Semitaspongia pulvinata"
+        }
+      },
+      "Q23808759": {
+        "descriptions": {
+          "ar": "Western Asian people who resided in the ancient Near East until the end of antiquity",
+          "de": "Volk",
+          "en": "Western Asian people who resided in the ancient Near East until the end of antiquity",
+          "es": "Western Asian people who resided in the ancient Near East until the end of antiquity",
+          "fa": "Western Asian people who resided in the ancient Near East until the end of antiquity",
+          "fr": "peuples du Proche-Orient ancien de langue sémitique",
+          "hi": "Western Asian people who resided in the ancient Near East until the end of antiquity",
+          "it": "Western Asian people who resided in the ancient Near East until the end of antiquity",
+          "ja": "Western Asian people who resided in the ancient Near East until the end of antiquity",
+          "ko": "Western Asian people who resided in the ancient Near East until the end of antiquity",
+          "nl": "Western Asian people who resided in the ancient Near East until the end of antiquity",
+          "pl": "Western Asian people who resided in the ancient Near East until the end of antiquity",
+          "pt": "Western Asian people who resided in the ancient Near East until the end of antiquity",
+          "ru": "Western Asian people who resided in the ancient Near East until the end of antiquity",
+          "tr": "Western Asian people who resided in the ancient Near East until the end of antiquity",
+          "zh": "Western Asian people who resided in the ancient Near East until the end of antiquity"
+        },
+        "exact": false,
+        "labels": {
+          "ar": "Ancient Semitic-speaking peoples",
+          "de": "Ancient Semitic-speaking peoples",
+          "en": "Ancient Semitic-speaking peoples",
+          "es": "Ancient Semitic-speaking peoples",
+          "fa": "Ancient Semitic-speaking peoples",
+          "fr": "Ancient Semitic-speaking peoples",
+          "hi": "Ancient Semitic-speaking peoples",
+          "it": "Ancient Semitic-speaking peoples",
+          "ja": "Ancient Semitic-speaking peoples",
+          "ko": "Ancient Semitic-speaking peoples",
+          "nl": "Ancient Semitic-speaking peoples",
+          "pl": "Ancient Semitic-speaking peoples",
+          "pt": "Ancient Semitic-speaking peoples",
+          "ru": "Ancient Semitic-speaking peoples",
+          "tr": "Ancient Semitic-speaking peoples",
+          "zh": "Ancient Semitic-speaking peoples"
+        }
+      },
+      "Q2401522": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "es": "Semitaspongia bactriana",
+          "it": "Semitaspongia bactriana",
+          "pl": "Semitaspongia bactriana",
+          "pt": "Semitaspongia bactriana"
+        }
+      },
+      "Q2489087": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "es": "Semitaspongia incompta",
+          "pt": "Semitaspongia incompta"
+        }
+      },
+      "Q25268": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Afroasiatic"
+        }
+      },
+      "Q266273": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "zh": "Semitic root"
+        }
+      },
+      "Q2677392": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "es": "Semitaspongia glebosa",
+          "it": "Semitaspongia glebosa",
+          "pl": "Semitaspongia glebosa",
+          "pt": "Semitaspongia glebosa"
+        }
+      },
+      "Q26847146": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "en": "Semitic people"
+        }
+      },
+      "Q297816": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fa": "Sammy Davis Jr."
+        }
+      },
+      "Q3049467": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "pl": "Semići"
+        }
+      },
+      "Q3213974": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "tr": "Semitic"
+        }
+      },
+      "Q34049": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "en": "Semitic",
+          "es": "Semitic",
+          "fr": "Semitic",
+          "it": "Semitic",
+          "pt": "Semitic",
+          "ru": "Semitic",
+          "tr": "Semitic",
+          "zh": "Semitic"
+        }
+      },
+      "Q3433228": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "it": "Central Semitic",
+          "pt": "Central Semitic"
+        }
+      },
+      "Q3478447": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fr": "Semitecolo"
+        }
+      },
+      "Q3487840": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "es": "Semitan"
+        }
+      },
+      "Q3955085": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "it": "Semitismi"
+        }
+      },
+      "Q4116814": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "pt": "Semitaspongia incompacta"
+        }
+      },
+      "Q4118261": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "es": "Semitaspongia",
+          "it": "Semitaspongia",
+          "pl": "Semitaspongia",
+          "pt": "Semitaspongia"
+        }
+      },
+      "Q41766340": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fa": "Trabelsi"
+        }
+      },
+      "Q4415550": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ru": "Semit"
+        }
+      },
+      "Q446021": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "ko": "Ancient Semitic religion",
+          "ru": "Ancient Semitic religion",
+          "tr": "Ancient Semitic religion",
+          "zh": "Ancient Semitic religion"
+        }
+      },
+      "Q47280": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "zh": "Abrahamic religion"
+        }
+      },
+      "Q48199": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fa": "Sámi people"
+        }
+      },
+      "Q54094": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fa": "Sami Khedira"
+        }
+      },
+      "Q55229888": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "tendon of semitendinosus"
+        }
+      },
+      "Q59429592": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "it": "Semitica",
+          "pt": "Semitica"
+        }
+      },
+      "Q60401541": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "pt": "Semitico-Oceanic Linguistic Affinities"
+        }
+      },
+      "Q628179": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "es": "trail"
+        }
+      },
+      "Q62928": {
+        "descriptions": {
+          "ar": "شعوب وثقافات ولغات في الشرق الأوسط",
+          "de": "(historische) Völker, die eine semitische Sprache sprachen oder sprechen",
+          "en": "obsolete term for an ethnic group in the Middle East",
+          "es": "grupo étnico",
+          "fa": "obsolete term for an ethnic group in the Middle East",
+          "fr": "locuteurs des langues sémitiques",
+          "hi": "obsolete term for an ethnic group in the Middle East",
+          "it": "popoli che parlano, o hanno parlato, lingue collegate al ceppo linguistico semitico",
+          "ja": "西アジアや北アフリカの言語集団の総称",
+          "ko": "obsolete term for an ethnic group in the Middle East",
+          "nl": "de groep van Semitisch sprekende volkeren",
+          "pl": "obsolete term for an ethnic group in the Middle East",
+          "pt": "conceito histórico obsoleto para o conjunto de povos descendentes de Sem, filho de Noé",
+          "ru": "этническая общность",
+          "tr": "Doğu Akdeniz'de yaşayan halk veya bu halktan olan kimse",
+          "zh": "族群"
+        },
+        "exact": true,
+        "labels": {
+          "ar": "Semitic people",
+          "de": "Semitic people",
+          "en": "Semitic people",
+          "es": "Semitic people",
+          "fa": "Semitic people",
+          "fr": "Semitic people",
+          "hi": "Semitic people",
+          "it": "Semitic people",
+          "ja": "Semitic people",
+          "ko": "Semitic people",
+          "nl": "Semitic people",
+          "pl": "Semitic people",
+          "pt": "Semitic people",
+          "ru": "Semitic people",
+          "tr": "Semitic people",
+          "zh": "Semitic people"
+        }
+      },
+      "Q632323": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "fa": "Summit Entertainment"
+        }
+      },
+      "Q65063590": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "it": "Comparative Semitics"
+        }
+      },
+      "Q66514351": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "semitendinosus part of inferior gluteal artery"
+        }
+      },
+      "Q66514365": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "semitendinosus part of right inferior gluteal artery"
+        }
+      },
+      "Q66514366": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "semitendinosus part of left inferior gluteal artery"
+        }
+      },
+      "Q7325": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "es": "Jewish people"
+        }
+      },
+      "Q7449677": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "zh": "Semitic Action"
+        }
+      },
+      "Q82080608": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "de": "Semitendinosus tendon graft versus a modified Weaver-Dunn procedure for acromioclavicular joint reconstruction in chronic cases: a prospective comparative study"
+        }
+      },
+      "Q91776627": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "en": "Semitica et Classica",
+          "it": "Semitica et Classica",
+          "pt": "Semitica et Classica"
+        }
+      },
+      "Q9335192": {
+        "descriptions": {},
+        "exact": false,
+        "labels": {
+          "pl": "Fiat 727"
+        }
+      }
+    },
+    "languages_done": [
+      "en",
+      "pt",
+      "es",
+      "fr",
+      "de",
+      "ru",
+      "ar",
+      "zh",
+      "ja",
+      "ko",
+      "it",
+      "fa",
+      "tr",
+      "nl",
+      "pl",
+      "hi"
+    ],
+    "local": {
+      "errors": [],
+      "records": [],
+      "status": "provider_not_configured"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Mexico.svg",
+        "pageid": 2638888,
+        "size": 2918,
+        "wordcount": 91,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Mexico British English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Mexico Welsh Arfbais Mecsico German Wappen von Mexiko French Emblème du Mexique Icelandic",
+        "timestamp": "2026-11-16T06:27:38Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Seychelles.svg",
+        "pageid": 19418383,
+        "size": 2156,
+        "wordcount": 159,
+        "snippet": "3.0 Creative Commons Attribution-Share Alike 3.0 truetrue English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Seychelles Vietnamese Quốc huy của Cộng hòa Seychelles. Hindi सेशेल्स",
+        "timestamp": "2026-11-16T19:00:06Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Royal coat of arms of the United Kingdom (St. Edward's Crown).svg",
+        "pageid": 21101265,
+        "size": 8908,
+        "wordcount": 340,
+        "snippet": "rose, shamrock and thistle engrafted on the same stem English Royal <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the United Kingdom Russian Королевский герб Соединённого Королевства",
+        "timestamp": "2026-11-16T19:20:00Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Siam (greater).svg",
+        "pageid": 6046685,
+        "size": 3190,
+        "wordcount": 20,
+        "snippet": "(Reusing this file) This image shows a <span class=\"searchmatch\">flag</span>, a <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span>, a seal or some other official insignia. The use <span class=\"searchmatch\">of</span> such symbols is restricted in many countries",
+        "timestamp": "2026-07-02T09:31:00Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Royal Coat of Arms of the Kingdom of Scotland.svg",
+        "pageid": 10952193,
+        "size": 5772,
+        "wordcount": 27,
+        "snippet": "English Royal <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Kingdom <span class=\"searchmatch\">of</span> Scotland Hindi स्कॉटलैंड के राज्य का शाही ध्वज applies to part: Scotland determination method or standard:",
+        "timestamp": "2026-11-16T10:59:38Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Lesser coat of arms of the Russian Empire.svg",
+        "pageid": 11482393,
+        "size": 10836,
+        "wordcount": 307,
+        "snippet": "<span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> the Kingdom <span class=\"searchmatch\">of</span> Kazan Deutsch: Wappen des Königreichs Kasan 370 168 45 53 470 568 Русский: Герб царства Астраханского English: <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span>",
+        "timestamp": "2026-11-16T11:12:15Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Trinidad and Tobago (1962-2025).svg",
+        "pageid": 18484190,
+        "size": 2212,
+        "wordcount": 28,
+        "snippet": "Description<span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Trinidad and Tobago (1962-2025).svg English: <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Republic <span class=\"searchmatch\">of</span> Trinidad and Tobago The palm tree at the top <span class=\"searchmatch\">of</span> the <span class=\"searchmatch\">coat</span>",
+        "timestamp": "2025-12-17T09:28:37Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Lesser Coat of Arms of Ukraine.svg",
+        "pageid": 1843080,
+        "size": 1167,
+        "wordcount": 29,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Ukraine Ukrainian Герб України Russian Герб Украины Turkish Ukrayna arması German Ukrainischen Staatswappen Finnish Ukrainan vaakuna",
+        "timestamp": "2026-10-24T21:42:55Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Stained Glass Coat of Arms dated 1674, Sforza Castle, Milan.jpg",
+        "pageid": 175645062,
+        "size": 2101,
+        "wordcount": 87,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: English A 1674 stained glass <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> in Sforza Castle, Milan",
+        "timestamp": "2026-11-21T13:08:53Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Blair castle - coat of arms.jpg",
+        "pageid": 9789643,
+        "size": 1352,
+        "wordcount": 137,
+        "snippet": "== Summary == I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution",
+        "timestamp": "2025-12-20T16:33:01Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Kentucky state coat of arms (illustrated, 1876).jpg",
+        "pageid": 31905257,
+        "size": 6242,
+        "wordcount": 174,
+        "snippet": "English Commonwealth <span class=\"searchmatch\">of</span> Kentucky <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span>, also known as the Kentucky Colonel <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> is one <span class=\"searchmatch\">of</span> 38 states that have a &quot;<span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span>&quot; is created for",
+        "timestamp": "2026-07-14T16:53:02Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of the British Antarctic Territory.svg",
+        "pageid": 1979604,
+        "size": 1841,
+        "wordcount": 164,
+        "snippet": "2.5 Creative Commons Attribution-Share Alike 2.5 truetrue English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> the British Antarctic Territory.svg Hindi ब्रिटिश अंटार्कटिक क्षेत्र",
+        "timestamp": "2026-11-16T06:06:45Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Imperial Coat of Arms of the Empire of Austria.svg",
+        "pageid": 22838831,
+        "size": 4460,
+        "wordcount": 222,
+        "snippet": "1608 Order <span class=\"searchmatch\">of</span> the Golden Fleece 599 985 107 99 1305 1608 Austrian Imperial Order <span class=\"searchmatch\">of</span> Leopold English Imperial <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Empire <span class=\"searchmatch\">of</span> Austria-Hungary",
+        "timestamp": "2026-11-29T18:03:00Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Saint-Malo - armes de Bretagne.jpg",
+        "pageid": 8794776,
+        "size": 1232,
+        "wordcount": 137,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution 3.0 Unported",
+        "timestamp": "2026-04-26T15:36:52Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Paul Henri Delatte.svg",
+        "pageid": 53539642,
+        "size": 1547,
+        "wordcount": 166,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-07-11T17:40:33Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Nova Scotia.svg",
+        "pageid": 8667810,
+        "size": 1767,
+        "wordcount": 182,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following licenses: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-07-05T14:15:49Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Guatemala.svg",
+        "pageid": 975110,
+        "size": 903,
+        "wordcount": 24,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Guatemala Turkish Guatemala Arması Hindi ग्वाटेमाला का ध्वज start time: 29 September 2022 determination method or standard: SHA-1",
+        "timestamp": "2026-11-14T20:21:04Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of Arms of Trump International Golf Club.svg",
+        "pageid": 65853186,
+        "size": 3319,
+        "wordcount": 236,
+        "snippet": "truetrue You may select the license <span class=\"searchmatch\">of</span> your choice. Guest (January 17, 2012). &quot;Donald Trump awarded Scottish <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> after four year battle&quot;. Deadline",
+        "timestamp": "2025-10-20T16:30:59Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of the Polish-Lithuanian Commonwealth.svg",
+        "pageid": 8507656,
+        "size": 999,
+        "wordcount": 180,
+        "snippet": "Attribution-Share Alike 3.0 truetrue You may select the license <span class=\"searchmatch\">of</span> your choice. English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> the Polish-Lithuanian Commonwealth Hindi पोलिश-लिथुआनियाई",
+        "timestamp": "2026-11-16T09:02:54Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Grand Royal Coat of Arms of France & Navarre.svg",
+        "pageid": 8072931,
+        "size": 9039,
+        "wordcount": 193,
+        "snippet": "d&#039;or&#039; 411 858 378 514 1190 1542 Chain <span class=\"searchmatch\">of</span> the Order <span class=\"searchmatch\">of</span> Saint Michael 324 799 547 709 1190 1542 Collar <span class=\"searchmatch\">of</span> the Order <span class=\"searchmatch\">of</span> the Holy Spirit 3 329 406 1043 1190",
+        "timestamp": "2026-09-16T01:33:53Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Grand Coat of Arms of Grand Duchy of Poznań.svg",
+        "pageid": 9394032,
+        "size": 2321,
+        "wordcount": 157,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following licenses: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-09-15T21:15:25Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of Arms of Georgian Orthodox Church.svg",
+        "pageid": 10822840,
+        "size": 2231,
+        "wordcount": 54,
+        "snippet": "Grapevine cross.svg 136 307 23 55 512 517 Grapevine cross.svg English object <span class=\"searchmatch\">of</span> statement has role: photographer URL: https://commons.wikimedia.org/wiki/User:Rastrelli_F",
+        "timestamp": "2026-03-28T20:52:54Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Nauru (2020).svg",
+        "pageid": 195050950,
+        "size": 1998,
+        "wordcount": 62,
+        "snippet": "vectorization I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Republic <span class=\"searchmatch\">of</span> Nauru, as specified in Naoero",
+        "timestamp": "2026-11-11T01:47:26Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Royal Coat of Arms of Greece.svg",
+        "pageid": 9732894,
+        "size": 8704,
+        "wordcount": 175,
+        "snippet": "Schleswig-Holstein-Sonderburg-Glücksburg 167 996 716 218 1050 1235 The motto <span class=\"searchmatch\">of</span> the <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> and <span class=\"searchmatch\">of</span> the dynasty, depicted on a golden ribbon below the pedestal reads:",
+        "timestamp": "2026-10-20T14:56:25Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:PFA Coat of Arms.jpg",
+        "pageid": 134326941,
+        "size": 1247,
+        "wordcount": 379,
+        "snippet": "your use. https://creativecommons.org/licenses/by/4.0CC BY 4.0 Creative Commons Attribution 4.0 truetrue English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Argentina used by PFA",
+        "timestamp": "2024-07-20T17:28:03Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Yeniseysk.svg",
+        "pageid": 47697281,
+        "size": 1706,
+        "wordcount": 19,
+        "snippet": "English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> <span class=\"searchmatch\">of</span> Yeniseysk Russian Герб Енисейска Hindi येनिसेस्क का ध्वज determination method or standard: SHA-1",
+        "timestamp": "2026-11-17T02:55:07Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Dresden Germany Door-with-Coat-of-Arms-01.jpg",
+        "pageid": 34873455,
+        "size": 1135,
+        "wordcount": 177,
+        "snippet": "I, the copyright holder <span class=\"searchmatch\">of</span> this work, hereby publish it under the following license: This file is licensed under the Creative Commons Attribution-Share",
+        "timestamp": "2026-04-12T17:07:10Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Gagauzia.svg",
+        "pageid": 4140976,
+        "size": 1421,
+        "wordcount": 15,
+        "snippet": "LAW <span class=\"searchmatch\">OF</span> GAGAUZIA Title I – Legal status <span class=\"searchmatch\">of</span> Gagauzia within the Republic <span class=\"searchmatch\">of</span> Moldova Article 14 (3) The <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span> represents an image <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">heraldic</span> shield",
+        "timestamp": "2025-10-23T13:07:10Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Coat of arms of Hong Kong (1959–1997).svg",
+        "pageid": 4816350,
+        "size": 1391,
+        "wordcount": 36,
+        "snippet": "0/PDMCreative Commons Public Domain Mark 1.0falsefalse English <span class=\"searchmatch\">Coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Arms</span> <span class=\"searchmatch\">of</span> Hong Kong (1959–1997) Hindi हांगकांग का ध्वज (१९५९ से १९९७) determination",
+        "timestamp": "2026-11-16T07:37:23Z"
+      }
+    },
+    {
+      "kind": "commons_candidate",
+      "status": "unverified",
+      "record": {
+        "ns": 6,
+        "title": "File:Royal Coat of Arms of Hawaii.svg",
+        "pageid": 18442383,
+        "size": 2128,
+        "wordcount": 32,
+        "snippet": "(Reusing this file) This image shows a <span class=\"searchmatch\">flag</span>, a <span class=\"searchmatch\">coat</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">arms</span>, a seal or some other official insignia. The use <span class=\"searchmatch\">of</span> such symbols is restricted in many countries",
+        "timestamp": "2026-08-12T07:19:56Z"
+      }
+    }
+  ],
+  "name": "Semites"
+}
