@@ -14,7 +14,7 @@ jobs:
       - name: Copy approved LAB snapshot
         run: |
           git clone --no-checkout https://github.com/YANCK666/ATLAS-LAB.git "$RUNNER_TEMP/atlas-lab"
-          git -C "$RUNNER_TEMP/atlas-lab" checkout 5090d14014eb8614d43248c4a02fcf73fd070c02
+          git -C "$RUNNER_TEMP/atlas-lab" checkout 0cb0563e8d5b270866b1a2ba6585181a020e1407
           mkdir -p atlas
           rsync -a --delete --exclude='.git' --exclude='.github' "$RUNNER_TEMP/atlas-lab/" atlas/
           test -z "$(rsync -ani --delete --exclude='.git' --exclude='.github' "$RUNNER_TEMP/atlas-lab/" atlas/)"
