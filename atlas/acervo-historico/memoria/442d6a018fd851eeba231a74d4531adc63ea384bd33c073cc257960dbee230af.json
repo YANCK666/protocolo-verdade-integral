@@ -1,0 +1,50 @@
+{
+  "discovery": {
+    "claims": {},
+    "commons": [],
+    "commons_queries_done": [],
+    "equivalences": [],
+    "expanded_done": [],
+    "external_references": [
+      {
+        "source": "Flags of the World",
+        "url": "https://www.crwflags.com/fotw/flags/",
+        "query": "Mozambique (Portugal)",
+        "status": "manual_review"
+      }
+    ],
+    "hits": {},
+    "languages_done": [
+      "en",
+      "pt",
+      "es",
+      "fr",
+      "de",
+      "ru",
+      "ar",
+      "zh",
+      "ja",
+      "ko",
+      "it",
+      "fa"
+    ],
+    "local": {
+      "errors": [],
+      "records": [],
+      "status": "provider_not_configured"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_reference",
+      "status": "unverified",
+      "record": {
+        "source": "Flags of the World",
+        "url": "https://www.crwflags.com/fotw/flags/",
+        "query": "Mozambique (Portugal)",
+        "status": "manual_review"
+      }
+    }
+  ],
+  "name": "Mozambique (Portugal)"
+}
