@@ -25,7 +25,7 @@ select{max-width:72%;font-size:14px}#pattern{width:100%;background:#eac485;color
 <aside><small>POSE • MANEQUIM ARTICULADO</small>
 <label>Vestir manequim<input id="wear" type="checkbox" checked></label><p id="modelInfo">Carregando corpo…</p>
 <fieldset id="posebox" disabled>
-<label>Posição<select id="poses"><option>Inicial</option><option>Braços abertos</option><option>Flexão dos braços</option><option>Passada parcial</option><option>Personalizada</option></select></label>
+<label>Posição<select id="poses"><option>Inicial</option><option>Braços abertos</option><option>Flexão dos braços</option><option>Flexão de pernas</option><option>Personalizada</option></select></label>
 <label>Lado<select id="side"><option>Ambos</option><option>Esquerdo</option><option>Direito</option></select></label>
 <label>Mostrar articulações<input type="checkbox" id="showRig"></label>
 <label>Zoom<input type="range" id="zoom" min="60" max="165" step="5" value="100"><output id="magnify">100%</output></label>
@@ -214,7 +214,7 @@ function articulated(w,h){
   if(nz>=-.000001)return
   const nx=Y*P-Z*V,ny=Z*U-X*P
   const light=.48+.52*Math.max(0,(nx*.43+ny*.48-nz*.74)/Math.sqrt(nx*nx+ny*ny+nz*nz))
-  const inset=a[3]+b[3]+d[3]<1.45&&dressed
+  const inset=(a[3]+b[3]+d[3]<1.45||a[4]<.227&&Math.abs(a[2])<16)&&dressed
   const lo=Math.max(0,Math.floor(Math.min(a[0],b[0],d[0]))),hi=Math.min(w,Math.ceil(Math.max(a[0],b[0],d[0]))),last=Math.min(h,Math.ceil(Math.max(a[1],b[1],d[1])))
   for(let j=Math.max(0,Math.floor(Math.min(a[1],b[1],d[1])));j<last;j++)for(let i=lo;i<hi;i++){
    let x=i+.5-a[0],y=j+.5-a[1],v=(x*V-y*U)/nz,u=(y*X-x*Y)/nz
@@ -394,12 +394,23 @@ function drape(scale,frame){
  const layer=frame?null:document.createElement('canvas')
  if(layer){layer.width=w;layer.height=h}
  const ctx=layer?.getContext('2d'),im=frame?.im??ctx.createImageData(w,h),pixels=im.data,depth=frame?.depth??new Float32Array(w*h).fill(-Infinity)
- const points=cloth.p.map(A=>{
+ const points=cloth.p.map((A,i)=>{
   if(!frame)return [(A.x*C+A.z*S)*res+w/2,(A.y+6)*res,A.z*C-A.x*S]
   const {model,t,project}=frame
   let [px,py,pz]=model.spine,y=A.y+t*.16
   const blend=Math.max(0,Math.min(1,(py+8-y)/18)),a=rad*$('twist').value*blend
-  let x=A.x-px,z=A.z-pz
+  // Blend free grid edges into a rounded shoulder cap above the underarm.
+  const j=Math.floor(i/N),side=i%N,front=side<=N/2
+  const u=front?side/(N/2):2-side/(N/2)
+  let smooth=Math.max(0,1-j/9);smooth=smooth*smooth*(3-2*smooth)
+  let span=Math.min(W,Number($('chest').value)*.56)
+  const lateral=(u-.5)*span
+  let raise=($('side').selectedIndex===0||$('side').selectedIndex===(lateral>0?1:2))?Number($('lift').value):0
+  let cap=t*.158+Math.abs(lateral)*.23-raise*.028*Math.abs(lateral)/16
+  y=y*(1-smooth)+(cap+j*H/L)*smooth
+  const ax=A.x*(1-smooth)+lateral*smooth
+  const az=A.z*(1-smooth)+(front?1:-1)*Math.sqrt(Math.max(0,1-(lateral/(span*.46))**2))*10*Math.sin(Math.min(1,j/5)**.7*Math.PI/2)*smooth
+  let x=ax-px,z=az-pz
   return project([px+x*Math.cos(a)+z*Math.sin(a),y,pz+z*Math.cos(a)-x*Math.sin(a)])
  })
  function triangle(A,B,D,u,v,du,dv,tex){
