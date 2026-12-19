@@ -7,15 +7,25 @@ input[type=number]{width:78px;padding:6px;color:inherit;background:#101112;borde
 section{position:sticky;top:8px;align-self:start}canvas{height:clamp(360px,64vh,800px)}
 #film{width:100%}#film:disabled{opacity:.45}#proof,#fit{color:#f3cb82}summary{cursor:pointer}
 @media(max-width:800px){section{position:static}canvas{height:350px}}
-</style>
+select{max-width:72%;font-size:14px}#pattern{width:100%;background:#eac485;color:#18140f}button:disabled{opacity:.45}#status{color:#eac485}</style>
 <header><div><small>OFICINA DE MODELAGEM</small><h1>Fardas Luciferianas</h1></div><b>ESTUDO 01 / AURORA</b></header>
 <main>
 <section>
-<nav><div><button id="solid" aria-pressed="true">Peça 3D</button><button id="flat" aria-pressed="false">Painéis 2D</button> <button id="bodyview" aria-pressed="false">Manequim 3D</button></div><button id="turn">Girar 90° ↻</button></nav>
+<nav><div><button id="solid" aria-pressed="true">Arte 360°</button><button id="flat" aria-pressed="false">Molde 2D</button> <button id="bodyview" aria-pressed="false">Manequim 3D</button></div><button id="turn">Girar 90° ↻</button></nav>
 <canvas id="view" aria-label="Prévia da regata Aurora"></canvas>
 <div class="row"><span id="tip">Arraste para girar a peça</span><output id="angle">0°</output></div>
 </section>
-<aside><small>01 / PEÇA</small><h2>Regata Aurora</h2>
+<aside><small>CAIMENTO • MANEQUIM 3D</small>
+<label>Material<select id="fabric"><option>Algodão • meia-malha</option><option>Algodão • sarja</option><option>Poliéster • cetim</option><option>Poliéster • malha</option><option>Couro • encorpado</option><option>Couro • macio</option><option>Personalizado</option></select></label>
+<p id="status" aria-live="off"></p>
+<details><summary>Propriedades da amostra</summary>
+<label>Gramatura (g/m²)<input type="number" id="mass" min="40" max="1400" value="175"></label>
+<label>Espessura (mm)<input type="number" id="thick" min=".05" max="4" step=".01" value=".35"></label>
+<label>Rigidez à flexão<input type="number" id="bend" min=".01" max="1" step=".01" value=".45"></label>
+<label>Rigidez longitudinal<input type="number" id="warp" min=".05" max="1" step=".001" value=".83"></label>
+<label>Rigidez transversal<input type="number" id="weft" min=".05" max="1" step=".01" value=".59"></label>
+<label>Rigidez ao cisalhamento<input type="number" id="bias" min=".05" max="1" step=".01" value=".75"></label>
+<p>Rigidez relativa até 1. Valores ilustrativos. A malha aproxima o contato com o tronco. Não simula atrito, colisões entre dobras ou braços nem o acabamento das costuras.</p></details><hr><small>01 / PEÇA</small><h2>Regata Aurora</h2>
 <label>Grade de estudo<select id="size"><option>P</option><option selected>M</option><option>G</option><option>GG</option></select></label>
 <label>Cor do tecido<input type="color" id="color" value="#541826"></label>
 <label>Ajustar ao corpo<input id="autoFit" type="checkbox"></label>
@@ -25,7 +35,7 @@ section{position:sticky;top:8px;align-self:start}canvas{height:clamp(360px,64vh,
 <label>Perfil<select id="profile"><option>Base M</option><option>Triângulo</option><option>Triângulo invertido</option><option>Personalizado</option></select></label>
 <label>Vestir manequim<input id="wear" type="checkbox" checked></label>
 <div id="measures"></div><p id="fit"></p>
-<p>Perfis adultos ilustrativos. A folga é a diferença entre o contorno da peça e o do corpo. Modo ajustado usa o maior contorno informado mais a folga e 40% da altura para o comprimento. Regata reta de estudo, sem previsão de caimento.</p><hr>
+<p>Perfis adultos ilustrativos. A folga é a diferença entre o contorno da peça e o do corpo. Modo ajustado usa o maior contorno informado mais a folga e 40% da altura para o comprimento. Regata reta de estudo, sem ajuste de encolhimento.</p><hr>
 <small>03 / CAMADAS</small>
 <label>Estampa solar<input type="checkbox" id="sun" checked></label>
 <label>Faixas contínuas<input type="checkbox" id="bands" checked></label>
@@ -37,8 +47,13 @@ section{position:sticky;top:8px;align-self:start}canvas{height:clamp(360px,64vh,
 <label>Resolução (PPI)<select id="ppi"><option>150</option><option selected>300</option><option>600</option></select></label>
 <p id="proof"></p><button id="film">Baixar positivo do sol ↓</button>
 <p>SVG preto em escala 1:1, uma cor. Imprima a 100% sem ajustar à página. Confira o diâmetro com régua e valide os detalhes com a estamparia. Base branca e marcas de registro não incluídas.</p>
+<hr><small>MOLDE 2D • MILÍMETROS</small>
+<label>Margem geral<input type="number" id="allow" min="5" max="15" value="10"></label>
+<label>Barra<input type="number" id="hem" min="10" max="40" value="20"></label>
+<button id="pattern">Baixar molde piloto 1:1 ↓</button>
+<p>Dourado no visor e preto no arquivo indicam corte. Tracejado indica o contorno acabado. O molde inclui duas partes e marcas laterais. A margem é uniforme, exceto na barra. Confirme gola, cavas, fio, elasticidade e encolhimento na peça piloto. Para couro, verifique orientação da pele e use marcação sem perfuração.</p>
 <hr><button id="save">Baixar painéis em SVG ↓</button>
-<p>Medidas ilustrativas da peça. O SVG é um estudo visual sem margens de costura, piques ou sangria. Não use para corte.</p><hr><small>05 / GUIA DE ESTAMPARIA</small>
+<p>O SVG de arte é um estudo visual sem margens de costura, piques ou sangria. Não use para corte.</p><hr><small>05 / GUIA DE ESTAMPARIA</small>
 <p>Comece pela etiqueta de composição e pela cor do lote. Malha e tecido plano descrevem a estrutura. Algodão e poliéster descrevem as fibras.</p>
 <details open><summary>Serigrafia plana e rotativa</summary>
 <p>Na plana, um rodo empurra a tinta pela tela. Para cores chapadas, planeje uma matriz por cor e avalie a base branca. Na rotativa, cilindros perfurados imprimem padrões repetidos em rolos de tecido.</p>
@@ -49,7 +64,7 @@ section{position:sticky;top:8px;align-self:start}canvas{height:clamp(360px,64vh,
 <details><summary>Como conferir a escala</summary><p>Use medidas físicas 1:1 e mantenha as curvas vetoriais. Para bitmap, pixels = mm × PPI ÷ 25,4. PPI descreve a imagem, DPI a saída do equipamento e LPI a frequência da retícula. Para testar, imprima um sol de 10 cm sem ajuste e meça os dois eixos. Verifique pontas, vãos, cobertura e alinhamento na prova física.</p></details>
 <p><a style="color:#eac485" href="https://cottonworks.com/learning-hub/printing/cotton-printing-types-and-techniques/">CottonWorks</a> · <a style="color:#eac485" href="https://epson.com/dtg-dtf-printers-for-makers">Epson</a> · <a style="color:#eac485" href="https://fremplast.com.br/new-site/pre-impressao-para-a-serigrafia/">Fremplast</a></p>
 </aside>
-</main><footer>FARDAS LUCIFERIANAS &nbsp; / &nbsp; 0.3 <span>Geometria simplificada • Sem simulação de caimento</span></footer>
+</main><footer>FARDAS LUCIFERIANAS &nbsp; / &nbsp; 0.4 <span>Simulação experimental • Perfis sem calibração física</span></footer>
 <script>
 const $=id=>document.getElementById(id),c=$('view'),g=c.getContext('2d'),gold='#f3cb82'
 let rot=0,flat=false,images=[],rev=0,W,H,drag=null
@@ -112,7 +127,7 @@ function human(w,h){
  surface([[0,.1,.1],[.008,4.3,5],[.024,6.8,8],[.052,7.5,9.6],[.08,7,9,0,.4],[.11,5,6.5,0,2],[.125,2,3,0,4]])
  if($('wear').checked){
   g.save();g.translate(0,t*.16)
-  garment(0,H,1,true);g.restore()
+  drape(scale);g.restore()
  }else{
   for(const [f,ab] of [[.258,B],[.36,M],[.465,Q]]){
    let radius=Math.hypot(ab[0]*C,ab[1]*S)
@@ -131,6 +146,211 @@ function panel(i){
  if($('seams').checked)art+='<path fill="none" stroke="#fcf2d6" stroke-width="3" stroke-dasharray="8 6" d="M2 225V700M498 225V700M75 9L155 1M345 1L425 9"/>'
  return '<path fill="'+$('color').value+'" d="'+outline+'"/><g fill="'+gold+'">'+art+'</g>'
 }
+// Comparative material settings. Numerical stiffness factors are not laboratory moduli.
+const fabrics=[
+ [175,.35,.45,.83,.59,.75],[310,.8,.66,.91,.68,.87],
+ [95,.13,.21,.92,.81,.55],[190,.36,.24,.68,.43,.62],
+ [800,1.1,.94,.985,.96,.96],[480,.65,.73,.94,.89,.86]
+]
+const props=['mass','thick','bend','warp','weft','bias']
+function preset(){let f=fabrics[$('fabric').selectedIndex];if(f)props.forEach((key,i)=>$(key).value=f[i])}
+function material(){return props.map(k=>+$(k).value)}
+let cloth=null,cacheKey='',textures=[],clock=0
+const N=48,L=34
+function mesh(t,b,m,q){
+ const [mass,thick,bend,warp,weft,bias]=material()
+ const B=axes(b),M=axes(m,.74),Q=axes(q,.73)
+ const sections=[[.16,.84*B[0],8],[.18,B[0]*1.14,9],[.217,...B],[.258,...B],[.30,(B[0]+M[0])/2,(B[1]+M[1])/2],[.36,...M],[.405,(M[0]+Q[0])/2,(M[1]+Q[1])/2],[.465,...Q],[.49,...Q],[.53,.9*Q[0],.8*Q[1]],[.62,.945*Q[0],.69*Q[1]],[1,.8*Q[0],6]]
+ const p=[],edges=[],curves=[],dx=2*W/N,dy=H/L
+ const at=(i,j)=>p[j*N+(i+N)%N]
+ // Sample the ellipse by arc length to avoid concentrating the texture at the sides.
+ const [a,d]=axes(W*2),arc=[0]
+ for(let i=1;i<=960;i++){
+  const u=(i-.5)*Math.PI/480
+  arc.push(arc[i-1]+Math.hypot(a*Math.sin(u),d*Math.cos(u))*Math.PI/480)
+ }
+ for(let j=0;j<=L;j++)for(let i=0;i<N;i++){
+  let angle=arc.findIndex(v=>v>=i*dx)*Math.PI/480
+  let amp=Math.min(1,j/8),f=.28*(1-bend)*Math.sin(9*angle+.35*j)
+  let x=-Math.cos(angle)*(a+f),z=Math.sin(angle)*(d+f)
+  let u=(i%(N/2))/(N/2),v=j/L
+  if(i>N/2)u=1-u
+  let seam=(i===0||i===N/2)
+  let side=Math.min(u,1-u)
+  // Exclude the open areas above the neckline and armhole from the force network.
+  let neck=(i<N/2?116:42)/700*Math.sqrt(Math.max(0,1-((u-.5)/.19)**2))
+  let live=(v+.018>=neck && (side>=.148||v+.02>=.321*Math.sqrt(Math.max(0,1-side/.15))))||seam&&v>=.30
+  if(!j&&side>.14&&side<.33)live=true
+  x=x*amp+(1-amp)*(u-.5)*W
+  z*=Math.min(1,j/4)
+  const fixed=j===0&&live
+  p.push({x,y:j*dy,z,X:x,Y:j*dy,Z:z,fixed,live})
+ }
+ const effective=k=>1/(1+(1-k)*mass/(k*260))
+ for(let j=0;j<=L;j++)for(let i=0;i<N;i++){
+  const A=at(i,j)
+  function link(B,len,k){if(A.live&&B.live)edges.push([A,B,len,effective(k)])}
+  link(at(i+1,j),dx,weft)
+  if(j<L){
+   link(at(i,j+1),dy,warp)
+   for(let sign of [-1,1])link(at(i+sign,j+1),Math.hypot(dx,dy),bias)
+  }
+  if(A.live&&!A.fixed)for(let c of [[at(i-1,j),at(i+1,j)],...(j&&j<L?[[at(i,j-1),at(i,j+1)]]:[])]){
+   if(c[0].live&&c[1].live)curves.push([A,...c])
+  }
+ }
+ function collide(A){
+  let level=.16+A.y/t,k=1
+  while(k<sections.length-1&&sections[k][0]<level)k++
+  let left=sections[k-1],right=sections[k],f=Math.max(0,Math.min(1,(level-left[0])/(right[0]-left[0])))
+  let a=left[1]*(1-f)+right[1]*f+.28+thick/10,d=left[2]*(1-f)+right[2]*f+.28+thick/10
+  const norm=Math.hypot(A.x/a,A.z/d)
+  if(norm<1&&norm>.0001){A.x/=norm;A.z/=norm}
+ }
+ const kB=Math.min(.45,.39*bend*bend*Math.sqrt(400/mass))
+ function step(){
+  for(let A of p)if(!A.fixed&&A.live){
+   let {x,y,z}=A
+   A.x+=.945*(x-A.X);A.y+=.945*(y-A.Y)+981/57600;A.z+=.945*(z-A.Z)
+   A.X=x;A.Y=y;A.Z=z
+  }
+  for(let n=0;n<6;n++){
+   for(let [A,B,len,k] of edges){
+    let x=B.x-A.x,y=B.y-A.y,z=B.z-A.z
+    let mult=k*(1-len/(Math.sqrt(x*x+y*y+z*z)||1))*(A.fixed||B.fixed?1:.5)
+    if(!A.fixed){A.x+=x*mult;A.y+=y*mult;A.z+=z*mult}
+    if(!B.fixed){B.x-=x*mult;B.y-=y*mult;B.z-=z*mult}
+   }
+   for(let [A,B,D] of curves){
+    let x=kB*(B.x+D.x-2*A.x),y=kB*(B.y+D.y-2*A.y),z=kB*(B.z+D.z-2*A.z)
+    A.x+=x;A.y+=y;A.z+=z
+    if(!B.fixed){B.x-=x*.5;B.y-=y*.5;B.z-=z*.5}
+    if(!D.fixed){D.x-=x*.5;D.y-=y*.5;D.z-=z*.5}
+   }
+   for(let A of p)if(A.live&&!A.fixed)collide(A)
+  }
+ }
+ return {p,at,step,steps:0}
+}
+function texture(image){
+ const cv=document.createElement('canvas');cv.width=600;cv.height=840
+ let cx=cv.getContext('2d');cx.drawImage(image,0,0,600,840)
+ return cx.getImageData(0,0,600,840).data
+}
+function drape(scale){
+ if(!cloth||!textures.length)return
+ const r=rot*Math.PI/180,C=Math.cos(r),S=Math.sin(r),res=Math.min(10,scale)
+ let w=Math.ceil((Math.max(W,70)+20)*res),h=Math.ceil((H+26)*res)
+ const layer=document.createElement('canvas');layer.width=w;layer.height=h
+ const ctx=layer.getContext('2d'),im=ctx.createImageData(w,h),pixels=im.data,depth=new Float32Array(w*h).fill(-Infinity)
+ const points=cloth.p.map(A=>[(A.x*C+A.z*S)*res+w/2,(A.y+6)*res,A.z*C-A.x*S])
+ function triangle(A,B,D,u,v,du,dv,tex){
+  const x=B[0]-A[0],y=B[1]-A[1],z=B[2]-A[2],X=D[0]-A[0],Y=D[1]-A[1],Z=D[2]-A[2]
+  const det=x*Y-y*X
+  if(det<.00001)return
+  const nx=(y*Z-z*Y)*res,ny=(z*X-x*Z)*res
+  const shade=.58+.52*Math.max(0,(det*.82-nx*.41-ny*.4)/Math.hypot(nx,ny,det))
+  const low=Math.max(0,Math.floor(Math.min(A[0],B[0],D[0]))),high=Math.min(w,Math.ceil(Math.max(A[0],B[0],D[0])))
+  const end=Math.min(h,Math.ceil(Math.max(A[1],B[1],D[1])))
+  for(let j=Math.max(0,Math.floor(Math.min(A[1],B[1],D[1])));j<end;j++)for(let i=low;i<high;i++){
+   let dx=i+.5-A[0],dy=j+.5-A[1],s=(dx*Y-dy*X)/det,t=(dy*x-dx*y)/det
+   if(s<0||t<0||s+t>1.00001)continue
+   let l=j*w+i,d=A[2]+z*s+Z*t
+   if(d<depth[l])continue
+   let src=4*(Math.min(839,Math.max(0,Math.floor(v+t*dv)))*600+Math.min(599,Math.max(0,Math.floor(u+s*du))))
+   if(tex[src+3]<100)continue
+   depth[l]=d;l*=4
+   pixels[l]=tex[src]*shade;pixels[l+1]=tex[src+1]*shade;pixels[l+2]=tex[src+2]*shade;pixels[l+3]=255
+  }
+ }
+ for(let j=0;j<L;j++)for(let i=0;i<N;i++){
+  let l=j*N+i,k=j*N+(i+1)%N,du=1200/N,dv=840/L,u=i%(N/2)*du,v=j*dv,tex=textures[+(i>=N/2)]
+  triangle(points[l],points[k],points[l+N],u,v,du,dv,tex)
+  triangle(points[k+N],points[l+N],points[k],u+du,v+dv,-du,-dv,tex)
+ }
+ ctx.putImageData(im,0,0);g.drawImage(layer,-w/(2*res),-6,w/res,h/res)
+}
+function simulate(){
+ const input=keys.map(k=>+$(k).value),key=[W,H,...input,...material()].join('/')
+ if(!valid()||props.some(k=>!$(k).value||!$(k).validity.valid)){
+  cloth=null;cacheKey='';clock++;$('status').textContent='Verifique os valores do perfil.';return
+ }
+ if(cacheKey===key)return
+ cacheKey=key;cloth=mesh(...input);let session=++clock
+ function frame(){
+  if(session!==clock)return
+  for(let n=0;n<4;n++)cloth.step()
+  cloth.steps+=4
+  $('status').textContent=cloth.steps>=100?'Simulação concluída • 100 passos':'Calculando caimento… '+cloth.steps+'%'
+  if(bodyMode&&$('wear').checked)draw()
+  if(cloth.steps<100)requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
+}
+// Offset a clockwise sampled outline in physical mm. The hem has its own allowance.
+function draft(back){
+ const points=[],w=W*10,h=H*10,neck=back?42:116
+ function add(x,y){points.push([x*w/500,y*h/700])}
+ add(0,700);add(0,225)
+ for(let j=1;j<=60;j++){let u=j/60,t=1-u;add(160*t*u+75*u*u,225*t*t+370*t*u+8*u*u)}
+ add(155,0)
+ for(let j=1;j<=100;j++){let u=j/100,t=1-u;add(155*t**3+495*t*t*u+1005*t*u*u+345*u**3,3*neck*1.33*t*u)}
+ add(425,8)
+ for(let j=1;j<=60;j++){let u=j/60,t=1-u;add(425*t*t+840*t*u+500*u*u,8*t*t+370*t*u+225*u*u)}
+ add(500,700)
+ const a=+$('allow').value,b=+$('hem').value
+ const normal=([x,y],[u,v])=>[(v-y)/Math.hypot(v-y,u-x),(x-u)/Math.hypot(v-y,u-x)]
+ const outer=points.map(([x,y],j)=>{
+  if(!j)return [-a,h+b]
+  if(j===points.length-1)return [w+a,h+b]
+  let [dx,dy]=normal(points[j-1],points[j]),[nx,ny]=normal(points[j],points[j+1])
+  let factor=a/(1+dx*nx+dy*ny)
+  return [x+(dx+nx)*factor,y+(dy+ny)*factor]
+ })
+ return {points,outer}
+}
+function technical(){
+ const w=W*10,h=H*10,a=+$('allow').value,b=+$('hem').value,sw=2*w+140,sh=h+170
+ const poly=arr=>arr.map(p=>p.map(n=>n.toFixed(3)).join(',')).join(' ')
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+sw+'mm" height="'+sh+'mm" viewBox="0 0 '+sw+' '+sh+'"><g font-family="sans-serif" font-size="8" text-anchor="middle" fill="#111">'
+ for(let i=0;i<2;i++){
+  const {points,outer}=draft(i),mid=w/2
+  svg+='<g transform="translate('+(40+i*(w+60))+' 50)"><polygon points="'+poly(outer)+'" fill="none" stroke="#151515" stroke-width=".45"/><polygon points="'+poly(points)+'" fill="none" stroke="#98422f" stroke-width=".4" stroke-dasharray="5 2"/>'
+  svg+='<text x="'+mid+'" y="-27">'+(i?'COSTAS':'FRENTE')+' • 1× • '+w.toFixed(1)+' × '+h.toFixed(1)+' mm acabado</text>'
+  svg+='<path stroke="#111" fill="none" stroke-width=".35" d="M'+mid+' '+h*.32+'v'+h*.36+'m-4 -8l4 8 4 -8"/><text x="'+mid+'" y="'+h*.72+'">Fio longitudinal</text>'
+  svg+='<text x="'+mid+'" y="'+h*.78+'">Lateral acabada '+(h*475/700).toFixed(1)+' mm</text>'
+  svg+='<text x="'+mid+'" y="'+h*.83+'">Corte '+(w+2*a).toFixed(1)+' mm na barra</text>'
+  for(let x of [0,w])svg+='<path stroke="black" stroke-width=".5" d="M'+x+' '+h*.55+'h'+(x?5:-5)+'"/>'
+  svg+='</g>'
+ }
+ return svg+'<path stroke="#111" stroke-width=".4" d="M40 '+(h+125)+'h100m-100 -4v8m100 -8v8"/><text x="90" y="'+(h+140)+'">100 mm</text><text x="'+sw*.57+'" y="'+(h+122)+'">1:1 • Contínua = corte • Tracejada = acabado • Margem '+a+' mm • Barra '+b+' mm</text><text x="'+sw*.57+'" y="'+(h+140)+'">Regata piloto • Imprimir a 100% • Validar acabamentos e encolhimento antes de cortar</text></g></svg>'
+}
+function techValid(){return ['allow','hem'].every(k=>$(k).value&&$(k).validity.valid)}
+$('pattern').onclick=()=>{
+ let link=document.createElement('a');link.download='Aurora-molde-piloto.svg'
+ link.href=URL.createObjectURL(new Blob([technical()],{type:'image/svg+xml'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+function drawDraft(w,h){
+ if(!techValid())return
+ const s=Math.min(w/(W*2+18),h/(H+22))
+ for(let i=0;i<2;i++){
+  let x=w/2+(i-.5)*(W+7)*s
+  const {outer,points}=draft(i)
+  g.save();g.translate(x-W*s/2,(h-H*s)/2);g.scale(s/10,s/10)
+  g.drawImage(images[i],0,0,W*10,H*10)
+  g.lineWidth=14/s
+  for(let path of [outer,points]){
+   g.strokeStyle=path===outer?gold:'#fff'
+   g.setLineDash(path===outer?[]:[6,4]);g.beginPath()
+   for(let [a,b] of path)g.lineTo(a,b)
+   g.closePath();g.stroke()
+  }
+  g.restore()
+  g.fillStyle=gold;g.font=Math.min(24,w/29)+'px monospace';g.textAlign='center'
+  g.fillText((i?'Costas':'Frente')+' • '+W+' × '+H+' cm',x,(h-H*s)/2-3*s)
+  g.fillText('Corte '+(W*10+2*$('allow').value).toFixed(1)+' mm',x,(h+H*s)/2+8*s)
+ }
+}
 function refresh(){
  ;[W,H]=[[46,66],[50,70],[54,74],[58,78]][$('size').selectedIndex]
  const custom=$('autoFit').checked
@@ -148,6 +368,7 @@ function refresh(){
  const ok=diam()>0&&$('diam').validity.valid
  const overlap=$('sun').checked&&(diam()>W*.94||diam()>H*.46)
  $('save').disabled=blocked||overlap||(!ok&&$('sun').checked)
+ $('pattern').disabled=blocked||!techValid()
  $('film').disabled=!ok||!$('sun').checked
  $('proof').textContent=ok?'Área de '+diam()+' × '+diam()+' cm • '+Math.round(diam()*$('ppi').value/2.54)+' px por lado se rasterizar. O SVG mantém a escala física.':'Use de 5 a 26 cm em passos de 0,1.'
  if(overlap)$('proof').textContent+=' • Reduza o sol para caber no painel.'
@@ -158,7 +379,7 @@ function refresh(){
  Promise.all([0,1].map(i=>{
  let a=new Image();a.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 500 700">'+panel(i)+'</svg>')
  return a.decode().then(()=>a)
- })).then(a=>{if(id===rev){images=a;draw()}})
+ })).then(a=>{if(id===rev){images=a;textures=a.map(texture);simulate();draw()}})
 }
 function draw(){
  if(!images.length)return
@@ -166,15 +387,7 @@ function draw(){
  g.clearRect(0,0,w,h)
  $('angle').textContent=flat?'FRENTE / COSTAS':Math.round((rot%360+360)%360)+'°'
  if(bodyMode){human(w,h);return}
- if(flat){
- let s=Math.min(w/(2*W+10),h/(H+12))
- for(let i=0;i<2;i++){
- let x=w/2+(i-.5)*(W+4)*s
- g.drawImage(images[i],x-W*s/2,(h-H*s)/2,W*s,H*s)
- g.fillStyle=gold;g.font='24px monospace';g.textAlign='center';g.fillText(i?'COSTAS':'FRENTE',x,(h+H*s)/2+38)
- }
- return
- }
+ if(flat){drawDraft(w,h);return}
  // Orthographic projection of two half-ellipses. Back-facing strips show the lining.
  garment(w,h,Math.min(w/(W*1.2),h/(H*1.1)),false)
 }
@@ -198,7 +411,7 @@ function garment(w,h,s,worn){
  ;['#0009','#fff1','#0000','#0002','#000a'].forEach((v,i)=>shade.addColorStop(i/4,v))
  g.fillStyle=shade;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over'
 }
-function mode(v){bodyMode=v===2;flat=v===true;$('bodyview').setAttribute('aria-pressed',bodyMode);$('solid').setAttribute('aria-pressed',!v);$('flat').setAttribute('aria-pressed',flat);$('turn').hidden=flat;$('tip').textContent=bodyMode?'Arraste para girar o manequim':v?'Compare as faixas nas laterais':'Arraste para girar a peça';draw()}
+function mode(v){bodyMode=v===2;flat=v===true;$('bodyview').setAttribute('aria-pressed',bodyMode);$('solid').setAttribute('aria-pressed',!v);$('flat').setAttribute('aria-pressed',flat);$('turn').hidden=flat;$('tip').textContent=bodyMode?'Arraste para girar o manequim':v?'Dourado = corte • Tracejado = acabado':'Arraste para girar a peça';draw()}
 $('solid').onclick=()=>mode(false);$('flat').onclick=()=>mode(true)
 $('turn').onclick=()=>{rot+=90;draw()}
 c.onpointerdown=e=>{if(!flat){drag=e.clientX;c.setPointerCapture(e.pointerId)}}
@@ -206,6 +419,10 @@ c.onpointermove=e=>{if(drag!==null){rot+=(e.clientX-drag)*.6;drag=e.clientX;draw
 c.onlostpointercapture=c.onpointercancel=()=>drag=null
 $('bodyview').onclick=()=>mode(2)
 document.querySelector('aside').oninput=e=>{
+ if(e.target.id==='fabric')preset()
+ if(props.includes(e.target.id))$('fabric').selectedIndex=6
+ if(['fabric',...props].includes(e.target.id)){$('wear').checked=true;mode(2)}
+ if(['allow','hem'].includes(e.target.id))mode(true)
  if(e.target.id==='profile'&&profiles[e.target.selectedIndex])keys.forEach((k,j)=>$(k).value=profiles[e.target.selectedIndex][j])
  if(keys.includes(e.target.id))$('profile').selectedIndex=3
  if(['wear','profile',...keys].includes(e.target.id))mode(2)
