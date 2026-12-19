@@ -3,38 +3,84 @@
 <title>Fardas Luciferianas • Oficina de modelagem</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101112;color:#efeae0;font:15px system-ui;--gold:#eac485;--line:#393838}header,main,footer{max-width:1400px;margin:auto;padding:24px 4%}header,nav,.row,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid var(--line)}small,b,output{font:12px monospace;letter-spacing:1.5px;color:var(--gold)}h1,h2{font:normal clamp(28px,4vw,52px) Georgia;margin:5px 0}h2{font-size:29px}main{display:grid;grid-template-columns:1fr 315px;gap:24px}section,aside{border:1px solid var(--line);border-radius:14px;background:#191a1c}section{background:radial-gradient(ellipse,#3e3b39,#191a1c 75%);display:flex;flex-direction:column;justify-content:space-between;min-width:0}aside,nav,.row{padding:20px}button,select{font:inherit;color:inherit;background:#222326;border:1px solid #595755;border-radius:7px;padding:9px 14px;cursor:pointer}button:hover,select:hover{border-color:var(--gold)}button[aria-pressed=true],#save{color:#18140f;background:var(--gold)}canvas{display:block;width:100%;height:clamp(375px,55vh,740px);touch-action:none;cursor:grab}label{display:flex;align-items:center;justify-content:space-between;margin:14px 0}hr{border:0;border-top:1px solid var(--line);margin:21px 0}input{accent-color:var(--gold);width:19px;height:19px}input[type=range],#save{width:100%;margin:0}input[type=color]{width:44px;height:30px;background:none;border:0}p,footer,.row{font-size:13px;line-height:1.55;color:#c7c1b7}footer{padding-top:0}#flat{margin-left:4px}@media(max-width:800px){main{grid-template-columns:1fr;padding:12px}nav,.row{padding:12px}header{padding:16px}button{font-size:13px;padding:9px}canvas{height:400px}}
+input[type=number]{width:78px;padding:6px;color:inherit;background:#101112;border:1px solid #555;border-radius:6px;font-size:16px}
+section{position:sticky;top:8px;align-self:start}canvas{height:clamp(360px,64vh,800px)}
+#film{width:100%}#film:disabled{opacity:.45}#proof,#fit{color:#f3cb82}summary{cursor:pointer}
+@media(max-width:800px){section{position:static}canvas{height:350px}}
 </style>
 <header><div><small>OFICINA DE MODELAGEM</small><h1>Fardas Luciferianas</h1></div><b>ESTUDO 01 / AURORA</b></header>
 <main>
 <section>
-<nav><div><button id="solid" aria-pressed="true">Peça 3D</button><button id="flat" aria-pressed="false">Painéis 2D</button></div><button id="turn">Girar 90° ↻</button></nav>
+<nav><div><button id="solid" aria-pressed="true">Peça 3D</button><button id="flat" aria-pressed="false">Painéis 2D</button> <button id="bodyview" aria-pressed="false">Corpo 2D</button></div><button id="turn">Girar 90° ↻</button></nav>
 <canvas id="view" aria-label="Prévia da regata Aurora"></canvas>
 <div class="row"><span id="tip">Arraste para girar a peça</span><output id="angle">0°</output></div>
 </section>
 <aside><small>01 / PEÇA</small><h2>Regata Aurora</h2>
 <label>Grade de estudo<select id="size"><option>P</option><option selected>M</option><option>G</option><option>GG</option></select></label>
 <label>Cor do tecido<input type="color" id="color" value="#541826"></label>
-<p id="dims"></p><hr>
-<small>02 / CAMADAS</small>
+<p id="dims"></p>
+<small>02 / CORPO • CM</small>
+<label>Perfil<select id="profile"><option>Base M</option><option>Triângulo</option><option>Triângulo invertido</option><option>Personalizado</option></select></label>
+<div id="measures"></div><p id="fit"></p>
+<p>Perfis adultos ilustrativos. A folga é a diferença entre o contorno da peça e o do corpo. A silhueta é esquemática.</p><hr>
+<small>03 / CAMADAS</small>
 <label>Estampa solar<input type="checkbox" id="sun" checked></label>
 <label>Faixas contínuas<input type="checkbox" id="bands" checked></label>
 <label>Linhas de união<input type="checkbox" id="seams" checked></label>
 <label>Altura das faixas <output id="pos"></output></label>
-<input type="range" aria-label="Altura das faixas" id="height" min="50" max="82" value="67">
+<input type="range" aria-label="Altura das faixas" id="height" min="67" max="82" value="72">
+<hr><small>04 / SERIGRAFIA • SOL</small>
+<label>Diâmetro (cm)<input type="number" id="diam" min="5" max="26" value="24" step=".1"></label>
+<label>Resolução (PPI)<select id="ppi"><option>150</option><option selected>300</option><option>600</option></select></label>
+<p id="proof"></p><button id="film">Baixar positivo do sol ↓</button>
+<p>SVG preto em escala 1:1, uma cor. Imprima a 100% sem ajustar à página. Confira o diâmetro com régua e valide os detalhes com a estamparia. Base branca e marcas de registro não incluídas.</p>
 <hr><button id="save">Baixar painéis em SVG ↓</button>
 <p>Medidas ilustrativas da peça. O SVG é um estudo visual sem margens de costura, piques ou sangria. Não use para corte.</p></aside>
-</main><footer>FARDAS LUCIFERIANAS &nbsp; / &nbsp; 0.1 <span>Geometria simplificada • Sem simulação de caimento</span></footer>
+</main><footer>FARDAS LUCIFERIANAS &nbsp; / &nbsp; 0.2 <span>Geometria simplificada • Sem simulação de caimento</span></footer>
 <script>
 const $=id=>document.getElementById(id),c=$('view'),g=c.getContext('2d'),gold='#f3cb82'
 let rot=0,flat=false,images=[],rev=0,W,H,drag=null
+function solar(){let art=""
+ for(let j=0;j<32;j++)art+='<path transform="rotate('+j*11.25+' 250 276)" d="M246 220L250 '+(j%4===0?158:j%2?201:184)+'L254 220Z"/>'
+ art+='<circle cx="250" cy="276" r="48" fill="none" stroke="'+gold+'" stroke-width="3"/><path d="M250 235L259 267 285 276 259 285 250 317 241 285 215 276 241 267Z"/>'
+ return art
+ }
+
+let bodyMode=false
+const profiles=[[175,94,80,96],[168,88,76,106],[182,106,84,94]]
+const keys=['stature','chest','waist','hips']
+$('measures').innerHTML=keys.map((k,j)=>'<label>'+['Altura','Tórax / busto','Cintura','Quadril'][j]+'<input type="number" step="0.1" id="'+k+'" value="'+profiles[0][j]+'" min="'+(j?45:140)+'" max="'+(j?165:215)+'"></label>').join('')
+function diam(){return Number($('diam').value)}
+function valid(){return keys.every(k=>$(k).value&&$(k).validity.valid)}
+function human(w,h){
+ if(!valid())return
+ let [t,b,m,q]=keys.map(k=>Number($(k).value))
+ let s=Math.min(h/(t+14),w/(Math.max(b,q,m)*.4+80))
+ g.save();g.translate(w/2,(h-t*s)/2);g.scale(s,s)
+ let B=b*.18,M=m*.18,Q=q*.18
+ g.fillStyle='#bfa38b';g.strokeStyle='#bfa38b';g.lineCap='round'
+ g.beginPath();g.ellipse(0,t*.061,7.6,t*.061,0,0,Math.PI*2);g.fill()
+ for(let d of [-1,1]){
+ g.save();g.scale(d,1)
+ g.beginPath();g.moveTo(-.1,t*.10);g.lineTo(5,t*.10);g.lineTo(5,t*.14)
+ g.lineTo(B+2,t*.17);g.lineTo(B,t*.26);g.quadraticCurveTo(B,t*.29,M,t*.36)
+ g.bezierCurveTo(M,t*.41,Q,t*.42,Q,t*.49);g.lineTo(Q*.70,t*.72)
+ g.lineTo(Q*.69,t*.96);g.lineTo(Q*.83,t);g.lineTo(Q*.32,t);g.lineTo(Q*.26,t*.73);g.lineTo(.9,t*.54);g.lineTo(-.1,t*.54);g.fill()
+ g.beginPath();g.lineWidth=8;g.moveTo(B+1,t*.19);g.lineTo(Math.max(B,M)+7,t*.35);g.lineTo(Math.max(Q,M,B)+10,t*.54);g.stroke()
+ g.restore()
+ }
+ g.lineWidth=.55;g.font=(23/s)+'px monospace';g.fillStyle=gold
+ for(let [v,f] of [[b,.26],[m,.36],[q,.49]]){
+ g.strokeStyle='#5c2923';g.beginPath();g.moveTo(-v*.18,t*f);g.lineTo(v*.18,t*f);g.stroke()
+ g.fillText(v+' cm',Math.max(Q,B,M)+15,t*f)
+ }
+ g.restore()
+}
 function panel(i){
  const neck=i?42:116
  const outline='M0 700V225Q80 185 75 8L155 0C165 '+neck*1.33+' 335 '+neck*1.33+' 345 0L425 8Q420 185 500 225V700Z'
  let art=''
- if(!i&&$('sun').checked){
- for(let j=0;j<32;j++)art+='<path transform="rotate('+j*11.25+' 250 276)" d="M246 220L250 '+(j%4===0?158:j%2?201:184)+'L254 220Z"/>'
- art+='<circle cx="250" cy="276" r="48" fill="none" stroke="'+gold+'" stroke-width="3"/><path d="M250 235L259 267 285 276 259 285 250 317 241 285 215 276 241 267Z"/>'
- }
+ if(!i&&$('sun').checked)art+='<g transform="translate(250 280) scale('+(diam()*500/W/236)+' '+(diam()*700/H/236)+') translate(-250 -276)">'+solar()+'</g>'
  let y=7*Number($('height').value)
  if($('bands').checked)for(let [dy,w] of [[0,3],[13,16],[31,3]])art+='<path fill="none" stroke="'+gold+'" stroke-width="'+w+'" transform="translate(0 '+(y+dy)+')" d="M0 0L125 -32 250 34 375 -32 500 0"/>'
  if($('seams').checked)art+='<path fill="none" stroke="#fcf2d6" stroke-width="3" stroke-dasharray="8 6" d="M2 225V700M498 225V700M75 9L155 1M345 1L425 9"/>'
@@ -42,6 +88,13 @@ function panel(i){
 }
 function refresh(){
  ;[W,H]=[[46,66],[50,70],[54,74],[58,78]][$('size').selectedIndex]
+ const delta=Math.round((W*2-Number($('chest').value))*10)/10
+ $('fit').textContent=valid()?'Contorno da peça '+2*W+' cm • Folga no tórax '+(delta>0?'+':'')+delta+' cm'+(delta<=0?' • Verifique a elasticidade.':''):'Revise as medidas do corpo.'
+ const ok=diam()>0&&$('diam').validity.valid
+ $('save').disabled=!ok&&$('sun').checked
+ $('film').disabled=!ok||!$('sun').checked
+ $('proof').textContent=ok?'Área de '+diam()+' × '+diam()+' cm • '+Math.round(diam()*$('ppi').value/2.54)+' px por lado se rasterizar. O SVG mantém a escala física.':'Use de 5 a 26 cm em passos de 0,1.'
+ if(!ok&&$('sun').checked){g.clearRect(0,0,c.width,c.height);return}
  $('dims').textContent='Largura plana de '+W+' cm • Comprimento de '+H+' cm'
  $('pos').textContent=$('height').value+'%'
  let id=++rev
@@ -54,7 +107,8 @@ function draw(){
  if(!images.length)return
  const w=c.width,h=c.height,r=rot*Math.PI/180
  g.clearRect(0,0,w,h)
- $('angle').textContent=flat?'FRENTE / COSTAS':Math.round((rot%360+360)%360)+'°'
+ $('angle').textContent=bodyMode?$('stature').value+' cm':flat?'FRENTE / COSTAS':Math.round((rot%360+360)%360)+'°'
+ if(bodyMode){human(w,h);return}
  if(flat){
  let s=Math.min(w/(2*W+10),h/(H+12))
  for(let i=0;i<2;i++){
@@ -83,13 +137,23 @@ function draw(){
  ;['#0009','#fff1','#0000','#0002','#000a'].forEach((v,i)=>shade.addColorStop(i/4,v))
  g.fillStyle=shade;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over'
 }
-function mode(v){flat=v;$('solid').setAttribute('aria-pressed',!v);$('flat').setAttribute('aria-pressed',v);$('turn').hidden=v;$('tip').textContent=v?'Compare as faixas nas laterais':'Arraste para girar a peça';draw()}
+function mode(v){bodyMode=v===2;flat=v===true;$('bodyview').setAttribute('aria-pressed',bodyMode);$('solid').setAttribute('aria-pressed',!v);$('flat').setAttribute('aria-pressed',flat);$('turn').hidden=!!v;$('tip').textContent=bodyMode?'Contornos do corpo em cm':v?'Compare as faixas nas laterais':'Arraste para girar a peça';draw()}
 $('solid').onclick=()=>mode(false);$('flat').onclick=()=>mode(true)
 $('turn').onclick=()=>{rot+=90;draw()}
-c.onpointerdown=e=>{if(!flat){drag=e.clientX;c.setPointerCapture(e.pointerId)}}
+c.onpointerdown=e=>{if(!bodyMode&&!flat){drag=e.clientX;c.setPointerCapture(e.pointerId)}}
 c.onpointermove=e=>{if(drag!==null){rot+=(e.clientX-drag)*.6;drag=e.clientX;draw()}}
 c.onlostpointercapture=c.onpointercancel=()=>drag=null
-document.querySelector('aside').oninput=refresh
+$('bodyview').onclick=()=>mode(2)
+document.querySelector('aside').oninput=e=>{
+ if(e.target.id==='profile'&&profiles[e.target.selectedIndex])keys.forEach((k,j)=>$(k).value=profiles[e.target.selectedIndex][j])
+ if(keys.includes(e.target.id))$('profile').selectedIndex=3
+ refresh()
+}
+$('film').onclick=()=>{
+ const d=diam()*10
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+d+'mm" height="'+d+'mm" viewBox="132 158 236 236"><g fill="#000000">'+solar().replaceAll(gold,'#000000')+'</g></svg>'
+ let link=document.createElement('a');link.download='Aurora-sol-'+d+'mm.svg';link.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
 $('save').onclick=()=>{
  let svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+(W*2+4)+'cm" height="'+H+'cm" viewBox="0 0 '+(W*2+4)+' '+H+'"><title>Aurora • estudo sem margens • frente e costas</title>'+[0,1].map(i=>'<g transform="translate('+i*(W+4)+' 0) scale('+W/500+' '+H/700+')">'+panel(i)+'</g>').join('')+'</svg>'
  let link=document.createElement('a');link.download='Aurora-'+$('size').value+'-estudo.svg';link.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
