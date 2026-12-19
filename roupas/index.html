@@ -11,18 +11,21 @@ section{position:sticky;top:8px;align-self:start}canvas{height:clamp(360px,64vh,
 <header><div><small>OFICINA DE MODELAGEM</small><h1>Fardas Luciferianas</h1></div><b>ESTUDO 01 / AURORA</b></header>
 <main>
 <section>
-<nav><div><button id="solid" aria-pressed="true">Peça 3D</button><button id="flat" aria-pressed="false">Painéis 2D</button> <button id="bodyview" aria-pressed="false">Corpo 2D</button></div><button id="turn">Girar 90° ↻</button></nav>
+<nav><div><button id="solid" aria-pressed="true">Peça 3D</button><button id="flat" aria-pressed="false">Painéis 2D</button> <button id="bodyview" aria-pressed="false">Manequim 3D</button></div><button id="turn">Girar 90° ↻</button></nav>
 <canvas id="view" aria-label="Prévia da regata Aurora"></canvas>
 <div class="row"><span id="tip">Arraste para girar a peça</span><output id="angle">0°</output></div>
 </section>
 <aside><small>01 / PEÇA</small><h2>Regata Aurora</h2>
 <label>Grade de estudo<select id="size"><option>P</option><option selected>M</option><option>G</option><option>GG</option></select></label>
 <label>Cor do tecido<input type="color" id="color" value="#541826"></label>
+<label>Ajustar ao corpo<input id="autoFit" type="checkbox"></label>
+<label>Folga desejada (cm)<input id="ease" type="number" min="0" max="30" value="6" step=".2"></label>
 <p id="dims"></p>
 <small>02 / CORPO • CM</small>
 <label>Perfil<select id="profile"><option>Base M</option><option>Triângulo</option><option>Triângulo invertido</option><option>Personalizado</option></select></label>
+<label>Vestir manequim<input id="wear" type="checkbox" checked></label>
 <div id="measures"></div><p id="fit"></p>
-<p>Perfis adultos ilustrativos. A folga é a diferença entre o contorno da peça e o do corpo. A silhueta é esquemática.</p><hr>
+<p>Perfis adultos ilustrativos. A folga é a diferença entre o contorno da peça e o do corpo. Modo ajustado usa o maior contorno informado mais a folga e 40% da altura para o comprimento. Regata reta de estudo, sem previsão de caimento.</p><hr>
 <small>03 / CAMADAS</small>
 <label>Estampa solar<input type="checkbox" id="sun" checked></label>
 <label>Faixas contínuas<input type="checkbox" id="bands" checked></label>
@@ -35,8 +38,18 @@ section{position:sticky;top:8px;align-self:start}canvas{height:clamp(360px,64vh,
 <p id="proof"></p><button id="film">Baixar positivo do sol ↓</button>
 <p>SVG preto em escala 1:1, uma cor. Imprima a 100% sem ajustar à página. Confira o diâmetro com régua e valide os detalhes com a estamparia. Base branca e marcas de registro não incluídas.</p>
 <hr><button id="save">Baixar painéis em SVG ↓</button>
-<p>Medidas ilustrativas da peça. O SVG é um estudo visual sem margens de costura, piques ou sangria. Não use para corte.</p></aside>
-</main><footer>FARDAS LUCIFERIANAS &nbsp; / &nbsp; 0.2 <span>Geometria simplificada • Sem simulação de caimento</span></footer>
+<p>Medidas ilustrativas da peça. O SVG é um estudo visual sem margens de costura, piques ou sangria. Não use para corte.</p><hr><small>05 / GUIA DE ESTAMPARIA</small>
+<p>Comece pela etiqueta de composição e pela cor do lote. Malha e tecido plano descrevem a estrutura. Algodão e poliéster descrevem as fibras.</p>
+<details open><summary>Serigrafia plana e rotativa</summary>
+<p>Na plana, um rodo empurra a tinta pela tela. Para cores chapadas, planeje uma matriz por cor e avalie a base branca. Na rotativa, cilindros perfurados imprimem padrões repetidos em rolos de tecido.</p>
+<p>Plastisol exige cura térmica. Base de água pode secar na tela. Corrosão remove parte do tingimento em algodão compatível e exige teste no lote. Confira emulsão, malha, tinta, cura e ficha de segurança.</p></details>
+<details><summary>DTG e DTF</summary><p>DTG imprime na peça com tinta pigmentada. Comece pelo algodão e verifique pré-tratamento, branco e fixação. DTF usa impressora, filme, tinta, pó adesivo, cura e prensa. Teste flexibilidade, bordas e migração do corante em poliéster.</p></details>
+<details><summary>Sublimação e vinil térmico</summary><p>Sublimação convencional usa corante disperso, papel e prensa ou calandra em poliéster claro. O branco vem do tecido. Para nomes e números, vinil de recorte usa plotter, depilação e prensa. Escolha filme adequado à elasticidade da peça.</p></details>
+<details><summary>Impressão direta no tecido</summary><p>Em rolo, avalie corante reativo em algodão e viscose, ácido em seda, lã e poliamida, disperso em poliéster ou pigmento com ligante para fibras compatíveis. Reativos e ácidos geralmente pedem preparação, vaporização e lavagem. Confirme o fluxo com o fornecedor.</p></details>
+<details><summary>Como conferir a escala</summary><p>Use medidas físicas 1:1 e mantenha as curvas vetoriais. Para bitmap, pixels = mm × PPI ÷ 25,4. PPI descreve a imagem, DPI a saída do equipamento e LPI a frequência da retícula. Para testar, imprima um sol de 10 cm sem ajuste e meça os dois eixos. Verifique pontas, vãos, cobertura e alinhamento na prova física.</p></details>
+<p><a style="color:#eac485" href="https://cottonworks.com/learning-hub/printing/cotton-printing-types-and-techniques/">CottonWorks</a> · <a style="color:#eac485" href="https://epson.com/dtg-dtf-printers-for-makers">Epson</a> · <a style="color:#eac485" href="https://fremplast.com.br/new-site/pre-impressao-para-a-serigrafia/">Fremplast</a></p>
+</aside>
+</main><footer>FARDAS LUCIFERIANAS &nbsp; / &nbsp; 0.3 <span>Geometria simplificada • Sem simulação de caimento</span></footer>
 <script>
 const $=id=>document.getElementById(id),c=$('view'),g=c.getContext('2d'),gold='#f3cb82'
 let rot=0,flat=false,images=[],rev=0,W,H,drag=null
@@ -52,29 +65,61 @@ const keys=['stature','chest','waist','hips']
 $('measures').innerHTML=keys.map((k,j)=>'<label>'+['Altura','Tórax / busto','Cintura','Quadril'][j]+'<input type="number" step="0.1" id="'+k+'" value="'+profiles[0][j]+'" min="'+(j?45:140)+'" max="'+(j?165:215)+'"></label>').join('')
 function diam(){return Number($('diam').value)}
 function valid(){return keys.every(k=>$(k).value&&$(k).validity.valid)}
+// Elliptical sections in cm. Normalize each perimeter by numerical integration.
+const radiiCache=new Map()
+function axes(perimeter,k=.7){
+ if(!radiiCache.has(k)){
+  let length=0
+  for(let j=0;j<512;j++)length+=Math.hypot(Math.cos(j*Math.PI/256),k*Math.sin(j*Math.PI/256))*Math.PI/256
+  radiiCache.set(k,length)
+ }
+ const a=perimeter/radiiCache.get(k)
+ return [a,k*a]
+}
 function human(w,h){
- if(!valid())return
- let [t,b,m,q]=keys.map(k=>Number($(k).value))
- let s=Math.min(h/(t+14),w/(Math.max(b,q,m)*.4+80))
- g.save();g.translate(w/2,(h-t*s)/2);g.scale(s,s)
- let B=b*.18,M=m*.18,Q=q*.18
- g.fillStyle='#bfa38b';g.strokeStyle='#bfa38b';g.lineCap='round'
- g.beginPath();g.ellipse(0,t*.061,7.6,t*.061,0,0,Math.PI*2);g.fill()
- for(let d of [-1,1]){
- g.save();g.scale(d,1)
- g.beginPath();g.moveTo(-.1,t*.10);g.lineTo(5,t*.10);g.lineTo(5,t*.14)
- g.lineTo(B+2,t*.17);g.lineTo(B,t*.26);g.quadraticCurveTo(B,t*.29,M,t*.36)
- g.bezierCurveTo(M,t*.41,Q,t*.42,Q,t*.49);g.lineTo(Q*.70,t*.72)
- g.lineTo(Q*.69,t*.96);g.lineTo(Q*.83,t);g.lineTo(Q*.32,t);g.lineTo(Q*.26,t*.73);g.lineTo(.9,t*.54);g.lineTo(-.1,t*.54);g.fill()
- g.beginPath();g.lineWidth=8;g.moveTo(B+1,t*.19);g.lineTo(Math.max(B,M)+7,t*.35);g.lineTo(Math.max(Q,M,B)+10,t*.54);g.stroke()
- g.restore()
+ if(!valid()){g.fillStyle=gold;g.font='24px system-ui';g.fillText('Revise as medidas.',30,h/2);return}
+ const [t,b,m,q]=keys.map(k=>Number($(k).value)),r=rot*Math.PI/180,C=Math.cos(r),S=Math.sin(r)
+ const B=axes(b),M=axes(m,.74),Q=axes(q,.73),shoulder=B[0]*1.14
+ const scale=Math.min(h/(t+8),w/(Math.max(W,2*Q[0],2*shoulder)+68))
+ g.save();g.translate(w/2,(h-t*scale)/2);g.scale(scale,scale)
+ // A ring is [height fraction, lateral radius, depth radius, x offset, z offset].
+ function surface(rows){
+  const rings=rows.map(([y,a,d,x=0,z=0])=>Array.from({length:65},(_,i)=>{
+   const u=i*Math.PI/32,px=x+a*Math.sin(u),pz=z+d*Math.cos(u)
+   return [px*C+pz*S,y*t,pz*C-px*S]
+  }))
+  for(let j=1;j<rings.length;j++)for(let i=0;i<64;i++){
+   let A=rings[j-1][i],D=rings[j-1][i+1],F=rings[j][i+1],E=rings[j][i]
+   let dx=D[0]-A[0],dz=D[2]-A[2],dy=E[1]-A[1]
+   if(dx<=0)continue
+   const nx=-dz*dy,ny=dz*(E[0]-A[0])-dx*(E[2]-A[2]),nz=dx*dy
+   const l=44+34*Math.max(0,(-.47*nx-.45*ny+.75*nz)/Math.hypot(nx,ny,nz))
+   g.fillStyle=g.strokeStyle='hsl(31 18% '+l+'%)';g.lineWidth=.9/scale
+   g.beginPath();g.moveTo(A[0],A[1]);for(const p of [D,F,E])g.lineTo(p[0],p[1]);g.closePath();g.fill();g.stroke()
+  }
  }
- g.lineWidth=.55;g.font=(23/s)+'px monospace';g.fillStyle=gold
- for(let [v,f] of [[b,.26],[m,.36],[q,.49]]){
- g.strokeStyle='#5c2923';g.beginPath();g.moveTo(-v*.18,t*f);g.lineTo(v*.18,t*f);g.stroke()
- g.fillText(v+' cm',Math.max(Q,B,M)+15,t*f)
+ function arm(sign){
+  let x=sign*(shoulder-1),end=sign*(Math.max(shoulder,Q[0],M[0])+11)
+  surface([[.162,1,2,x],[.174,4.6,5,x],[.20,5.3,5.5,x+sign*2],[.28,4.4,4.6,x+sign*5],[.336,3.6,3.8,(x+end)/2],[.37,3.9,4,(x+end)/2+sign],[.458,2.4,2.6,end,3],[.49,2.6,3.7,end,4],[.548,1.4,2,end,5],[.555,.3,.4,end,5]])
  }
- g.restore()
+ function leg(sign){
+  const x=sign*Q[0]*.5
+  surface([[.46,Q[0]*.44,Q[1]*.75,x],[.508,Q[0]*.50,Q[1]*.87,x],[.56,Q[0]*.46,Q[1]*.72,x],[.7,5.2,5.6,x,1],[.73,5,5.4,x,1],[.79,5.6,6,x,-1.3],[.86,4.8,5.2,x,-1],[.945,3.1,3.6,x],[.965,3.7,6,x,1],[.985,4.5,12,x,6],[1,4.2,12,x,6]])
+ }
+ const far=S>0?1:-1
+ arm(far);leg(far);leg(-far)
+ surface([[.1,5,5],[.146,5.8,6],[.16,shoulder*.73,8],[.18,shoulder,9],[.217,...B],[.258,...B],[.30,(B[0]+M[0])/2,(B[1]+M[1])/2],[.36,...M],[.405,(M[0]+Q[0])/2,(M[1]+Q[1])/2],[.465,...Q],[.49,...Q],[.53,Q[0]*.65,Q[1]*.7],[.54,1,2]])
+ surface([[0,.1,.1],[.008,4.3,5],[.024,6.8,8],[.052,7.5,9.6],[.08,7,9,0,.4],[.11,5,6.5,0,2],[.125,2,3,0,4]])
+ if($('wear').checked){
+  g.save();g.translate(0,t*.16)
+  garment(0,H,1,true);g.restore()
+ }else{
+  for(const [f,ab] of [[.258,B],[.36,M],[.465,Q]]){
+   let radius=Math.hypot(ab[0]*C,ab[1]*S)
+   g.fillStyle='#842f32';g.fillRect(-radius,t*f-.28,2*radius,.56)
+  }
+ }
+ arm(-far);g.restore()
 }
 function panel(i){
  const neck=i?42:116
@@ -88,13 +133,25 @@ function panel(i){
 }
 function refresh(){
  ;[W,H]=[[46,66],[50,70],[54,74],[58,78]][$('size').selectedIndex]
+ const custom=$('autoFit').checked
+ $('ease').disabled=!custom
+ $('size').disabled=custom
+ const blocked=custom&&(!valid()||!$('ease').value||!$('ease').validity.valid)
+ if(custom&&!blocked){
+  W=Math.round((Math.max(...keys.slice(1).map(k=>+$(k).value)) + Number($('ease').value))*50)/100
+  H=Math.round(.4*Number($('stature').value)*10)/10
+ }
  const delta=Math.round((W*2-Number($('chest').value))*10)/10
  $('fit').textContent=valid()?'Contorno da peça '+2*W+' cm • Folga no tórax '+(delta>0?'+':'')+delta+' cm'+(delta<=0?' • Verifique a elasticidade.':''):'Revise as medidas do corpo.'
+ if(valid())$('fit').textContent+=' • Cintura '+(2*W-$('waist').value).toFixed(1)+' cm • Quadril '+(2*W-$('hips').value).toFixed(1)+' cm (se a barra alcançar essa região).'
+ if(blocked)$('fit').textContent='Revise as medidas e a folga.'
  const ok=diam()>0&&$('diam').validity.valid
- $('save').disabled=!ok&&$('sun').checked
+ const overlap=$('sun').checked&&(diam()>W*.94||diam()>H*.46)
+ $('save').disabled=blocked||overlap||(!ok&&$('sun').checked)
  $('film').disabled=!ok||!$('sun').checked
  $('proof').textContent=ok?'Área de '+diam()+' × '+diam()+' cm • '+Math.round(diam()*$('ppi').value/2.54)+' px por lado se rasterizar. O SVG mantém a escala física.':'Use de 5 a 26 cm em passos de 0,1.'
- if(!ok&&$('sun').checked){g.clearRect(0,0,c.width,c.height);return}
+ if(overlap)$('proof').textContent+=' • Reduza o sol para caber no painel.'
+ if(blocked||overlap||(!ok&&$('sun').checked)){rev++;images=[];$('dims').textContent='Prévia indisponível';g.clearRect(0,0,c.width,c.height);return}
  $('dims').textContent='Largura plana de '+W+' cm • Comprimento de '+H+' cm'
  $('pos').textContent=$('height').value+'%'
  let id=++rev
@@ -107,7 +164,7 @@ function draw(){
  if(!images.length)return
  const w=c.width,h=c.height,r=rot*Math.PI/180
  g.clearRect(0,0,w,h)
- $('angle').textContent=bodyMode?$('stature').value+' cm':flat?'FRENTE / COSTAS':Math.round((rot%360+360)%360)+'°'
+ $('angle').textContent=flat?'FRENTE / COSTAS':Math.round((rot%360+360)%360)+'°'
  if(bodyMode){human(w,h);return}
  if(flat){
  let s=Math.min(w/(2*W+10),h/(H+12))
@@ -119,7 +176,10 @@ function draw(){
  return
  }
  // Orthographic projection of two half-ellipses. Back-facing strips show the lining.
- let s=Math.min(w/(W*1.2),h/(H*1.1)),a=.44*W*s,b=.19*W*s,top=(h-H*s)/2
+ garment(w,h,Math.min(w/(W*1.2),h/(H*1.1)),false)
+}
+function garment(w,h,s,worn){
+ const r=rot*Math.PI/180,[a,b]=axes(2*W*s),top=(h-H*s)/2
  let strips=[]
  function point(t){return [a*Math.sin(t)*Math.cos(r)+b*Math.cos(t)*Math.sin(r),b*Math.cos(t)*Math.cos(r)-a*Math.sin(t)*Math.sin(r)]}
  for(let j=0;j<1000;j++){
@@ -128,36 +188,38 @@ function draw(){
  }
  strips.sort((p,q)=>p.z-q.z)
  for(let {x,z,dx,j} of strips){
- g.save();if(dx<0)g.globalAlpha=.42;g.translate(w/2+x,top);g.scale(dx<0?-1:1,1)
- g.drawImage(images[j<500?0:1],j%500*2,0,2,1400,0,0,Math.abs(dx)+.85,H*s)
+ if(worn&&dx<0)continue;g.save();if(dx<0)g.globalAlpha=.42;g.translate(w/2+x,top);g.scale(dx<0?-1:1,1)
+ g.drawImage(images[j<500?0:1],j%500*2,0,2,1400,0,0,Math.abs(dx)+(worn?.18:.85),H*s)
  g.restore()
  }
+ if(worn)return
  g.globalCompositeOperation='source-atop'
  let rad=Math.hypot(a*Math.cos(r),b*Math.sin(r)),shade=g.createLinearGradient(w/2-rad,0,w/2+rad,0)
  ;['#0009','#fff1','#0000','#0002','#000a'].forEach((v,i)=>shade.addColorStop(i/4,v))
  g.fillStyle=shade;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over'
 }
-function mode(v){bodyMode=v===2;flat=v===true;$('bodyview').setAttribute('aria-pressed',bodyMode);$('solid').setAttribute('aria-pressed',!v);$('flat').setAttribute('aria-pressed',flat);$('turn').hidden=!!v;$('tip').textContent=bodyMode?'Contornos do corpo em cm':v?'Compare as faixas nas laterais':'Arraste para girar a peça';draw()}
+function mode(v){bodyMode=v===2;flat=v===true;$('bodyview').setAttribute('aria-pressed',bodyMode);$('solid').setAttribute('aria-pressed',!v);$('flat').setAttribute('aria-pressed',flat);$('turn').hidden=flat;$('tip').textContent=bodyMode?'Arraste para girar o manequim':v?'Compare as faixas nas laterais':'Arraste para girar a peça';draw()}
 $('solid').onclick=()=>mode(false);$('flat').onclick=()=>mode(true)
 $('turn').onclick=()=>{rot+=90;draw()}
-c.onpointerdown=e=>{if(!bodyMode&&!flat){drag=e.clientX;c.setPointerCapture(e.pointerId)}}
+c.onpointerdown=e=>{if(!flat){drag=e.clientX;c.setPointerCapture(e.pointerId)}}
 c.onpointermove=e=>{if(drag!==null){rot+=(e.clientX-drag)*.6;drag=e.clientX;draw()}}
 c.onlostpointercapture=c.onpointercancel=()=>drag=null
 $('bodyview').onclick=()=>mode(2)
 document.querySelector('aside').oninput=e=>{
  if(e.target.id==='profile'&&profiles[e.target.selectedIndex])keys.forEach((k,j)=>$(k).value=profiles[e.target.selectedIndex][j])
  if(keys.includes(e.target.id))$('profile').selectedIndex=3
+ if(['wear','profile',...keys].includes(e.target.id))mode(2)
  refresh()
 }
 $('film').onclick=()=>{
- const d=diam()*10
+ const d=Math.round(diam()*10)
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+d+'mm" height="'+d+'mm" viewBox="132 158 236 236"><g fill="#000000">'+solar().replaceAll(gold,'#000000')+'</g></svg>'
  let link=document.createElement('a');link.download='Aurora-sol-'+d+'mm.svg';link.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
 $('save').onclick=()=>{
  let svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+(W*2+4)+'cm" height="'+H+'cm" viewBox="0 0 '+(W*2+4)+' '+H+'"><title>Aurora • estudo sem margens • frente e costas</title>'+[0,1].map(i=>'<g transform="translate('+i*(W+4)+' 0) scale('+W/500+' '+H/700+')">'+panel(i)+'</g>').join('')+'</svg>'
- let link=document.createElement('a');link.download='Aurora-'+$('size').value+'-estudo.svg';link.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+ let link=document.createElement('a');link.download='Aurora-'+($('autoFit').checked?'ajustada':$('size').value)+'-estudo.svg';link.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
 new ResizeObserver(()=>{c.width=c.clientWidth*2;c.height=c.clientHeight*2;draw()}).observe(c)
-refresh()
+mode(2);refresh()
 </script></html>
